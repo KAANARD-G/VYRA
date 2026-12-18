@@ -28,8 +28,10 @@ export const SYNCHRO = {
   inactiviteMaxMs: 365 * JOUR,
   /** Un compte gelé (après le retrait d'un appareil) est supprimé au bout de 30 jours. */
   gelMaxMs: 30 * JOUR,
-  /** Appels par minute et par adresse IP. */
-  appelsParMinute: 60,
+  /** Appels par minute et par adresse IP. Deux appareils sur le même réseau partagent la même adresse. */
+  appelsParMinute: 120,
+  /** Région du stockage : Francfort. Passée à chaque appel, car Blobs prend sinon les États-Unis. */
+  regionBlobs: "eu-central-1",
   /** Taille maximale du corps d'un appel, en octets. */
   corpsMax: 2 * 1024 * 1024,
   /** Longueur du code de liaison, sans la clé de contrôle. */

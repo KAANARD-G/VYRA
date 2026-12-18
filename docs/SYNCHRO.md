@@ -68,25 +68,36 @@ Le serveur ne tient aucun journal volontaire. Un appel ne contient jamais de don
 
 Deux appareils : **E** déjà relié (il affiche le code), **N** nouveau (il le scanne ou le saisit).
 
-1. E tire une paire ECDH P-256 jetable, un `idLiaison` (40 bits), un `jetonLiaison` (40 bits) et un `jetonProprietaire`.
-   E crée la liaison sur le serveur avec `idLiaison`, `SHA-256(jetonLiaison)`, `SHA-256(jetonProprietaire)` et sa clé publique.
-2. E affiche le **code de liaison** : 16 caractères (`idLiaison` + `jetonLiaison`, alphabet Crockford sans I, L, O, U),
-   en QR code et en texte à recopier. **Il ne contient jamais le secret.**
+1. E tire un `idLiaison` (40 bits), un `jetonLiaison` (40 bits) et un `jetonProprietaire` (256 bits), puis crée la liaison
+   sur le serveur avec `idLiaison` et les empreintes SHA-256 des deux jetons.
+2. E affiche le **code de liaison** : 16 caractères (`idLiaison` + `jetonLiaison`, alphabet Crockford sans I, L, O, U) et
+   2 caractères de contrôle, en QR code et en texte à recopier. **Il ne contient jamais le secret.** Les caractères de
+   contrôle attrapent les fautes de frappe avant tout envoi : une faute ne compte pas parmi les cinq essais.
 3. N saisit ou scanne le code. Si N contient déjà des données, il explique que les deux appareils partageront la même
-   semaine et demande confirmation. N tire sa propre paire ECDH jetable et envoie `jetonLiaison` et sa clé publique.
-4. Le serveur compte les essais ratés. **Au cinquième, la liaison est détruite.** Elle expire **2 minutes** après sa création
-   (heure du serveur). Elle ne sert **qu'une fois**.
-5. E et N calculent le même **code de vérification à 6 chiffres** : `SHA-256(cléPubliqueE ‖ cléPubliqueN ‖ idLiaison)`,
+   semaine et demande confirmation. N tire une paire ECDH P-256 jetable et un nonce de 16 octets, puis envoie son
+   **engagement** : `SHA-256(idLiaison, cléPubliqueN, nonce)`. C'est cet envoi qui « utilise » le code : il ne sert qu'une fois.
+4. Le serveur compte les jetons faux. **Au cinquième, la liaison est détruite.** Le code expire **2 minutes** après sa création ;
+   une fois utilisé, la liaison garde 2 minutes de plus pour comparer les codes (heure du serveur).
+5. E voit qu'un appareil veut se relier. E tire sa paire ECDH jetable et dépose sa **clé publique**. Elle n'est déposée
+   qu'*après* l'engagement de N.
+6. N lit la clé de E, puis **révèle** sa clé publique et son nonce. E vérifie que cela correspond à l'engagement.
+7. E et N calculent le même **code de vérification à 6 chiffres** : `SHA-256(idLiaison, cléPubliqueE, cléPubliqueN, nonce)`,
    les 4 premiers octets en entier, modulo 1 000 000. Si un tiers (serveur compris) a remplacé une clé, les deux codes diffèrent.
-6. E demande : « Relier cet appareil ? Vérifie que le code est le même. » **Relier** ou **Refuser**.
-7. Après **Relier** seulement : E calcule `ECDH(privéE, publiqueN)`, dérive une clé AES-GCM par HKDF (sel `idLiaison`),
-   chiffre `{secret, nom de la copie}` et le dépose. N le récupère, le déchiffre, enregistre le secret, crée sa copie.
+8. E demande : « Relier cet appareil ? Vérifie que le code est le même. » **Relier** ou **Refuser**.
+9. Après **Relier** seulement : E calcule `ECDH(privéE, publiqueN)`, dérive une clé AES-GCM par HKDF (sel : `idLiaison`),
+   chiffre `{secret, …}` et dépose l'enveloppe. N la récupère, la déchiffre, enregistre le secret, crée sa copie.
    Le serveur supprime la liaison dès que N a retiré l'enveloppe.
-8. Le nouvel appareil est signalé sur les autres : « Un nouvel appareil a été relié : … ».
+10. Le nouvel appareil est signalé sur les autres : « Un nouvel appareil a été relié : … ».
 
-**À relire** : l'authentification repose sur la comparaison humaine des 6 chiffres. Un attaquant actif qui contrôle le
-serveur et qui connaît le code de liaison a une chance sur un million de passer inaperçu, une seule fois par liaison.
-L'avertissement affiché : « Ne scanne que le code affiché sur ton propre appareil. »
+**Pourquoi l'engagement.** Sans lui, un serveur malhonnête verrait les deux clés, puis essaierait des milliers de paires de
+fausses clés jusqu'à ce que les deux codes à 6 chiffres soient égaux : un million de combinaisons, quelques secondes de calcul.
+Avec lui, N s'est déjà lié à sa clé quand E dévoile la sienne, et N ne dévoile sa clé qu'après avoir reçu celle de E : le serveur
+ne peut plus rien choisir en connaissant le code final, il a **une chance sur un million** par liaison, et la personne qui
+voit deux codes différents refuse.
+
+**À relire** : l'authentification repose sur la comparaison humaine des 6 chiffres (20 bits). Un attaquant qui lirait le code
+de liaison avant N (photo du QR) peut s'y présenter le premier : N reçoit « code déjà utilisé » et la personne, qui n'a pas de
+code à comparer côté intrus, refuse. L'avertissement affiché : « Ne scanne que le code affiché sur ton propre appareil. »
 
 ## Retirer un appareil (rotation du secret)
 
@@ -132,12 +143,22 @@ quand on ferme l'onglet. Un bouton **Quitter et effacer** efface tout de suite, 
   - la limitation d'appels existe (`config.rateLimit`, fonction de base disponible sur tous les plans).
 - **Pas trouvé** : le prix et les quotas gratuits de Blobs. Le calcul des fonctions coûte 10 crédits par Go-heure ; un appel
   de 100 ms ferait environ 0,0003 crédit (estimation). **La fonction se coupe par configuration** (voir plus bas).
-- Limites côté serveur : 1 Mo par copie, 8 appareils par compte, 60 appels par minute et par adresse IP.
+- Limites côté serveur : 1 Mo par copie (2 Mo par appel), 8 appareils par compte, **120 appels par minute et par adresse IP**
+  (deux appareils chez soi partagent la même adresse, et chacun vérifie la liaison toutes les 3 secondes pendant 4 minutes au plus).
+  Cette limite est celle de Netlify (`config.rateLimit`) : je ne peux la tester qu'en ligne.
+- **Écritures sans écrasement** : le coffre accepte « écrire seulement si la clé n'existe pas » et « seulement si la version n'a pas changé »
+  (`onlyIfNew`, `onlyIfMatch` de Blobs). Le serveur s'en sert pour qu'une liaison ne serve qu'une fois et pour compter les essais ratés,
+  même quand deux appels arrivent en même temps.
+- **Où est quoi** : la logique est dans `src/serveur-synchro/` (testée sans Netlify, avec un coffre en mémoire et un faux Blobs) ;
+  `netlify/functions/synchro.mts` et `synchro-nettoyage.mts` ne font que brancher Blobs. **Le vrai Blobs, la limite d'appels et la
+  tâche planifiée ne se testent qu'en ligne, sur un aperçu.**
 - **Nettoyage** : une fonction planifiée (chaque jour, production seulement, 30 s au plus) supprime les copies sans
   activité depuis **12 mois**, les liaisons expirées et les comptes gelés depuis plus de 30 jours.
   La règle est annoncée sur la page Confidentialité et dans Profil.
-- **Désactivable** : la variable `VYRA_SYNCHRO` (build) à `non` retire l'option de l'application et la fonction. Un clone du
-  projet sans serveur marche comme avant.
+- **Désactivable** : la variable d'environnement `VYRA_SYNCHRO` à `non`, réglée dans l'interface Netlify (Project configuration,
+  Environment variables), retire l'option de l'application à la construction et fait répondre 503 à la fonction. Un clone du
+  projet hébergé ailleurs, sans fonction, voit l'option disparaître : l'appel ne trouve rien et l'application marche comme avant.
+  Je n'ai pas vérifié si une variable écrite dans `netlify.toml` atteint la fonction à l'exécution : on la règle dans l'interface.
 
 ## Interface commune
 
