@@ -60,8 +60,9 @@ Le serveur ne tient aucun journal volontaire. Un appel ne contient jamais de don
   qu'une modification gagne ; une modification plus récente qu'une suppression l'annule.
 - La fusion se fait sur l'appareil. Elle est commutative et idempotente : l'ordre dans lequel on lit les copies ne change rien.
 - Un horodatage plus de 24 heures dans le futur de l'heure locale est ramené à cette limite avant d'être comparé.
-- **Limite connue** : une horloge très en avance peut faire gagner ses modifications sur des modifications simultanées
-  faites par des appareils à l'heure. Elle ne peut pas annuler une modification faite après l'avoir lue.
+- **Limite connue** : tant que l'horloge d'un appareil est fausse de plus de 24 heures **en avance**, ses modifications
+  l'emportent, et les autres appareils réécrivent leur copie à chaque tour. Rien n'est abîmé. Une fois l'heure corrigée,
+  l'appareil ramène ses propres horodatages à 24 heures dans le futur dès son tour suivant, et tout redevient normal.
 
 ## Relier un appareil (le QR code et le code à recopier)
 
