@@ -102,6 +102,7 @@ function variablesCommunes(): Variables {
   v.push(["--semaine-heure", enRem(composants.semaineHeure.mobile)]);
   v.push(["--trace-hauteur-grand", enRem(composants.traceHauteur.grand)]);
   v.push(["--trace-hauteur-petit", enRem(composants.traceHauteur.petit)]);
+  v.push(["--colonne-laterale", enRem(composants.colonneLaterale)]);
   v.push(["--filet", enPx(composants.filet)]);
   v.push(["--champ-contour", enPx(composants.champContour)]);
   v.push(["--champ-contour-erreur", enPx(composants.champContourErreur)]);

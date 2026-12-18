@@ -3,7 +3,7 @@ import { fr } from "../../textes/fr.ts";
 import { lien } from "../routes.ts";
 
 /** Un écran qui n'existe pas encore : il le dit et renvoie vers ce qui marche. */
-export function Bientot({ ecran }: { ecran: "semaine" | "semestre" | "sports" }) {
+export function Bientot({ ecran }: { ecran: "semestre" }) {
   return (
     <main className="colonne ecran">
       <header className="ecran-entete">

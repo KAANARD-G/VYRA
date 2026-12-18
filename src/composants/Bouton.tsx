@@ -18,6 +18,8 @@ interface Props {
   /** Pour un bouton qui garde un état, comme le choix du thème. */
   appuye?: boolean;
   className?: string;
+  /** Nom lu par un lecteur d'écran quand il est plus long que le texte affiché. Il doit contenir ce texte. */
+  libelle?: string;
 }
 
 /**
@@ -34,6 +36,7 @@ export function Bouton({
   icone,
   appuye,
   className,
+  libelle,
 }: Props) {
   const classes = ["bouton", `bouton-${variante}`, chargement ? "bouton-attente" : "", className ?? ""]
     .filter((c) => c !== "")
@@ -45,6 +48,7 @@ export function Bouton({
       className={classes}
       disabled={desactive || chargement}
       aria-busy={chargement || undefined}
+      aria-label={libelle}
       onClick={onClick}
       {...etat}
     >

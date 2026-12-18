@@ -10,7 +10,8 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | Étape | Branche | Demande de fusion | État |
 |---|---|---|---|
 | 3 Composants | `claude/laughing-dirac-2xrcr2` | n° 7 (vers `main`) | fini, testé, ouverte, non fusionnée |
-| 4 Horaire | `claude/etape-4-horaire` | à ouvrir (vers la branche de l'étape 3) | fini, testé, à pousser |
+| 4 Horaire | `claude/etape-4-horaire` | n° 8 (vers `main`, contient aussi l'étape 3) | fini, testé, ouverte, non fusionnée |
+| 5 Semaine | `claude/etape-5-semaine` | à ouvrir | fini, testé, à pousser |
 
 ## Pour reprendre si la session s'arrête
 
@@ -33,3 +34,13 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
   export puis import dans un contexte neuf, fichiers refusés, axe, débordement à 200 %, cibles de 48.
 - Pas testé : écran tactile réel (glissement sur la grille), Safari iPhone, saisie d'heure sur iOS.
 - Choix : voir les lignes « Étape 4 » de `docs/DECISIONS.md`.
+
+### Étape 5 (sports et semaine)
+- Fait : écran Sports (liste de départ, priorité, durée, fois, trajet, moments), écran Semaine (phrase d'état, grille,
+  liste des séances, accepter, faite, sauter, déplacer, remettre en proposition), changement de semaine (boutons,
+  clavier, glissement), « Pour commencer », exemple, deux colonnes dès 1200 px, hors ligne.
+- Testé : `npm run verifier` (516 tests unitaires), 85 tests navigateur (Chromium) dont axe WCAG 2.2 AA sur la semaine
+  vide, avec propositions, détail ouvert et déplacement avec avertissement, en 2 tailles et 2 thèmes.
+- Pas testé : écran tactile réel (glissement), Safari iPhone, saisie d'heure iOS, états examens, vacances et horaire
+  périmé dans le navigateur (testés seulement en unitaire : aucun écran ne les saisit encore).
+- Choix : lignes « Étape 5 » de `docs/DECISIONS.md`.

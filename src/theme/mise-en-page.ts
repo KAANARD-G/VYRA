@@ -7,7 +7,7 @@
 import { ajouts } from "./theme.ts";
 
 export function cssMiseEnPage(): string {
-  const { tablette } = ajouts.rupture;
+  const { tablette, bureau } = ajouts.rupture;
   return `.coque {
   min-height: 100dvh;
 }
@@ -89,6 +89,29 @@ export function cssMiseEnPage(): string {
 
   .onglet[aria-current="page"] {
     border-left-color: var(--couleur-actif);
+  }
+}
+
+@media (min-width: ${String(bureau)}px) {
+  .ecran.ecran-semaine {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--colonne-laterale);
+    column-gap: var(--espace-32);
+    align-items: start;
+    align-content: start;
+  }
+
+  .ecran-semaine-entete {
+    grid-column: 1 / -1;
+  }
+
+  .ecran-semaine-grille {
+    grid-column: 1;
+  }
+
+  .ecran-semaine-cote {
+    grid-column: 2;
+    grid-row: 2;
   }
 }`;
 }

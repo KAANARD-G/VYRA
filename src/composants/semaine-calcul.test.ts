@@ -7,8 +7,7 @@ import {
   plageDessinee,
   plageDesHeures,
   positionDuBloc,
-  type BlocSemaine,
-} from "./semaine-calcul.ts";
+  type BlocSemaine, directionDeGlisse } from "./semaine-calcul.ts";
 
 const bloc = (debutMinute: number, finMinute: number): BlocSemaine => ({
   jourIndex: 0,
@@ -100,5 +99,24 @@ describe("minuteSousLeDoigt et plageDessinee", () => {
 
   it("un toucher en bas de la grille remonte pour que le bloc tienne", () => {
     expect(plageDessinee(19 * 60 + 45, 19 * 60 + 45, plage, 90)).toEqual({ debutMinute: 18 * 60 + 30, finMinute: 20 * 60 });
+  });
+});
+
+describe("directionDeGlisse", () => {
+  it("un glissement franc vers la gauche montre la semaine suivante", () => {
+    expect(directionDeGlisse(-120, 10, 60)).toBe(1);
+  });
+
+  it("un glissement franc vers la droite montre la semaine précédente", () => {
+    expect(directionDeGlisse(120, -10, 60)).toBe(-1);
+  });
+
+  it("un geste trop court ne change rien", () => {
+    expect(directionDeGlisse(-40, 0, 60)).toBe(0);
+  });
+
+  it("un geste plutôt vertical reste un défilement", () => {
+    expect(directionDeGlisse(-100, 80, 60)).toBe(0);
+    expect(directionDeGlisse(100, -200, 60)).toBe(0);
   });
 });

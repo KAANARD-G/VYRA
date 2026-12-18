@@ -107,3 +107,12 @@ export function plageDessinee(
   }
   return { debutMinute: Math.min(depart, arrivee), finMinute: Math.max(depart, arrivee) };
 }
+
+/**
+ * Un glissement du doigt change de semaine seulement s'il est franc : assez long et plutôt
+ * horizontal. Un geste plutôt vertical reste un défilement de la page.
+ */
+export function directionDeGlisse(dx: number, dy: number, seuil: number): -1 | 0 | 1 {
+  if (Math.abs(dx) < seuil || Math.abs(dx) < 2 * Math.abs(dy)) return 0;
+  return dx < 0 ? 1 : -1;
+}

@@ -186,6 +186,8 @@ export const ajouts = {
     icone: { liste: 24, bouton: 20, ligneDouble: 28 },
     /** Page 16 : trois points s'allument après 400 ms. La durée d'un tour est un choix du code. */
     chargement: { delai: 400, tour: 900 },
+    /** Dès 1200 de large : la colonne de droite de l'écran Semaine (séances et action), en px. Choix du code. */
+    colonneLaterale: 360,
   },
 } as const;
 

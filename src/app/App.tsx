@@ -5,6 +5,8 @@ import { useDonnees } from "./donnees-react.tsx";
 import { Bientot } from "./ecrans/Bientot.tsx";
 import { Horaire } from "./ecrans/Horaire.tsx";
 import { Profil } from "./ecrans/Profil.tsx";
+import { SemaineEcran } from "./ecrans/SemaineEcran.tsx";
+import { Sports } from "./ecrans/Sports.tsx";
 import { ongletDe, routeDe } from "./routes.ts";
 
 /** La galerie des composants n'existe pas dans la version publiée : Vite retire ce code en production. */
@@ -48,7 +50,17 @@ export function App() {
 
   return (
     <Coque actif={ongletDe(route)}>
-      {route === "profil" ? <Profil /> : route === "horaire" ? <Horaire /> : <Bientot ecran={route === "composants" ? "semaine" : route} />}
+      {route === "profil" ? (
+        <Profil />
+      ) : route === "horaire" ? (
+        <Horaire />
+      ) : route === "sports" ? (
+        <Sports />
+      ) : route === "semestre" ? (
+        <Bientot ecran="semestre" />
+      ) : (
+        <SemaineEcran />
+      )}
     </Coque>
   );
 }

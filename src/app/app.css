@@ -118,3 +118,79 @@ a.bouton {
   align-self: flex-start;
   min-height: var(--taille-tactile-min);
 }
+
+/* ---------- Semaine, séances et sports ---------- */
+
+.etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.etape {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-16);
+  padding-block: var(--espace-12);
+  border-bottom: var(--filet) solid var(--couleur-ligne);
+}
+
+.etape .secondaire {
+  text-align: right;
+  max-width: 60%;
+}
+
+.sans-place {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.detail-seance {
+  padding-top: var(--espace-16);
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.detail-seance:focus {
+  outline: none;
+}
+
+.detail-seance:focus-visible {
+  outline: var(--focus-epaisseur) solid var(--couleur-actif);
+  outline-offset: var(--focus-decalage);
+}
+
+.phrase-etat {
+  max-width: var(--largeur-texte);
+}
+
+.semaine-navigation .bouton {
+  flex: 1 1 auto;
+  padding-inline: var(--espace-8);
+}
+
+.raccourcis {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.raccourci {
+  display: flex;
+  gap: var(--espace-16);
+}
+
+.raccourci dt {
+  min-width: calc(var(--espace-72) * 2);
+}
+
+.raccourci dd {
+  margin: 0;
+}

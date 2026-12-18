@@ -45,7 +45,7 @@ de secours, `examens.ts` mode examens, `verifier.ts` un créneau est-il possible
 (`format.ts`, `semaine-calcul.ts`, `trace-calcul.ts`) et `composants.css`. La galerie `src/app/Galerie.tsx`
 (`/app/#composants`) sert à les relire et n'est pas publiée en production.
 `src/donnees` profils, stockage, export et import (`types.ts`, `valider.ts`, `depot.ts`, `magasin.ts`,
-`evenements.ts`, `exemple.ts`) · `src/plateforme` seul dossier autorisé à toucher au système (stockage,
+`evenements.ts`, `exemple.ts`, `sports.ts`, `semaine-vue.ts` : états de la semaine et actions sur les séances) · `src/plateforme` seul dossier autorisé à toucher au système (stockage,
 fichiers ; plus tard notifications, partage) · `src/app/ecrans` écrans, `routes.ts` navigation par `#/`.
 À venir : `src/import`.
 
