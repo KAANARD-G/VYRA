@@ -1,0 +1,51 @@
+/* Page publique. Aucune valeur en dur : tout vient de theme.ts. */
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.entete {
+  padding-top: var(--espace-24);
+}
+
+.logo {
+  display: inline-block;
+  color: var(--couleur-logo);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: var(--texte-titre2-taille);
+  line-height: 1;
+  letter-spacing: var(--logo-approche);
+  text-decoration: none;
+}
+
+.signature {
+  margin-top: var(--espace-8);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: var(--texte-titre3-taille);
+  line-height: var(--texte-titre3-interligne);
+}
+
+.principal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--espace-24);
+  padding-block: var(--espace-72) var(--espace-48);
+}
+
+.principal h1 {
+  max-width: var(--largeur-texte);
+}
+
+.principal p {
+  max-width: var(--largeur-texte);
+}
+
+.pied {
+  padding-bottom: var(--espace-24);
+}

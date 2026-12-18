@@ -1,0 +1,64 @@
+/*
+ * Base commune au site et à l'application : remise à zéro et réglages de page.
+ * Aucune valeur en dur : tout vient des variables générées depuis theme.ts.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--police-texte);
+  font-size: var(--texte-corps-taille);
+  line-height: var(--texte-corps-interligne);
+  font-weight: var(--texte-corps-graisse);
+  text-align: left;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+a {
+  color: var(--couleur-actif);
+  text-underline-offset: var(--focus-decalage);
+}
+
+:focus-visible {
+  outline: var(--focus-epaisseur) solid var(--couleur-texte);
+  outline-offset: var(--focus-decalage);
+}
+
+.secondaire {
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Colonne de contenu : marges de l'écran, 1200 au maximum sur grand écran. */
+.colonne {
+  width: 100%;
+  max-width: calc(var(--contenu-max) + 2 * var(--marge-ecran));
+  margin-inline: auto;
+  padding-inline: var(--marge-ecran);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}

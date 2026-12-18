@@ -1,0 +1,23 @@
+/* Écran de départ de l'application. Aucune valeur en dur : tout vient de theme.ts. */
+
+.app-socle {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--espace-24);
+  padding-block: var(--espace-24) var(--espace-48);
+}
+
+.app-socle h1,
+.app-socle p {
+  max-width: var(--largeur-texte);
+}
+
+.app-symbole {
+  height: var(--espace-48);
+  width: auto;
+  align-self: flex-start;
+  margin-bottom: auto;
+  color: var(--couleur-logo);
+}

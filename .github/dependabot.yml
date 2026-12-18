@@ -1,0 +1,13 @@
+# Dependabot propose des mises à jour sous forme de demandes de fusion.
+# Chacune est relue et approuvée à la main avant d'être fusionnée.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

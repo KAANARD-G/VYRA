@@ -1,0 +1,42 @@
+# Licences tierces
+
+Le code de VYRA est sous licence MIT (voir `LICENSE`). Ce projet s'appuie sur les éléments
+suivants, qui gardent leur propre licence.
+
+## Polices (fichiers copiés dans `public/polices/`)
+
+| Police | Licence | Texte de la licence |
+|---|---|---|
+| Space Grotesk, © 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk) | SIL Open Font License 1.1 | `public/polices/OFL-space-grotesk.txt` |
+| Inter, © 2016 The Inter Project Authors (https://github.com/rsms/inter) | SIL Open Font License 1.1 | `public/polices/OFL-inter.txt` |
+
+Les fichiers viennent des paquets npm `@fontsource/space-grotesk` et `@fontsource-variable/inter`
+(sous-ensemble latin). Les polices peuvent être intégrées à l'application.
+
+## Icônes
+
+Les icônes seront celles de Phosphor (https://phosphoricons.com, licence MIT), style Regular.
+Elles ne sont pas encore utilisées (étape 3).
+
+## Dépendances
+
+La liste complète, avec les versions exactes, est dans `package-lock.json`.
+`npm run licences` vérifie la licence de chaque paquet installé : les licences permissives
+(MIT, ISC, BSD, Apache-2.0…) passent, GPL et AGPL sont refusées, MPL-2.0 est signalée.
+
+| Paquet | Rôle | Licence |
+|---|---|---|
+| react, react-dom | Interface | MIT |
+| vite, @vitejs/plugin-react | Outil de construction (développement) | MIT |
+| typescript | Contrôle des types (développement) | Apache-2.0 |
+| vitest | Tests (développement) | MIT |
+| @playwright/test | Tests dans un navigateur (développement) | Apache-2.0 |
+| eslint, @eslint/js, typescript-eslint, eslint-plugin-react-hooks, globals | Lint (développement) | MIT |
+| @types/node, @types/react, @types/react-dom | Types (développement) | MIT |
+
+### À signaler : MPL-2.0
+
+`lightningcss` (et ses fichiers propres à chaque système) est sous licence MPL-2.0. C'est une
+dépendance de Vite, utilisée seulement pendant la construction du site : elle n'est pas livrée avec
+le site. La MPL-2.0 est compatible avec MIT comme dépendance ; elle impose seulement de partager les
+modifications faites aux fichiers de ce paquet, que nous ne modifions pas.
