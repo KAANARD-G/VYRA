@@ -30,6 +30,7 @@ La liste complète, avec les versions exactes, est dans `package-lock.json`.
 | vite, @vitejs/plugin-react | Outil de construction (développement) | MIT |
 | typescript | Contrôle des types (développement) | Apache-2.0 |
 | vitest | Tests (développement) | MIT |
+| fast-check, pure-rand | Tests sur des horaires tirés au hasard (développement) | MIT |
 | @playwright/test | Tests dans un navigateur (développement) | Apache-2.0 |
 | eslint, @eslint/js, typescript-eslint, eslint-plugin-react-hooks, globals | Lint (développement) | MIT |
 | @types/node, @types/react, @types/react-dom | Types (développement) | MIT |
