@@ -17,6 +17,21 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | 8 Semestre | `claude/etape-8-semestre` | n° 12 (vers `main`, contient les étapes 3 à 7) | fini, testé, ouverte, non fusionnée |
 | 9 Site et PWA | `claude/etape-9-pwa` | n° 13 (vers `main`, contient les étapes 3 à 8) | installation et hors ligne finis et testés, ouverte, non fusionnée ; démonstration pas faite |
 
+## Contrôle automatique GitHub (relevé le 18 décembre)
+
+- « Types, lint, tests, construction, licences » : vert sur les demandes n° 7 à 13.
+- « Tests dans Chromium, Firefox et WebKit » : vert sur les n° 7, 8 et 9, **rouge sur les n° 10 à 13**.
+  Il ne reste que 4 échecs sur 423, tous dans WebKit, tous le même test : `e2e/imprevus.spec.ts`, « accessibilité des
+  imprévus » (mobile et ordinateur, sombre et clair). Chromium et Firefox passent.
+- Cause lue dans le journal GitHub : WebKit écrit dans la console « The resource …/polices/space-grotesk-700.woff2 was
+  preloaded using link preload but not used within a few seconds » (idem pour `inter-variable.woff2`). Le test échoue
+  parce qu'il refuse toute alerte de console (`e2e/surveiller.ts`). Ce test est le seul à installer l'horloge simulée
+  (`page.clock.install`) et le plus long : l'alerte arrive quelques secondes après le chargement.
+- Pas encore expliqué : les deux polices sont bien utilisées par la page. Je ne sais pas si WebKit ne relie pas le
+  préchargement (`outils/plugin-vyra.ts`) à la police du CSS, ou si l'horloge simulée y est pour quelque chose.
+  WebKit n'est pas installé dans mon conteneur : je ne peux pas le reproduire ici. Je n'ai ni affaibli le test ni
+  retiré le préchargement à l'aveugle (il sert la vitesse d'affichage, voir Lighthouse).
+
 ## Pour reprendre si la session s'arrête
 
 1. `git fetch`, puis lire `git log` de la dernière branche de ce tableau.
