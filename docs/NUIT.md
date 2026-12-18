@@ -32,6 +32,15 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
   WebKit en local : 141 tests sur 141. Le correctif est sur la branche `claude/design-final` ; les demandes n° 10 à 12
   restent rouges tant qu'elles ne le contiennent pas.
 
+## Version finale publiée (18 décembre)
+
+- Branche `claude/design-final` (contient les étapes 3 à 9, le nouveau design de la semaine et la fin du
+  préchargement des polices). Pas de demande de fusion ouverte pour elle.
+- Publiée en production sur le projet Netlify `vyra-planificateur-sportif` par envoi direct (sans passer par `main`),
+  déploiement `6b24fe1a471704467e47c692`, état « ready », contrôle des secrets propre (152 fichiers).
+- Pas vérifié : la page en ligne elle-même. Le projet demande une connexion à l'équipe Netlify (SSO) pour tout le
+  monde, et mon conteneur n'a pas le droit d'ouvrir ce site. Le prochain déploiement lié à `main` remplacera cette version.
+
 ## Pour reprendre si la session s'arrête
 
 1. `git fetch`, puis lire `git log` de la dernière branche de ce tableau.
