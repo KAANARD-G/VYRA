@@ -14,7 +14,7 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | 5 Semaine | `claude/etape-5-semaine` | n° 9 (vers `main`, contient les étapes 3 et 4) | fini, testé, ouverte, non fusionnée |
 | 6 Imprévus | `claude/etape-6-imprevus` | n° 10 (vers `main`, contient les étapes 3 à 5) | fini, testé, ouverte, non fusionnée |
 | 7 Import (fichier .ics) | `claude/etape-7-import` | n° 11 (vers `main`, contient les étapes 3 à 6) | fichier fini, testé, ouverte, non fusionnée ; lien et relais pas faits |
-| 8 Semestre | `claude/etape-8-semestre` | à ouvrir (vers `main`, contient les étapes 3 à 7) | fini et testé |
+| 8 Semestre | `claude/etape-8-semestre` | n° 12 (vers `main`, contient les étapes 3 à 7) | fini, testé, ouverte, non fusionnée |
 
 ## Pour reprendre si la session s'arrête
 
