@@ -102,6 +102,12 @@ export function Profil() {
         <a className="bouton bouton-principal" href={lien("horaire")}>
           <span>{fr.app.versHoraire}</span>
         </a>
+        <a className="bouton bouton-secondaire" href={lien("importer")}>
+          <span>{t.importerCalendrier}</span>
+        </a>
+        <Texte variante="legende" secondaire>
+          {t.importerCalendrierAide}
+        </Texte>
       </section>
 
       <section className="bloc-ecran">

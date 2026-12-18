@@ -4,6 +4,7 @@ import { Coque } from "./Coque.tsx";
 import { useDonnees } from "./donnees-react.tsx";
 import { Bientot } from "./ecrans/Bientot.tsx";
 import { Horaire } from "./ecrans/Horaire.tsx";
+import { Importer } from "./ecrans/Importer.tsx";
 import { Profil } from "./ecrans/Profil.tsx";
 import { Secours } from "./ecrans/Secours.tsx";
 import { SemaineEcran } from "./ecrans/SemaineEcran.tsx";
@@ -59,6 +60,8 @@ export function App() {
         <Profil />
       ) : route === "horaire" ? (
         <Horaire />
+      ) : route === "importer" ? (
+        <Importer />
       ) : route === "sports" ? (
         <Sports />
       ) : route === "semestre" ? (
