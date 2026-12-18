@@ -56,6 +56,9 @@ async function appareil(browser: Browser, reseau: Reseau): Promise<{ contexte: B
   return { contexte, page, erreurs };
 }
 
+/** Un écran qui vient d'une interrogation (toutes les 2,5 s) : on laisse le temps à un serveur de test lent. */
+const ATTENTE_INTERROGATION = 15_000;
+
 const nouveauReseau = (): Reseau => ({ coffre: coffreEnMemoire(), envoye: [], coupe: false });
 
 async function chargerExemple(page: Page): Promise<void> {
@@ -88,15 +91,15 @@ async function relier(a: Page, b: Page, options: { bADesDonnees?: boolean; aDeja
     await expect(b.getByRole("heading", { name: r.donnees.titre })).toHaveCount(0);
   }
 
-  await expect(b.getByText(r.saisir.attenteCode)).toBeVisible();
-  await expect(a.getByRole("heading", { name: r.verifier.titre })).toBeVisible();
+  await expect(b.getByText(r.saisir.attenteCode)).toBeVisible({ timeout: ATTENTE_INTERROGATION });
+  await expect(a.getByRole("heading", { name: r.verifier.titre })).toBeVisible({ timeout: ATTENTE_INTERROGATION });
   const codeA = (await a.locator(".code-verification-chiffres").innerText()).trim();
   const codeB = (await b.locator(".code-verification-chiffres").innerText()).trim();
   expect(codeA).toMatch(/^\d{3} ?\d{3}$|^\d{6}$/);
   expect(codeB).toBe(codeA);
 
   await a.getByRole("button", { name: r.verifier.relier }).click();
-  await expect(b.getByRole("heading", { name: r.termine.titre })).toBeVisible();
+  await expect(b.getByRole("heading", { name: r.termine.titre })).toBeVisible({ timeout: ATTENTE_INTERROGATION });
   return code;
 }
 
@@ -271,7 +274,7 @@ test.describe("relier deux appareils", () => {
     await b.page.getByRole("button", { name: r.saisir.titre }).click();
     await b.page.getByLabel(r.saisir.champ).fill(code);
     await b.page.getByRole("button", { name: r.saisir.continuer }).click();
-    await expect(a.page.getByRole("heading", { name: r.verifier.titre })).toBeVisible();
+    await expect(a.page.getByRole("heading", { name: r.verifier.titre })).toBeVisible({ timeout: ATTENTE_INTERROGATION });
     await a.page.getByRole("button", { name: r.verifier.refuser }).click();
 
     await expect(b.page.getByText(r.phases.refusee)).toBeVisible({ timeout: 15_000 });
@@ -344,12 +347,12 @@ for (const viewport of [
         await verifier(b.page, "Relier, saisir");
         await b.page.getByLabel(r.saisir.champ).fill(code);
         await b.page.getByRole("button", { name: r.saisir.continuer }).click();
-        await expect(b.page.getByText(r.saisir.attenteCode)).toBeVisible();
+        await expect(b.page.getByText(r.saisir.attenteCode)).toBeVisible({ timeout: ATTENTE_INTERROGATION });
         await verifier(b.page, "Relier, attente");
-        await expect(a.page.getByRole("heading", { name: r.verifier.titre })).toBeVisible();
+        await expect(a.page.getByRole("heading", { name: r.verifier.titre })).toBeVisible({ timeout: ATTENTE_INTERROGATION });
         await verifier(a.page, "Relier, vérification");
         await a.page.getByRole("button", { name: r.verifier.relier }).click();
-        await expect(b.page.getByRole("heading", { name: r.termine.titre })).toBeVisible();
+        await expect(b.page.getByRole("heading", { name: r.termine.titre })).toBeVisible({ timeout: ATTENTE_INTERROGATION });
         await verifier(b.page, "Relier, terminé");
 
         await a.page.goto("/app/#/profil");
