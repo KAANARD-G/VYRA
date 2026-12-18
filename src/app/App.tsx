@@ -1,8 +1,11 @@
-import { lazy, Suspense, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
 
-import { Symbole } from "../composants/Symbole.tsx";
-import { marque } from "../personnaliser.ts";
-import { fr } from "../textes/fr.ts";
+import { Coque } from "./Coque.tsx";
+import { useDonnees } from "./donnees-react.tsx";
+import { Bientot } from "./ecrans/Bientot.tsx";
+import { Horaire } from "./ecrans/Horaire.tsx";
+import { Profil } from "./ecrans/Profil.tsx";
+import { ongletDe, routeDe } from "./routes.ts";
 
 /** La galerie des composants n'existe pas dans la version publiée : Vite retire ce code en production. */
 const Galerie = __GALERIE__ ? lazy(() => import("./Galerie.tsx").then((m) => ({ default: m.Galerie }))) : null;
@@ -19,9 +22,23 @@ function lireAdresse(): string {
 }
 
 export function App() {
-  const adresse = useSyncExternalStore(abonner, lireAdresse);
+  const route = routeDe(useSyncExternalStore(abonner, lireAdresse));
+  const { etat } = useDonnees();
+  const theme = etat.donnees.theme;
 
-  if (Galerie !== null && adresse === "#composants") {
+  // Le thème choisi par la personne. « Système » laisse le téléphone décider.
+  useEffect(() => {
+    const racine = document.documentElement;
+    if (theme === "systeme" || route === "composants") racine.removeAttribute("data-theme");
+    else racine.dataset.theme = theme;
+  }, [theme, route]);
+
+  // Une seule coque pour tous les écrans : le focus revient en haut quand on change d'écran.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [route]);
+
+  if (Galerie !== null && route === "composants") {
     return (
       <Suspense fallback={null}>
         <Galerie />
@@ -30,10 +47,8 @@ export function App() {
   }
 
   return (
-    <main className="colonne app-socle">
-      <Symbole className="app-symbole" titre={marque.nom} />
-      <h1 className="texte-titre1">{fr.app.titre}</h1>
-      <p className="texte-corps secondaire">{fr.app.socle}</p>
-    </main>
+    <Coque actif={ongletDe(route)}>
+      {route === "profil" ? <Profil /> : route === "horaire" ? <Horaire /> : <Bientot ecran={route === "composants" ? "semaine" : route} />}
+    </Coque>
   );
 }

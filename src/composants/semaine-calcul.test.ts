@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   heuresAffichees,
+  minuteSousLeDoigt,
   ordreDeSuperposition,
+  plageDessinee,
   plageDesHeures,
   positionDuBloc,
   type BlocSemaine,
@@ -72,5 +74,31 @@ describe("ordreDeSuperposition", () => {
   it("dessine l'examen au-dessus des cours et du sport", () => {
     expect(ordreDeSuperposition("examen")).toBeGreaterThan(ordreDeSuperposition("cours"));
     expect(ordreDeSuperposition("examen")).toBeGreaterThan(ordreDeSuperposition("sport"));
+  });
+});
+
+describe("minuteSousLeDoigt et plageDessinee", () => {
+  const plage = { debut: 8, fin: 20 };
+
+  it("arrondit au quart d'heure et reste dans la grille", () => {
+    expect(minuteSousLeDoigt(0, plage)).toBe(8 * 60);
+    expect(minuteSousLeDoigt(0.5, plage)).toBe(14 * 60);
+    expect(minuteSousLeDoigt(1, plage)).toBe(20 * 60);
+    expect(minuteSousLeDoigt(-3, plage)).toBe(8 * 60);
+    expect(minuteSousLeDoigt(9, plage)).toBe(20 * 60);
+    expect(minuteSousLeDoigt(0.51, plage) % 15).toBe(0);
+  });
+
+  it("une plage tirée vers le haut vaut la même que vers le bas", () => {
+    expect(plageDessinee(600, 720, plage, 90)).toEqual({ debutMinute: 600, finMinute: 720 });
+    expect(plageDessinee(720, 600, plage, 90)).toEqual({ debutMinute: 600, finMinute: 720 });
+  });
+
+  it("un simple toucher donne la durée par défaut", () => {
+    expect(plageDessinee(600, 600, plage, 90)).toEqual({ debutMinute: 600, finMinute: 690 });
+  });
+
+  it("un toucher en bas de la grille remonte pour que le bloc tienne", () => {
+    expect(plageDessinee(19 * 60 + 45, 19 * 60 + 45, plage, 90)).toEqual({ debutMinute: 18 * 60 + 30, finMinute: 20 * 60 });
   });
 });

@@ -12,6 +12,8 @@ const MINUTES_PAR_JOUR = 24 * MINUTES_PAR_HEURE;
 export type TypeBloc = "cours" | "sport" | "examen" | "proposition" | "conflit";
 
 export interface BlocSemaine {
+  /** Sert à retrouver le bloc quand on le touche. */
+  readonly id?: string;
   /** 0 pour lundi, 6 pour dimanche. */
   jourIndex: number;
   /** Minutes depuis minuit. */
@@ -77,4 +79,31 @@ export function ordreDeSuperposition(type: TypeBloc): number {
     case "conflit":
       return 5;
   }
+}
+
+const PAS_DE_DESSIN_MINUTES = 15;
+
+/** La minute du jour qui correspond à une hauteur dans la grille, arrondie au quart d'heure. */
+export function minuteSousLeDoigt(fraction: number, plage: PlageHeures): number {
+  const total = (plage.fin - plage.debut) * MINUTES_PAR_HEURE;
+  const brut = plage.debut * MINUTES_PAR_HEURE + Math.min(1, Math.max(0, fraction)) * total;
+  return Math.round(brut / PAS_DE_DESSIN_MINUTES) * PAS_DE_DESSIN_MINUTES;
+}
+
+/**
+ * Une plage dessinée, du premier point au dernier, dans n'importe quel sens. Un simple toucher
+ * (moins d'un quart d'heure) donne un bloc de `dureeParDefaut` minutes, qui reste dans la grille.
+ */
+export function plageDessinee(
+  depart: number,
+  arrivee: number,
+  plage: PlageHeures,
+  dureeParDefaut: number,
+): { debutMinute: number; finMinute: number } {
+  const haut = plage.fin * MINUTES_PAR_HEURE;
+  if (Math.abs(arrivee - depart) < PAS_DE_DESSIN_MINUTES) {
+    const debutMinute = Math.min(depart, haut - dureeParDefaut);
+    return { debutMinute: Math.max(plage.debut * MINUTES_PAR_HEURE, debutMinute), finMinute: Math.min(haut, debutMinute + dureeParDefaut) };
+  }
+  return { debutMinute: Math.min(depart, arrivee), finMinute: Math.max(depart, arrivee) };
 }

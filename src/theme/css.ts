@@ -22,6 +22,7 @@ import {
   trace,
   type NomTheme,
 } from "./theme.ts";
+import { cssMiseEnPage } from "./mise-en-page.ts";
 import { enKebab } from "./noms.ts";
 
 const PX_PAR_REM = 16;
@@ -221,5 +222,6 @@ export function genererCssTheme({ base }: OptionsCss): string {
     ...ecrans,
     mouvementReduit,
     classesTexte(),
+    cssMiseEnPage(),
   ].join("\n\n");
 }

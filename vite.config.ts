@@ -33,7 +33,10 @@ function lireCsp(): string {
 export default defineConfig({
   base,
   // La galerie des composants (/app/#composants) sert à relire le style : elle n'est pas publiée en production.
-  define: { __GALERIE__: JSON.stringify(process.env.CONTEXT !== "production") },
+  define: {
+    __GALERIE__: JSON.stringify(process.env.CONTEXT !== "production"),
+    __VERSION__: JSON.stringify((JSON.parse(readFileSync(resolve(racine, "package.json"), "utf8")) as { version: string }).version),
+  },
   plugins: [react(), pluginVyra({ base, contexte: process.env.CONTEXT })],
   preview: { headers: { "Content-Security-Policy": lireCsp() } },
   build: {

@@ -14,6 +14,10 @@ interface Props {
   inputMode?: "text" | "numeric" | "decimal" | "email" | "url";
   requis?: boolean;
   desactive?: boolean;
+  /** Pour une heure : pas en secondes (900 pour un quart d'heure). */
+  pas?: number;
+  /** Nombre de caractères au plus. */
+  longueurMax?: number;
 }
 
 export function Champ({
@@ -27,6 +31,8 @@ export function Champ({
   inputMode,
   requis = false,
   desactive = false,
+  pas,
+  longueurMax,
 }: Props) {
   const identifiant = useId();
   const idMessage = `${identifiant}-message`;
@@ -47,6 +53,8 @@ export function Champ({
         inputMode={inputMode}
         required={requis}
         disabled={desactive}
+        step={pas}
+        maxLength={longueurMax}
         aria-invalid={enErreur || undefined}
         aria-describedby={message === undefined ? undefined : idMessage}
       />

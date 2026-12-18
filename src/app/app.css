@@ -1,23 +1,120 @@
-/* Écran de départ de l'application. Aucune valeur en dur : tout vient de theme.ts. */
+/* Écrans de l'application. Aucune valeur en dur : tout vient de theme.ts. */
 
-.app-socle {
-  min-height: 100dvh;
+/* ---------- Coque et onglets ---------- */
+
+.ecran {
+  padding-block: var(--espace-24);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--espace-24);
-  padding-block: var(--espace-24) var(--espace-48);
+  gap: var(--espace-32);
 }
 
-.app-socle h1,
-.app-socle p {
+.ecran-entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.ecran-entete p {
   max-width: var(--largeur-texte);
 }
 
-.app-symbole {
-  height: var(--espace-48);
+.bloc-ecran {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  max-width: var(--largeur-texte);
+}
+
+.rangee-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+}
+
+.rangee-boutons .bouton {
+  flex: 1 1 auto;
   width: auto;
+}
+
+.annonce {
+  color: var(--couleur-texte-secondaire);
+  min-height: var(--texte-legende-interligne);
+}
+
+.alerte {
+  max-width: var(--largeur-texte);
+  padding-left: var(--espace-12);
+  border-left: var(--champ-contour-erreur) solid var(--couleur-erreur-texte);
+  color: var(--couleur-erreur-texte);
+}
+
+.lien-retour {
   align-self: flex-start;
-  margin-bottom: auto;
-  color: var(--couleur-logo);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--taille-tactile-min);
+  color: var(--couleur-actif);
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  max-width: var(--largeur-texte);
+  padding-top: var(--espace-16);
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.jours-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+}
+
+.jours-choix .bouton {
+  flex: 1 1 auto;
+  width: auto;
+  padding-inline: var(--espace-12);
+}
+
+.jours-choix-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.jours-choix-groupe legend {
+  padding: 0;
+  margin-bottom: var(--espace-8);
+}
+
+.apercu-changements {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.ligne-profil {
+  justify-content: space-between;
+}
+
+.ligne-profil .bouton {
+  width: auto;
+}
+
+a.bouton {
+  text-decoration: none;
+}
+
+.lien-bloc {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--taille-tactile-min);
 }

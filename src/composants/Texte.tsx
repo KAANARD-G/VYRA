@@ -14,13 +14,14 @@ interface Props {
   /** Chiffres alignés en Inter Medium, pour les heures et les durées. */
   chiffres?: boolean;
   className?: string;
+  id?: string;
   children: ReactNode;
 }
 
 /** Le style est choisi par son nom, jamais par une taille : les tailles vivent dans theme.ts. */
-export function Texte({ variante, balise = "p", secondaire = false, chiffres = false, className, children }: Props) {
+export function Texte({ variante, balise = "p", secondaire = false, chiffres = false, className, id, children }: Props) {
   const classes = [`texte-${enKebab(variante)}`, secondaire ? "secondaire" : "", chiffres ? "chiffres" : "", className ?? ""]
     .filter((c) => c !== "")
     .join(" ");
-  return createElement(balise, { className: classes }, children);
+  return createElement(balise, { className: classes, ...(id === undefined ? {} : { id }) }, children);
 }

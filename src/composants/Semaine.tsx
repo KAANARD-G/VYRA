@@ -1,11 +1,13 @@
-import type { CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 
 import { fr } from "../textes/fr.ts";
 import { formaterHeure } from "./format.ts";
 import {
   heuresAffichees,
+  minuteSousLeDoigt,
   ordreDeSuperposition,
   plageDesHeures,
+  plageDessinee,
   positionDuBloc,
   type BlocSemaine,
 } from "./semaine-calcul.ts";
@@ -20,6 +22,14 @@ interface Props {
   titres?: boolean;
   /** Rend chaque bloc cliquable. */
   onBloc?: (bloc: BlocSemaine) => void;
+  /** Le bloc choisi : il reçoit un contour. */
+  selectionId?: string;
+  /**
+   * Permet de dessiner un bloc : un toucher donne un bloc de `dureeParDefautMinutes`, une souris
+   * qu'on tire donne une plage exacte, au quart d'heure.
+   */
+  onDessin?: (jourIndex: number, debutMinute: number, finMinute: number) => void;
+  dureeParDefautMinutes?: number;
 }
 
 function phraseDuBloc(bloc: BlocSemaine): string {
@@ -29,15 +39,69 @@ function phraseDuBloc(bloc: BlocSemaine): string {
   return suffixe === "" ? base : `${base}, ${suffixe}`;
 }
 
+interface Dessin {
+  jourIndex: number;
+  depart: number;
+  arrivee: number;
+}
+
+const DUREE_PAR_DEFAUT_MINUTES = 90;
+
 /**
  * La grille de la semaine (charte, page 13) : sept colonnes égales, les heures à gauche.
  * Les blocs n'ont aucun angle arrondi. Le sport est en bleu, l'examen est dessiné au-dessus.
  * La version pour lecteur d'écran est une liste : chaque jour contient ses blocs, dites en toutes lettres.
  */
-export function Semaine({ blocs, aujourdhui, titres = false, onBloc }: Props) {
+export function Semaine({
+  blocs,
+  aujourdhui,
+  titres = false,
+  onBloc,
+  selectionId,
+  onDessin,
+  dureeParDefautMinutes = DUREE_PAR_DEFAUT_MINUTES,
+}: Props) {
   const plage = plageDesHeures(blocs);
   const heures = plage.fin - plage.debut;
   const grille = { "--heures": heures } as CSSProperties;
+  const [dessin, setDessin] = useState<Dessin | null>(null);
+  const dessinRef = useRef<Dessin | null>(null);
+
+  const minuteAuPoint = (e: PointerEvent<HTMLElement>): number => {
+    const boite = e.currentTarget.getBoundingClientRect();
+    return minuteSousLeDoigt((e.clientY - boite.top) / boite.height, plage);
+  };
+
+  const commencer = (e: PointerEvent<HTMLLIElement>, jourIndex: number): void => {
+    if (onDessin === undefined || e.button !== 0) return;
+    if (e.target instanceof Element && e.target.closest("button, .semaine-bloc") !== null) return;
+    const minute = minuteAuPoint(e);
+    dessinRef.current = { jourIndex, depart: minute, arrivee: minute };
+    setDessin(dessinRef.current);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const continuer = (e: PointerEvent<HTMLLIElement>): void => {
+    const courant = dessinRef.current;
+    if (courant === null || e.pointerType === "touch") return;
+    dessinRef.current = { ...courant, arrivee: minuteAuPoint(e) };
+    setDessin(dessinRef.current);
+  };
+
+  const terminer = (e: PointerEvent<HTMLLIElement>): void => {
+    const courant = dessinRef.current;
+    dessinRef.current = null;
+    setDessin(null);
+    if (courant === null || onDessin === undefined) return;
+    const arrivee = e.pointerType === "touch" ? courant.depart : minuteAuPoint(e);
+    const { debutMinute, finMinute } = plageDessinee(courant.depart, arrivee, plage, dureeParDefautMinutes);
+    onDessin(courant.jourIndex, debutMinute, finMinute);
+  };
+
+  const annuler = (): void => {
+    dessinRef.current = null;
+    setDessin(null);
+  };
 
   return (
     <div className="semaine" aria-label={fr.composants.semaine.titre} role="group">
@@ -65,8 +129,18 @@ export function Semaine({ blocs, aujourdhui, titres = false, onBloc }: Props) {
           <li className="semaine-midi" aria-hidden="true" style={{ "--haut": `${((12 - plage.debut) / heures) * 100}%` } as CSSProperties} />
           {fr.composants.jours.map((nomJour, jourIndex) => {
             const duJour = blocs.filter((b) => b.jourIndex === jourIndex);
+            const apercu = dessin?.jourIndex === jourIndex ? plageDessinee(dessin.depart, dessin.arrivee, plage, 0) : null;
             return (
-              <li key={nomJour} className={`semaine-jour${aujourdhui === jourIndex ? " est-aujourdhui" : ""}`}>
+              <li
+                key={nomJour}
+                className={`semaine-jour${aujourdhui === jourIndex ? " est-aujourdhui" : ""}${onDessin === undefined ? "" : " peut-dessiner"}`}
+                onPointerDown={(e) => {
+                  commencer(e, jourIndex);
+                }}
+                onPointerMove={continuer}
+                onPointerUp={terminer}
+                onPointerCancel={annuler}
+              >
                 <span className="visuellement-cache">
                   {nomJour}
                   {aujourdhui === jourIndex ? `, ${fr.composants.semaine.aujourdhui}` : ""}
@@ -81,21 +155,41 @@ export function Semaine({ blocs, aujourdhui, titres = false, onBloc }: Props) {
                     } as CSSProperties;
                     const phrase = phraseDuBloc(bloc);
                     const titre = titres ? <span className="semaine-bloc-titre texte-legende masque-mobile" aria-hidden="true">{bloc.titre}</span> : null;
+                    const choisi = bloc.id !== undefined && bloc.id === selectionId;
                     return (
-                      <li key={`${bloc.type}-${bloc.debutMinute}-${bloc.finMinute}`} className={`semaine-bloc bloc-${bloc.type}`} style={style}>
+                      <li
+                        key={bloc.id ?? `${bloc.type}-${bloc.debutMinute}-${bloc.finMinute}`}
+                        className={`semaine-bloc bloc-${bloc.type}${choisi ? " est-selectionne" : ""}`}
+                        style={style}
+                      >
                         {onBloc === undefined ? (
                           <span className="semaine-bloc-contenu">
                             <span className="visuellement-cache">{phrase}</span>
                             {titre}
                           </span>
                         ) : (
-                          <button type="button" className="semaine-bloc-contenu" aria-label={phrase} onClick={() => { onBloc(bloc); }}>
+                          <button
+                            type="button"
+                            className="semaine-bloc-contenu"
+                            aria-label={phrase}
+                            aria-pressed={bloc.id === undefined ? undefined : choisi}
+                            onClick={() => {
+                              onBloc(bloc);
+                            }}
+                          >
                             {titre}
                           </button>
                         )}
                       </li>
                     );
                   })}
+                  {apercu === null ? null : (
+                    <li
+                      className="semaine-bloc bloc-apercu"
+                      aria-hidden="true"
+                      style={{ "--haut": `${positionDuBloc(apercu, plage).hautPourcent}%`, "--hauteur": `${positionDuBloc(apercu, plage).hauteurPourcent}%` } as CSSProperties}
+                    />
+                  )}
                 </ul>
               </li>
             );

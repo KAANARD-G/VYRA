@@ -464,3 +464,43 @@ button.semaine-bloc-contenu {
     opacity: 1;
   }
 }
+
+/* ---------- Dessin dans la grille ---------- */
+
+.semaine-jour.peut-dessiner {
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.bloc-apercu {
+  border: var(--semaine-contour) solid var(--couleur-actif);
+  pointer-events: none;
+}
+
+.semaine-bloc.est-selectionne {
+  outline: var(--semaine-contour) solid var(--couleur-texte);
+  outline-offset: calc(var(--semaine-contour) * -1);
+}
+
+/* ---------- Case à cocher et liste de choix ---------- */
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+  min-height: var(--taille-tactile-min);
+  cursor: pointer;
+}
+
+.case-saisie {
+  flex: none;
+  width: var(--espace-24);
+  height: var(--espace-24);
+  margin: 0;
+  accent-color: var(--couleur-actif);
+}
+
+select.champ-saisie {
+  appearance: auto;
+}

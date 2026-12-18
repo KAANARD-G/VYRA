@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { galerie } from "../src/textes/galerie.ts";
 import { couleurs, taille } from "../src/theme/theme.ts";
+import { surveiller } from "./surveiller.ts";
 
 const ECRANS = [
   { nom: "mobile", largeur: 390, hauteur: 844 },
@@ -19,29 +20,11 @@ function enRgb(hex: string): string {
 
 /** Ouvre la galerie en gardant une trace des erreurs, des violations de sécurité et des requêtes. */
 async function ouvrirGalerie(page: Page) {
-  const erreurs: string[] = [];
-  const hotesExternes: string[] = [];
-  page.on("console", (m) => {
-    if (m.type() === "error" || m.type() === "warning") erreurs.push(m.text());
-  });
-  page.on("pageerror", (e) => erreurs.push(String(e)));
-  page.on("request", (r) => {
-    const url = new URL(r.url());
-    if (url.protocol.startsWith("http") && url.hostname !== "127.0.0.1") hotesExternes.push(url.hostname);
-  });
-  await page.exposeFunction("signalerViolation", (directive: string) => {
-    erreurs.push(`Violation de sécurité : ${directive}`);
-  });
-  await page.addInitScript(() => {
-    document.addEventListener("securitypolicyviolation", (e) => {
-      const hote = window as unknown as { signalerViolation?: (directive: string) => void };
-      hote.signalerViolation?.(e.violatedDirective);
-    });
-  });
+  const surveillance = await surveiller(page);
   await page.goto("/app/#composants");
   await expect(page.getByRole("heading", { level: 1, name: galerie.titre })).toBeVisible();
   await page.evaluate(async () => document.fonts.ready);
-  return { erreurs, hotesExternes };
+  return surveillance;
 }
 
 for (const ecran of ECRANS) {

@@ -9,7 +9,8 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 
 | Étape | Branche | Demande de fusion | État |
 |---|---|---|---|
-| 3 Composants | `claude/laughing-dirac-2xrcr2` | à ouvrir | en cours de finition |
+| 3 Composants | `claude/laughing-dirac-2xrcr2` | n° 7 (vers `main`) | fini, testé, ouverte, non fusionnée |
+| 4 Horaire | `claude/etape-4-horaire` | à ouvrir (vers la branche de l'étape 3) | fini, testé, à pousser |
 
 ## Pour reprendre si la session s'arrête
 
@@ -19,3 +20,16 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 4. Redonner à Claude le brief et la charte (`docs/prive/` n'est pas dans le dépôt).
 
 ## Journal
+
+### Étape 3 (composants)
+- Fait : texte, bouton, champ, ligne, semaine, trace, icône, galerie `/app/#composants` (absente de la production).
+- Testé : `npm run verifier`, 32 tests navigateur (Chromium) dont axe WCAG 2.2 AA sans erreur.
+- Pas testé : Safari iPhone, Firefox et WebKit en local (seulement sur GitHub).
+
+### Étape 4 (horaire)
+- Fait : profils locaux sur l'appareil, saisie de l'horaire (grille + formulaire + liste), export et import `.vyra.json`
+  (voir `docs/FORMAT.md`), navigation à quatre onglets, thème clair / sombre enregistré.
+- Testé : `npm run verifier` (452 tests unitaires), 58 tests navigateur (Chromium) : saisie, copie, rechargement,
+  export puis import dans un contexte neuf, fichiers refusés, axe, débordement à 200 %, cibles de 48.
+- Pas testé : écran tactile réel (glissement sur la grille), Safari iPhone, saisie d'heure sur iOS.
+- Choix : voir les lignes « Étape 4 » de `docs/DECISIONS.md`.

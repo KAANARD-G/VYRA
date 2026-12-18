@@ -77,10 +77,12 @@ test.describe("page publique", () => {
 });
 
 test.describe("application", () => {
-  test("affiche son écran de départ", async ({ page }) => {
+  test("s'ouvre sur la semaine, avec les quatre onglets", async ({ page }) => {
     await page.goto("/app/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(fr.app.titre);
-    await expect(page.getByRole("img", { name: marque.nom })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(fr.app.onglets.semaine);
+    const onglets = page.getByRole("navigation", { name: fr.app.navigation }).getByRole("link");
+    await expect(onglets).toHaveText(Object.values(fr.app.onglets));
+    await expect(page.getByRole("link", { name: fr.app.onglets.semaine })).toHaveAttribute("aria-current", "page");
   });
 });
 

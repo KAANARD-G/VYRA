@@ -12,9 +12,9 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 - Ton horaire reste sur ton appareil.
 - Le code est ouvert (licence MIT) : utilise-le, modifie-le, fais-en ta version.
 
-> **Où en est le projet :** étape 3 sur 11. Le socle (une page publique et un écran de départ),
-> les règles de placement des séances et les composants d’interface (texte, bouton, champ, ligne,
-> semaine, trace) existent, testés. Rien n’est encore utilisable pour planifier une semaine.
+> **Où en est le projet :** étape 4 sur 11. Le socle, les règles de placement, les composants et
+> la saisie de l’horaire (profil local, grille, export et import) existent, testés. Les séances de
+> sport ne sont pas encore proposées.
 
 <img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
 
@@ -97,7 +97,9 @@ netlify.toml          publication
 ```
 
 `src/placement/` contient les règles de placement (du TypeScript pur, sans React ni réseau).
-Les prochaines étapes ajouteront `src/import/` et `src/donnees/`.
+`src/donnees/` range les profils sur l'appareil, `src/plateforme/` est le seul dossier qui touche
+au système (stockage, fichiers). Le format d'export est décrit dans `docs/FORMAT.md`.
+La prochaine étape ajoutera `src/import/`.
 
 ## Confidentialité et garantie
 
