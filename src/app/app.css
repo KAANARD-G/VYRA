@@ -19,6 +19,11 @@
   max-width: var(--largeur-texte);
 }
 
+/* Sur grand écran, un bouton de l'en-tête ne s'étire pas sur toute la largeur. */
+.ecran-entete .bouton {
+  max-width: var(--largeur-texte);
+}
+
 .bloc-ecran {
   display: flex;
   flex-direction: column;
