@@ -5,6 +5,7 @@ import { useDonnees } from "./donnees-react.tsx";
 import { Horaire } from "./ecrans/Horaire.tsx";
 import { Importer } from "./ecrans/Importer.tsx";
 import { Profil } from "./ecrans/Profil.tsx";
+import { Relier } from "./ecrans/Relier.tsx";
 import { Secours } from "./ecrans/Secours.tsx";
 import { SemaineEcran } from "./ecrans/SemaineEcran.tsx";
 import { Semestre } from "./ecrans/Semestre.tsx";
@@ -62,6 +63,8 @@ export function App() {
         <Horaire />
       ) : route === "importer" ? (
         <Importer />
+      ) : route === "relier" ? (
+        <Relier codeInitial={identifiantDe(adresse)} />
       ) : route === "sports" ? (
         <Sports />
       ) : route === "semestre" ? (

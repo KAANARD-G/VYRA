@@ -154,6 +154,11 @@ export const ajouts = {
     bureau: { marge: 72, colonnes: 12, contenuMax: 1200 },
     gouttiere: 16,
   },
+  /**
+   * Un QR code se lit en sombre sur clair, dans les deux thèmes : sur fond sombre, le téléphone qui le scanne
+   * ne le reconnaît pas. Le panneau garde donc les couleurs du thème clair (texte navy sur blanc).
+   */
+  qr: { fond: couleurs.clair.fond, module: couleurs.clair.texte },
   /** Page 12 : 66 caractères au maximum par ligne. */
   largeurTexteCaracteres: 66,
   /** Page 16 : anneau de focus clavier. */

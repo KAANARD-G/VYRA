@@ -8,20 +8,7 @@
  * rayons, les traits et les contours restent en px.
  */
 
-import {
-  ajouts,
-  couleurs,
-  duree,
-  espace,
-  police,
-  rayon,
-  seance,
-  semaine,
-  taille,
-  texte,
-  trace,
-  type NomTheme,
-} from "./theme.ts";
+import { ajouts, couleurs, duree, espace, police, rayon, seance, semaine, taille, texte, trace, type NomTheme } from "./theme.ts";
 import { cssMiseEnPage } from "./mise-en-page.ts";
 import { enKebab } from "./noms.ts";
 
@@ -117,6 +104,8 @@ function variablesCommunes(): Variables {
   v.push(["--focus-decalage", enPx(ajouts.focus.decalage)]);
 
   for (const [role, valeur] of Object.entries(seance)) v.push([`--seance-${enKebab(role)}`, valeur]);
+  v.push(["--qr-fond", ajouts.qr.fond]);
+  v.push(["--qr-module", ajouts.qr.module]);
 
   for (const [nom, [tailleTexte, interligne, approche, graisse]] of Object.entries(texte)) {
     const base = `--texte-${enKebab(nom)}`;
@@ -152,9 +141,7 @@ function classesTexte(): string {
     if (estChiffre) lignes.push("  font-variant-numeric: tabular-nums;");
     classes.push(`.texte-${enKebab(nom)} {\n${lignes.join("\n")}\n}`);
   }
-  classes.push(
-    `.chiffres {\n  font-family: var(--police-texte);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}`,
-  );
+  classes.push(`.chiffres {\n  font-family: var(--police-texte);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}`);
   return classes.join("\n\n");
 }
 

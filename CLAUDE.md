@@ -49,6 +49,7 @@ de secours, `examens.ts` mode examens, `verifier.ts` un créneau est-il possible
 `src/donnees` profils, stockage, export et import (`types.ts`, `valider.ts`, `depot.ts`, `magasin.ts`,
 `evenements.ts`, `exemple.ts`, `sports.ts`, `semaine-vue.ts` : états de la semaine et actions sur les séances, `imprevus.ts` : places pour replacer, cours déplacé, séance de secours, `semestre.ts` : place semaine après semaine, semaines serrées, examens, bilan du dimanche, `allegements.ts` : mode examens, semaines allégées et reprise) · `src/plateforme` seul dossier autorisé à toucher au système (stockage,
 fichiers, hors ligne via `hors-ligne.ts` ; plus tard notifications, partage) · `src/app/ecrans` écrans, `routes.ts` navigation par `#/`.
+`src/synchro` « Relier mes appareils » côté appareil (`moteur.ts` tours de synchronisation, `appairage.ts` liaison par code, `copie.ts` éléments et fusion, `banc.ts` banc d'essai des tests) · `src/serveur-synchro` logique du serveur (sans réseau, testable) · `netlify/functions` branchement sur Netlify Functions et Blobs · `src/plateforme` : `reseau.ts`, `partage.ts` (ordinateur partagé), `synchro-auto.ts` · `src/app/ecrans/Relier.tsx` et `RelierSection.tsx` (Profil) ·
 `src/import` lecture d'un fichier `.ics` (`ics.ts`, bibliothèque ts-ics, MIT) et fusion avec l'horaire (`fusion.ts`) ; écran `src/app/ecrans/Importer.tsx`. L'import par lien et son relais ne sont pas faits.
 
 ## Interdits de design (relire la page 22 de la charte avant chaque écran)

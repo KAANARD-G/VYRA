@@ -11,7 +11,9 @@ import { demanderStockagePersistant } from "../../plateforme/stockage.ts";
 import { fr } from "../../textes/fr.ts";
 import { useDonnees } from "../donnees-react.tsx";
 import { useMaintenant } from "../maintenant.ts";
+import { useSynchro } from "../synchro-react.tsx";
 import { lien } from "../routes.ts";
+import { RelierSection } from "./RelierSection.tsx";
 
 const t = fr.profil;
 const CHOIX_THEME: readonly ChoixTheme[] = ["systeme", "sombre", "clair"];
@@ -22,6 +24,7 @@ interface Apercu {
 
 export function Profil() {
   const { etat, magasin } = useDonnees();
+  const { etat: liaison, synchro } = useSynchro();
   const maintenant = useMaintenant();
   const { donnees } = etat;
   const [annonce, setAnnonce] = useState("");
@@ -144,6 +147,8 @@ export function Profil() {
         </div>
       </section>
 
+      <RelierSection />
+
       <section className="bloc-ecran" aria-labelledby="titre-profils">
         <Texte variante="titre2" balise="h2" id="titre-profils">
           {t.profils.titre}
@@ -220,8 +225,12 @@ export function Profil() {
                 <Bouton
                   variante="supprimer"
                   onClick={() => {
-                    magasin.supprimerProfil(etat.profilId);
-                    setASupprimer(null);
+                    // Un profil relié quitte d'abord la liste des appareils des autres : son secret part avec lui.
+                    const fin = liaison.statut === "non-relie" ? Promise.resolve() : synchro.arreter();
+                    void fin.then(() => {
+                      magasin.supprimerProfil(etat.profilId);
+                      setASupprimer(null);
+                    });
                   }}
                 >
                   {t.profils.confirmer}

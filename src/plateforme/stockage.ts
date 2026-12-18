@@ -30,27 +30,19 @@ export function stockageEnMemoire(): Stockage {
   };
 }
 
-/** `localStorage`, ou la mémoire si le navigateur le bloque (par exemple en navigation privée stricte). */
-export function stockageNavigateur(): Stockage {
-  try {
-    const essai = "__essai__";
-    window.localStorage.setItem(essai, essai);
-    window.localStorage.removeItem(essai);
-  } catch {
-    return stockageEnMemoire();
-  }
-  const local = window.localStorage;
+/** Un `Storage` du navigateur (`localStorage` ou `sessionStorage`), sans jamais lever d'erreur. */
+function stockageWeb(web: Storage): Stockage {
   return {
     lire: (cle) => {
       try {
-        return local.getItem(cle);
+        return web.getItem(cle);
       } catch {
         return null;
       }
     },
     ecrire: (cle, valeur) => {
       try {
-        local.setItem(cle, valeur);
+        web.setItem(cle, valeur);
         return true;
       } catch {
         return false;
@@ -58,7 +50,7 @@ export function stockageNavigateur(): Stockage {
     },
     supprimer: (cle) => {
       try {
-        local.removeItem(cle);
+        web.removeItem(cle);
       } catch {
         // Rien à faire : la clé restera, sans conséquence.
       }
@@ -66,8 +58,8 @@ export function stockageNavigateur(): Stockage {
     cles: (prefixe) => {
       const trouvees: string[] = [];
       try {
-        for (let i = 0; i < local.length; i++) {
-          const cle = local.key(i);
+        for (let i = 0; i < web.length; i++) {
+          const cle = web.key(i);
           if (cle?.startsWith(prefixe) === true) trouvees.push(cle);
         }
       } catch {
@@ -77,6 +69,24 @@ export function stockageNavigateur(): Stockage {
     },
   };
 }
+
+function essayer(obtenir: () => Storage): Stockage {
+  try {
+    const web = obtenir();
+    const essai = "__essai__";
+    web.setItem(essai, essai);
+    web.removeItem(essai);
+    return stockageWeb(web);
+  } catch {
+    return stockageEnMemoire();
+  }
+}
+
+/** `localStorage`, ou la mémoire si le navigateur le bloque (par exemple en navigation privée stricte). */
+export const stockageNavigateur = (): Stockage => essayer(() => window.localStorage);
+
+/** `sessionStorage` : tout disparaît à la fermeture de l'onglet. C'est le stockage de l'ordinateur partagé. */
+export const stockageSession = (): Stockage => essayer(() => window.sessionStorage);
 
 /**
  * Demande au navigateur de ne pas effacer les données quand il manque de place.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { versBase64, versBase32 } from "./codage.ts";
-import { ajouter, cours, creerAppareil, creerBanc, persiste, relier, renommer, supprimer, titreDe, titres } from "./banc.ts";
+import { ajouter, CLE_ETAT, cours, creerAppareil, creerBanc, persiste, relier, renommer, supprimer, titreDe, titres } from "./banc.ts";
 import { ecrireCodeDeSecours } from "./secours.ts";
 import { depuisBase64 } from "./codage.ts";
 import { deriverCles } from "./crypto.ts";
@@ -407,6 +407,24 @@ describe("arrêter et supprimer", () => {
     expect(await a.moteur.demarrerLiaison()).toEqual({ ok: false, raison: "desactive" });
     await a.moteur.synchroniser();
     expect(banc.trace).toHaveLength(0);
+  });
+});
+
+describe("plusieurs profils sur le même appareil", () => {
+  it("a un état de synchronisation par profil, et un profil supprimé emporte son secret", async () => {
+    const { a } = await deuxAppareils();
+    const premier = a.magasin.etat().profilId;
+    expect(a.moteur.etat().statut).toBe("relie");
+    a.magasin.creerProfil("Autre");
+    a.magasin.changerDeProfil(a.magasin.etat().profils.find((p) => p.id !== premier)?.id ?? "");
+    // L'autre profil n'est pas relié : il ne partage rien et n'envoie rien.
+    expect(a.moteur.etat().statut).toBe("non-relie");
+    a.magasin.changerDeProfil(premier);
+    expect(a.moteur.etat().statut).toBe("relie");
+
+    a.magasin.changerDeProfil(a.magasin.etat().profils.find((p) => p.id !== premier)?.id ?? "");
+    a.magasin.supprimerProfil(premier);
+    expect(a.stockage.cles(`${CLE_ETAT}:`)).toEqual([]);
   });
 });
 

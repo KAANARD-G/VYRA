@@ -71,9 +71,9 @@ Deux appareils : **E** déjà relié (il affiche le code), **N** nouveau (il le 
 1. E tire un `idLiaison` (40 bits), un `jetonLiaison` (40 bits) et un `jetonProprietaire` (256 bits), puis crée la liaison
    sur le serveur avec `idLiaison` et les empreintes SHA-256 des deux jetons.
 2. E affiche le **code de liaison** : 16 caractères (`idLiaison` + `jetonLiaison`, alphabet Crockford sans I, L, O, U) et
-   2 caractères de contrôle, en QR code et en texte à recopier. **Il ne contient jamais le secret.** Les caractères de
+   2 caractères de contrôle, en QR code et en texte à recopier. Le QR code contient un **lien** `…/app/#/relier/CODE` : le téléphone le lit avec son appareil photo, et le code reste dans la partie après `#`, que le navigateur n'envoie à personne. L'application la retire de la barre d'adresse à l'ouverture. L'application ne lit pas le QR code elle-même (pas de caméra : `Permissions-Policy: camera=()`). **Il ne contient jamais le secret.** Les caractères de
    contrôle attrapent les fautes de frappe avant tout envoi : une faute ne compte pas parmi les cinq essais.
-3. N saisit ou scanne le code. Si N contient déjà des données, il explique que les deux appareils partageront la même
+3. N saisit le code, ou l'ouvre par le lien du QR code. Si N contient déjà des données, il explique que les deux appareils partageront la même
    semaine et demande confirmation. N tire une paire ECDH P-256 jetable et un nonce de 16 octets, puis envoie son
    **engagement** : `SHA-256(idLiaison, cléPubliqueN, nonce)`. C'est cet envoi qui « utilise » le code : il ne sert qu'une fois.
 4. Le serveur compte les jetons faux. **Au cinquième, la liaison est détruite.** Le code expire **2 minutes** après sa création ;
@@ -88,6 +88,8 @@ Deux appareils : **E** déjà relié (il affiche le code), **N** nouveau (il le 
    chiffre `{secret, …}` et dépose l'enveloppe. N la récupère, la déchiffre, enregistre le secret, crée sa copie.
    Le serveur supprime la liaison dès que N a retiré l'enveloppe.
 10. Le nouvel appareil est signalé sur les autres : « Un nouvel appareil a été relié : … ».
+
+Si E annule l'écran ou demande un nouveau code, `DELETE liaison/{id}` (avec le jeton du propriétaire) détruit l'ancien code tout de suite. Le code est aussi caché quand l'application passe en arrière-plan ; il n'est ni enregistré ni écrit dans un journal.
 
 **Pourquoi l'engagement.** Sans lui, un serveur malhonnête verrait les deux clés, puis essaierait des milliers de paires de
 fausses clés jusqu'à ce que les deux codes à 6 chiffres soient égaux : un million de combinaisons, quelques secondes de calcul.
@@ -178,3 +180,18 @@ différents · appareil retiré qui tente de lire ou d'écrire · aucune donnée
 3. La rotation et la fenêtre où un appareil malveillant agirait le premier.
 4. L'usage des données authentifiées d'AES-GCM et la gestion des IV.
 5. Le stockage du secret dans le navigateur (pas de protection contre quelqu'un qui tient l'appareil déverrouillé).
+
+## Notes de réalisation (écrites après les tests)
+
+- **Une modification est datée à l'instant où elle est faite**, pas à la synchronisation (le moteur écoute le magasin). Sans cela, une
+  modification ancienne pouvait gagner sur une plus récente faite sur un autre appareil.
+- Un code **404** n'est pris pour « copie supprimée » que si la réponse dit `introuvable`. Une autre réponse 404 est une erreur de réseau.
+- **Retirer le seul autre appareil** : il ne reste personne à qui laisser une enveloppe, donc l'ancien compte est supprimé tout de suite.
+  L'appareil retiré lit « La copie en ligne a été supprimée » à sa prochaine mise à jour. À partir de trois appareils, le compte gelé
+  reste jusqu'à ce que chacun ait lu son enveloppe (30 jours au plus), et l'appareil retiré lit « Cet appareil a été retiré ».
+- Un appareil resté hors ligne plus de 30 jours après un retrait peut ne plus retrouver sa place : il doit se relier à nouveau
+  ou utiliser le code de secours.
+- Ouvrir l'écran Profil lance une mise à jour, pour que la liste des appareils soit à jour.
+- **Testé dans un navigateur** (`e2e/relier.spec.ts`) avec le vrai code du serveur et un coffre en mémoire : liaison à deux et à trois
+  appareils, mêmes six chiffres, refus, suppression qui arrive, retrait, réseau coupé puis rétabli, aucune donnée lisible sur le réseau.
+  **Pas testé** : Netlify Blobs réel, deux vrais appareils, un vrai QR code lu par un téléphone.

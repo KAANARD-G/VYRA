@@ -159,6 +159,16 @@ export function creerMoteur(deps: DepsMoteur): Synchro {
     );
   }
 
+  /** Un profil supprimé emporte avec lui son secret : rien ne reste rangé pour un profil qui n'existe plus. */
+  let profilsVus = magasin.etat().profils;
+  function oublierProfilsSupprimes(): void {
+    const profils = magasin.etat().profils;
+    if (profils === profilsVus) return;
+    profilsVus = profils;
+    const vivantes = new Set(profils.map((x) => cleStockage(x.id)));
+    for (const cle of stockage.cles(`${deps.cle}:`)) if (!vivantes.has(cle)) stockage.supprimer(cle);
+  }
+
   let profilVu = magasin.etat().profilId;
   magasin.abonner(() => {
     const id = magasin.etat().profilId;
@@ -167,6 +177,7 @@ export function creerMoteur(deps: DepsMoteur): Synchro {
       erreur = null;
       notifier();
     }
+    oublierProfilsSupprimes();
     noterChangements();
   });
 

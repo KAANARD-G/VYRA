@@ -320,3 +320,67 @@ a.bouton {
   flex-direction: column;
   gap: var(--espace-8);
 }
+
+/* ---------- Relier mes appareils ---------- */
+
+.avertissement {
+  max-width: var(--largeur-texte);
+  padding-left: var(--espace-12);
+  border-left: var(--champ-contour-erreur) solid var(--couleur-action);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.panneau-qr {
+  align-self: flex-start;
+  width: 100%;
+  max-width: calc(var(--espace-72) * 4);
+  background: var(--qr-fond);
+  padding: var(--espace-8);
+}
+
+.code-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--qr-fond);
+}
+
+.code-qr-modules {
+  fill: var(--qr-module);
+}
+
+.code-liaison,
+.code-verification {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.code-liaison-texte {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.code-verification-chiffres {
+  user-select: all;
+}
+
+.formulaire-simple {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  max-width: var(--largeur-texte);
+}
+
+.appareil-nouveau {
+  color: var(--couleur-actif);
+  font-weight: var(--texte-corps-fort-graisse);
+}
+
+.annonce-synchro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
