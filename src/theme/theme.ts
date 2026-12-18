@@ -159,6 +159,17 @@ export const ajouts = {
    * ne le reconnaît pas. Le panneau garde donc les couleurs du thème clair (texte navy sur blanc).
    */
   qr: { fond: couleurs.clair.fond, module: couleurs.clair.texte },
+  /**
+   * Titres de la page publique seulement (accueil, Confidentialité, Aide) : plus grands que les neuf styles de
+   * l'application, pour qu'une phrase se lise de loin. Choix du code, voir docs/DECISIONS.md.
+   * Tailles en px selon la largeur d'écran ; l'interligne et l'approche sont des rapports de la taille.
+   */
+  vitrine: {
+    titre: { mobile: 40, tablette: 60, bureau: 96 },
+    page: { mobile: 40, tablette: 52, bureau: 72 },
+    interligne: 1.02,
+    approche: -0.03,
+  },
   /** Page 12 : 66 caractères au maximum par ligne. */
   largeurTexteCaracteres: 66,
   /** Page 16 : anneau de focus clavier. */

@@ -10,6 +10,7 @@
 
 import { ajouts, couleurs, duree, espace, police, rayon, seance, semaine, taille, texte, trace, type NomTheme } from "./theme.ts";
 import { cssMiseEnPage } from "./mise-en-page.ts";
+import { cssSite } from "./mise-en-page-site.ts";
 import { enKebab } from "./noms.ts";
 
 const PX_PAR_REM = 16;
@@ -104,6 +105,10 @@ function variablesCommunes(): Variables {
   v.push(["--focus-decalage", enPx(ajouts.focus.decalage)]);
 
   for (const [role, valeur] of Object.entries(seance)) v.push([`--seance-${enKebab(role)}`, valeur]);
+  v.push(["--vitrine-titre-taille", enRem(ajouts.vitrine.titre.mobile)]);
+  v.push(["--vitrine-page-taille", enRem(ajouts.vitrine.page.mobile)]);
+  v.push(["--vitrine-interligne", String(ajouts.vitrine.interligne)]);
+  v.push(["--vitrine-approche", `calc(var(--vitrine-titre-taille) * ${String(ajouts.vitrine.approche)})`]);
   v.push(["--qr-fond", ajouts.qr.fond]);
   v.push(["--qr-module", ajouts.qr.module]);
 
@@ -174,6 +179,8 @@ export function genererCssTheme({ base }: OptionsCss): string {
         ["--marge-ecran", enRem(grille.tablette.marge)],
         ["--grille-colonnes", String(grille.tablette.colonnes)],
         ["--semaine-heure", enRem(ajouts.composants.semaineHeure.tablette)],
+        ["--vitrine-titre-taille", enRem(ajouts.vitrine.titre.tablette)],
+        ["--vitrine-page-taille", enRem(ajouts.vitrine.page.tablette)],
       ],
       "  ",
     )}\n  .masque-mobile {\n    display: block;\n  }\n}`,
@@ -183,6 +190,8 @@ export function genererCssTheme({ base }: OptionsCss): string {
         ["--marge-ecran", enRem(grille.bureau.marge)],
         ["--grille-colonnes", String(grille.bureau.colonnes)],
         ["--semaine-heure", enRem(ajouts.composants.semaineHeure.bureau)],
+        ["--vitrine-titre-taille", enRem(ajouts.vitrine.titre.bureau)],
+        ["--vitrine-page-taille", enRem(ajouts.vitrine.page.bureau)],
       ],
       "  ",
     )}\n}`,
@@ -211,5 +220,6 @@ export function genererCssTheme({ base }: OptionsCss): string {
     mouvementReduit,
     classesTexte(),
     cssMiseEnPage(),
+    cssSite(),
   ].join("\n\n");
 }
