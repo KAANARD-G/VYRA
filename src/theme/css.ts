@@ -107,6 +107,8 @@ function variablesCommunes(): Variables {
   for (const [role, valeur] of Object.entries(seance)) v.push([`--seance-${enKebab(role)}`, valeur]);
   v.push(["--vitrine-titre-taille", enRem(ajouts.vitrine.titre.mobile)]);
   v.push(["--vitrine-page-taille", enRem(ajouts.vitrine.page.mobile)]);
+  v.push(["--vitrine-chiffre-taille", enRem(ajouts.vitrine.chiffre.mobile)]);
+  v.push(["--vitrine-manifeste-taille", enRem(ajouts.vitrine.manifeste.mobile)]);
   v.push(["--vitrine-interligne", String(ajouts.vitrine.interligne)]);
   v.push(["--vitrine-approche", `calc(var(--vitrine-titre-taille) * ${String(ajouts.vitrine.approche)})`]);
   v.push(["--qr-fond", ajouts.qr.fond]);
@@ -181,6 +183,8 @@ export function genererCssTheme({ base }: OptionsCss): string {
         ["--semaine-heure", enRem(ajouts.composants.semaineHeure.tablette)],
         ["--vitrine-titre-taille", enRem(ajouts.vitrine.titre.tablette)],
         ["--vitrine-page-taille", enRem(ajouts.vitrine.page.tablette)],
+        ["--vitrine-chiffre-taille", enRem(ajouts.vitrine.chiffre.tablette)],
+        ["--vitrine-manifeste-taille", enRem(ajouts.vitrine.manifeste.tablette)],
       ],
       "  ",
     )}\n  .masque-mobile {\n    display: block;\n  }\n}`,
@@ -192,6 +196,8 @@ export function genererCssTheme({ base }: OptionsCss): string {
         ["--semaine-heure", enRem(ajouts.composants.semaineHeure.bureau)],
         ["--vitrine-titre-taille", enRem(ajouts.vitrine.titre.bureau)],
         ["--vitrine-page-taille", enRem(ajouts.vitrine.page.bureau)],
+        ["--vitrine-chiffre-taille", enRem(ajouts.vitrine.chiffre.bureau)],
+        ["--vitrine-manifeste-taille", enRem(ajouts.vitrine.manifeste.bureau)],
       ],
       "  ",
     )}\n}`,

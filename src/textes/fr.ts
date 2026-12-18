@@ -18,6 +18,18 @@ export const fr = {
     promesse: "Ta semaine change. Ton sport s’adapte.",
     accroche: `${marque.nom} place ton sport dans les trous de ton horaire. Quand un cours bouge, elle propose une autre place.`,
     ouvrir: "Ouvrir l’application",
+    mesures: {
+      libelle: `${marque.nom} en trois chiffres`,
+      liste: [
+        { valeur: "3", texte: "séances par semaine, placées pour toi" },
+        { valeur: "0", texte: "compte à créer" },
+        { valeur: "2 min", texte: "pour saisir ton horaire" },
+      ],
+    },
+    rythme: {
+      titre: "Tiens ton rythme.",
+      texte: "Un cours bouge, ta séance trouve une autre place. Tu ne perds pas ta semaine. Sauter une séance n’est jamais un échec.",
+    },
     semaineLibelle: "Une semaine : un cours bouge, et la séance de sport change de place.",
     semaineLegende: "Un cours bouge. Ta séance trouve une autre place.",
     donnees: {
