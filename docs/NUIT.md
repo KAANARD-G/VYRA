@@ -15,7 +15,7 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | 6 Imprévus | `claude/etape-6-imprevus` | n° 10 (vers `main`, contient les étapes 3 à 5) | fini, testé, ouverte, non fusionnée |
 | 7 Import (fichier .ics) | `claude/etape-7-import` | n° 11 (vers `main`, contient les étapes 3 à 6) | fichier fini, testé, ouverte, non fusionnée ; lien et relais pas faits |
 | 8 Semestre | `claude/etape-8-semestre` | n° 12 (vers `main`, contient les étapes 3 à 7) | fini, testé, ouverte, non fusionnée |
-| 9 Site et PWA | `claude/etape-9-pwa` | à ouvrir (vers `main`, contient les étapes 3 à 8) | installation et hors ligne finis et testés ; démonstration pas faite |
+| 9 Site et PWA | `claude/etape-9-pwa` | n° 13 (vers `main`, contient les étapes 3 à 8) | installation et hors ligne finis et testés, ouverte, non fusionnée ; démonstration pas faite |
 
 ## Pour reprendre si la session s'arrête
 
