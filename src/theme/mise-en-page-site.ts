@@ -14,9 +14,16 @@ export function cssSite(): string {
   const { tablette, bureau } = ajouts.rupture;
   return `/* ---------- page publique : titres, plans, dessin de la semaine ---------- */
 
+/* L'accueil seul est sur le fond de l'énergie (citron en clair). Les pages de texte restent sur le fond de lecture. */
+.page-accueil {
+  background-color: var(--couleur-fond-accueil);
+  --couleur-surface: var(--couleur-fond-accueil);
+  --couleur-texte-secondaire: var(--couleur-texte-secondaire-accueil);
+}
+
 .vitrine {
   background-color: var(--couleur-surface);
-  border-bottom: var(--filet) solid var(--couleur-ligne);
+  border-bottom: var(--filet) solid var(--couleur-ligne-accueil);
 }
 
 .vitrine-contenu {
@@ -71,7 +78,7 @@ export function cssSite(): string {
 .vitrine-plan {
   padding: var(--espace-16);
   background-color: var(--couleur-fond);
-  border: var(--filet) solid var(--couleur-ligne);
+  border: var(--filet) solid var(--couleur-ligne-accueil);
 }
 
 .hero-semaine {
@@ -92,22 +99,27 @@ export function cssSite(): string {
 
 .hero-cours {
   fill: var(--couleur-cours);
-  stroke: var(--couleur-fond);
+  stroke: var(--couleur-texte-secondaire);
   stroke-width: 1;
   transform-box: fill-box;
 }
 
 .hero-sport {
-  fill: var(--couleur-sport);
+  fill: var(--couleur-prochaine);
   stroke: var(--couleur-fond);
   stroke-width: 1;
   transform-box: fill-box;
 }
 
+.hero-hachure {
+  stroke: var(--couleur-texte);
+}
+
+/* Séance sans place : hachures et trait épais dans la couleur du texte, jamais une couleur seule. */
 .hero-conflit {
-  fill: none;
-  stroke: var(--couleur-place-manque);
-  stroke-width: 2;
+  fill: url(#hero-hachure);
+  stroke: var(--couleur-texte);
+  stroke-width: 3;
   opacity: 0;
 }
 
@@ -223,10 +235,10 @@ export function cssSite(): string {
   letter-spacing: var(--vitrine-approche);
 }
 
-/* Une bande de la couleur de surface, bord à bord. */
+/* Une bande de lecture, bord à bord : blanche en clair, bleu foncé en sombre. */
 .bande {
-  background-color: var(--couleur-surface);
-  border-block: var(--filet) solid var(--couleur-ligne);
+  background-color: var(--couleur-bande-accueil);
+  border-block: var(--filet) solid var(--couleur-ligne-accueil);
 }
 
 .bande-contenu {

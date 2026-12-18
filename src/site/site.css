@@ -127,6 +127,12 @@
   border-top: var(--filet) solid var(--couleur-ligne);
 }
 
+/* Sur le fond de l'accueil, les filets prennent la couleur d'accent : le citron clair y serait invisible. */
+.page-accueil .etapes li,
+.page-accueil .question {
+  border-top-color: var(--couleur-ligne-accueil);
+}
+
 .question {
   border-top: var(--filet) solid var(--couleur-ligne);
   padding-block: var(--espace-8);

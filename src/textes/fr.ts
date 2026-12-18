@@ -148,8 +148,15 @@ export const fr = {
     semaine: {
       titre: "Ta semaine",
       aujourdhui: "aujourd’hui",
-      types: { cours: "Cours", sport: "Sport", examen: "Examen", proposition: "Proposition", conflit: "Conflit" },
-      suffixes: { cours: "", sport: "", examen: "", proposition: "proposition", conflit: "conflit" },
+      types: {
+        cours: "Cours",
+        sport: "Sport",
+        prochaine: "Prochaine séance",
+        examen: "Examen",
+        proposition: "Proposition",
+        conflit: "Conflit",
+      },
+      suffixes: { cours: "", sport: "", prochaine: "", examen: "examen", proposition: "proposition", conflit: "conflit" },
       de: "de",
       a: "à",
       heure: "h",

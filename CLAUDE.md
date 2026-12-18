@@ -57,7 +57,7 @@ fichiers, hors ligne via `hors-ligne.ts` ; plus tard notifications, partage) · 
 Pas de dégradé, d'ombre, de flou, de carte arrondie empilée, d'emoji, d'anneau, de jauge, de série
 de jours, de pilule, de surtitre en petites capitales, de texte centré, de violet, de turquoise, de
 gris neutre, de noir pur, de phrase d'accroche vague. Une couleur par sport : non, le sport est en
-bleu. Un seul bouton principal et un seul chiffreXL par écran. Un seul signal rouge par écran.
+cobalt. Un seul bouton principal et un seul chiffreXL par écran. Il n'y a pas de rouge : un conflit ou une erreur se dit par des hachures, un trait épais, une icône et une phrase, jamais par une couleur seule. Le rose est réservé à la prochaine séance.
 Le logo et le symbole ne se collent jamais ; le logo est d'une seule couleur.
 
 Aucune couleur, taille ou marge en dur : tout vient de `src/theme/theme.ts` (un test le vérifie).

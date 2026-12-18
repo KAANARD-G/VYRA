@@ -87,7 +87,7 @@ export function rendreSite({ base }: OptionsRendu): string {
     .split(/(?<=\.)\s+/)
     .map((phrase) => `<span class="vitrine-ligne">${echapper(phrase.slice(0, -1))}<span class="point">.</span></span>`)
     .join(" ");
-  return `<div class="page">
+  return `<div class="page page-accueil">
   ${entete(base, true)}
   <main class="principal">
     <section class="vitrine">

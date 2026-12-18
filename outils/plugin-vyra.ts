@@ -149,12 +149,12 @@ function preparerFichiers(options: OptionsPluginVyra): FichierGenere[] {
     {
       nom: "symbole.svg",
       type: "image/svg+xml",
-      contenu: symboleSvg({ forme: couleurs.marque.bleu, point: couleurs.marque.rouge }),
+      contenu: symboleSvg({ forme: couleurs.marque.cobalt, point: couleurs.marque.rose }),
     },
     {
       nom: "favicon.svg",
       type: "image/svg+xml",
-      contenu: iconeSvg({ fond: couleurs.marque.navy, forme: couleurs.marque.bleu, point: couleurs.marque.rouge }),
+      contenu: iconeSvg({ fond: couleurs.marque.cobalt, forme: couleurs.marque.blanc, point: couleurs.marque.citron }),
     },
     { nom: "robots.txt", type: "text/plain; charset=utf-8", contenu: robots },
     { nom: "manifest.webmanifest", type: "application/manifest+json; charset=utf-8", contenu: manifeste(options.base) },

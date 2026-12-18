@@ -25,9 +25,25 @@ describe("jetons de la charte (page 23)", () => {
     expect(Object.keys(ajouts.couleurs.clair).sort()).toEqual(Object.keys(ajouts.couleurs.sombre).sort());
   });
 
-  it("le fond sombre est Midnight Navy et le fond clair est blanc", () => {
-    expect(sombre.fond).toBe(marque.navy);
-    expect(clair.fond).toBe("#FFFFFF");
+  it("le fond sombre est le bleu cobalt, le fond clair est blanc et le fond de l'accueil clair est le jaune citron", () => {
+    expect(sombre.fond).toBe(marque.cobalt);
+    expect(clair.fond).toBe(marque.blanc);
+    expect(clair.fondAccueil).toBe(marque.citron);
+  });
+
+  it("le rose n'existe que dans le thème clair, pour la prochaine séance", () => {
+    expect(clair.prochaine).toBe(marque.rose);
+    const rose = marque.rose.toLowerCase();
+    const emplois = (theme: Record<string, string>) => Object.values(theme).filter((c) => c.toLowerCase() === rose);
+    expect(emplois(clair)).toHaveLength(1);
+    expect(emplois(sombre)).toHaveLength(0);
+  });
+
+  it("aucun rôle de couleur n'est rouge ou rosé hors de la prochaine séance : un conflit ou une erreur n'est jamais rose", () => {
+    for (const theme of [clair, sombre]) {
+      expect(theme.erreurTexte).toBe(theme.texte);
+      expect(theme.placeManque).toBe(theme.texte);
+    }
   });
 
   it("l'échelle d'espacement est croissante et s'arrête à 72", () => {
@@ -43,22 +59,19 @@ describe("jetons de la charte (page 23)", () => {
   });
 });
 
-describe("contrastes de la charte (page 9), recalculés depuis les jetons", () => {
+describe("contrastes de la palette, recalculés depuis les jetons", () => {
   const tableau: [string, string, string, number][] = [
-    ["Blanc sur Midnight Navy", "#FFFFFF", marque.navy, 16.43],
-    ["Acier clair sur Midnight Navy", sombre.texteSecondaire, marque.navy, 8.5],
-    ["Rouge clair sur Midnight Navy", sombre.erreurTexte, marque.navy, 6.49],
-    ["Léman Blue sur Midnight Navy", marque.bleu, marque.navy, 5.55],
-    ["Midnight Navy sur Léman Blue", marque.navy, marque.bleu, 5.55],
-    ["Midnight Navy sur Light Grey", marque.navy, clair.surface, 15.15],
-    ["Acier sur blanc", clair.texteSecondaire, "#FFFFFF", 6.42],
-    ["Bleu texte sur blanc", clair.actif, "#FFFFFF", 6.25],
-    ["Rouge texte sur blanc", clair.erreurTexte, "#FFFFFF", 5.99],
-    ["Blanc sur Vital Red", "#FFFFFF", marque.rouge, 4.21],
-    ["Vital Red sur Midnight Navy", marque.rouge, marque.navy, 3.9],
-    ["Blanc sur Léman Blue", "#FFFFFF", marque.bleu, 2.96],
-    ["Léman Blue sur blanc", marque.bleu, "#FFFFFF", 2.96],
-    ["Vital Red sur Léman Blue", marque.rouge, marque.bleu, 1.42],
+    ["Bleu cobalt sur jaune citron", marque.cobalt, marque.citron, 7.15],
+    ["Bleu cobalt sur blanc", marque.cobalt, marque.blanc, 9.25],
+    ["Blanc sur bleu cobalt", marque.blanc, marque.cobalt, 9.25],
+    ["Jaune citron sur bleu cobalt", marque.citron, marque.cobalt, 7.15],
+    ["Blanc sur rose vif : seulement dès 24 px, ou 19 px en gras", marque.blanc, marque.rose, 3.94],
+    ["Texte secondaire clair sur blanc", clair.texteSecondaire, clair.fond, 5.47],
+    ["Texte secondaire clair sur la surface", clair.texteSecondaire, clair.surface, 4.95],
+    ["Texte secondaire sombre sur cobalt", sombre.texteSecondaire, sombre.fond, 6.83],
+    ["Texte secondaire sombre sur la surface", sombre.texteSecondaire, sombre.surface, 9.02],
+    ["Blanc sur bouton appuyé clair", clair.surAction, clair.actionAppuyee, 12.22],
+    ["Bleu cobalt sur bouton appuyé sombre", sombre.surAction, sombre.actionAppuyee, 6.07],
   ];
 
   it.each(tableau)("%s", (_nom, avantPlan, arrierePlan, attendu) => {
@@ -66,8 +79,29 @@ describe("contrastes de la charte (page 9), recalculés depuis les jetons", () =
     expect(Math.abs(mesure - attendu)).toBeLessThan(0.011);
   });
 
-  it("Slate Grey sur blanc fait 3,14 : réservé aux icônes, jamais au petit texte", () => {
-    expect(rapportContraste(ajouts.couleurs.clair.inactif, "#FFFFFF")).toBeCloseTo(3.14, 2);
+  it("les couleurs interdites ensemble restent hors de portée des rôles : pas de rose sur cobalt, de jaune sur blanc, de blanc sur jaune", () => {
+    expect(rapportContraste(marque.rose, marque.cobalt)).toBeLessThan(3);
+    expect(rapportContraste(marque.citron, marque.blanc)).toBeLessThan(1.5);
+    expect(rapportContraste(marque.blanc, marque.citron)).toBeLessThan(1.5);
+  });
+
+  it("le texte et le texte secondaire de l'accueil respectent 4,5 sur son fond, dans les deux thèmes", () => {
+    for (const theme of [clair, sombre]) {
+      expect(rapportContraste(theme.texte, theme.fondAccueil)).toBeGreaterThanOrEqual(4.5);
+      expect(rapportContraste(theme.texteSecondaireAccueil, theme.fondAccueil)).toBeGreaterThanOrEqual(4.5);
+      expect(rapportContraste(theme.texte, theme.bandeAccueil)).toBeGreaterThanOrEqual(4.5);
+      expect(rapportContraste(theme.texteSecondaireAccueil, theme.bandeAccueil)).toBeGreaterThanOrEqual(4.5);
+      expect(rapportContraste(theme.ligneAccueil, theme.fondAccueil)).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("la prochaine séance : texte lisible sur son fond (rose : texte large seulement)", () => {
+    expect(rapportContraste(clair.surProchaine, clair.prochaine)).toBeGreaterThanOrEqual(3.9);
+    expect(rapportContraste(sombre.surProchaine, sombre.prochaine)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("l'icône inactive claire (cobalt clair) atteint 3 sur blanc", () => {
+    expect(rapportContraste(ajouts.couleurs.clair.inactif, clair.fond)).toBeGreaterThanOrEqual(3);
   });
 });
 
@@ -125,16 +159,17 @@ describe("contrastes des composants, dans les deux thèmes", () => {
 
   it.each(themes)("thème %s : le texte d'un bloc de semaine respecte 4,5 sur son bloc", (_nom, c) => {
     expect(rapportContraste(c.texte, c.cours)).toBeGreaterThanOrEqual(4.5);
-    expect(rapportContraste(c.fond, c.sport)).toBeGreaterThanOrEqual(4.5);
-    expect(rapportContraste(c.fond, c.examen)).toBeGreaterThanOrEqual(4.5);
+    expect(rapportContraste(c.surSport, c.sport)).toBeGreaterThanOrEqual(4.5);
+    expect(rapportContraste(c.texte, c.fond)).toBeGreaterThanOrEqual(4.5);
+    expect(rapportContraste(c.examen, c.fond)).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each(themes)("thème %s : le contour d'une proposition et d'un conflit atteint 3 sur le fond", (_nom, c) => {
-    expect(rapportContraste(c.actif, c.fond)).toBeGreaterThanOrEqual(3);
+    expect(rapportContraste(c.texte, c.fond)).toBeGreaterThanOrEqual(3);
     expect(rapportContraste(c.placeManque, c.fond)).toBeGreaterThanOrEqual(3);
   });
 
-  it.each(themes)("thème %s : le texte rouge d'une erreur et d'un bouton « supprimer » respecte 4,5", (_nom, c) => {
+  it.each(themes)("thème %s : le texte d'une erreur et d'un bouton « supprimer » respecte 4,5", (_nom, c) => {
     expect(rapportContraste(c.erreurTexte, c.fond)).toBeGreaterThanOrEqual(4.5);
     expect(rapportContraste(c.erreurTexte, c.surface)).toBeGreaterThanOrEqual(4.5);
   });

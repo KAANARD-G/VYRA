@@ -60,6 +60,7 @@ export function dessinSemaine(libelle: string): string {
     )
     .join("");
   return `<svg class="hero-semaine" viewBox="0 0 ${String(largeur)} ${String(hauteur)}" role="img" aria-label="${libelle}" focusable="false">
+    <defs><pattern id="hero-hachure" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hero-hachure" x1="0" y1="0" x2="0" y2="6" stroke-width="2"/></pattern></defs>
     ${jours}${heures}
     <line class="hero-filet" x1="${String(GAUCHE)}" x2="${String(largeur)}" y1="${String(y(12))}" y2="${String(y(12))}"/>
     ${COURS_FIXES.map((b) => rect("hero-cours", b)).join("\n    ")}

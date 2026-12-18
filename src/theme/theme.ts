@@ -12,49 +12,69 @@
  * Pour faire ta propre version : change les valeurs ici, rien d'autre.
  */
 
+/**
+ * Palette : jaune citron pour l'énergie, bleu cobalt pour le texte et l'action, rose vif pour la prochaine séance
+ * et rien d'autre, blanc pour les écrans où il y a beaucoup à lire. Le rouge n'existe plus : un conflit ou une
+ * erreur se dit par des hachures, un trait épais, une icône et une phrase, dans la couleur du texte.
+ */
 export const couleurs = {
   marque: {
-    navy: "#03203D",
-    bleu: "#639CC5",
-    rouge: "#EB2F33",
+    cobalt: "#1734BE",
+    citron: "#F8E45C",
+    rose: "#ED2B8C",
+    blanc: "#FFFFFF",
   },
   sombre: {
-    fond: "#03203D",
-    fondModal: "#021629",
-    surface: "#0B2E52",
-    ligne: "#1C456F",
-    cours: "#1C456F",
-    sport: "#639CC5",
+    fond: "#1734BE",
+    fondAccueil: "#1734BE",
+    fondModal: "#0F2693",
+    surface: "#0F2693",
+    ligne: "#4A5FD0",
+    cours: "#0F2693",
+    sport: "#FFFFFF",
+    surSport: "#1734BE",
+    prochaine: "#F8E45C",
+    surProchaine: "#1734BE",
     examen: "#FFFFFF",
     texte: "#FFFFFF",
-    texteSecondaire: "#A9BDCF",
-    action: "#639CC5",
-    actionAppuyee: "#7FB0D3",
-    surAction: "#03203D",
-    actif: "#639CC5",
-    placeLarge: "#639CC5",
+    texteSecondaire: "#D5DCFF",
+    texteSecondaireAccueil: "#D5DCFF",
+    ligneAccueil: "#D5DCFF",
+    bandeAccueil: "#0F2693",
+    action: "#F8E45C",
+    actionAppuyee: "#E6D34A",
+    surAction: "#1734BE",
+    actif: "#F8E45C",
+    placeLarge: "#F8E45C",
     placeJuste: "#FFFFFF",
-    placeManque: "#EB2F33",
-    erreurTexte: "#FF7A75",
+    placeManque: "#FFFFFF",
+    erreurTexte: "#FFFFFF",
   },
   clair: {
     fond: "#FFFFFF",
-    fondModal: "#03203D",
-    surface: "#F3F6F9",
-    ligne: "#CFDAE4",
-    cours: "#CFDAE4",
-    sport: "#2A6590",
-    examen: "#03203D",
-    texte: "#03203D",
-    texteSecondaire: "#4A6178",
-    action: "#03203D",
-    actionAppuyee: "#0B2E52",
+    fondAccueil: "#F8E45C",
+    fondModal: "#1734BE",
+    surface: "#FDF5BF",
+    ligne: "#E6D34A",
+    cours: "#FDF5BF",
+    sport: "#1734BE",
+    surSport: "#FFFFFF",
+    prochaine: "#ED2B8C",
+    surProchaine: "#FFFFFF",
+    examen: "#1734BE",
+    texte: "#1734BE",
+    texteSecondaire: "#4A5FD0",
+    texteSecondaireAccueil: "#1734BE",
+    ligneAccueil: "#1734BE",
+    bandeAccueil: "#FFFFFF",
+    action: "#1734BE",
+    actionAppuyee: "#0F2693",
     surAction: "#FFFFFF",
-    actif: "#2A6590",
-    placeLarge: "#2A6590",
-    placeJuste: "#03203D",
-    placeManque: "#EB2F33",
-    erreurTexte: "#C4191E",
+    actif: "#1734BE",
+    placeLarge: "#1734BE",
+    placeJuste: "#4A5FD0",
+    placeManque: "#1734BE",
+    erreurTexte: "#1734BE",
   },
 } as const;
 
@@ -78,11 +98,11 @@ export const texte = {
 
 // écran plein pendant une séance
 export const seance = {
-  fond: "#639CC5",
-  motif: "#75A9CE",
-  texte: "#03203D",
-  action: "#03203D",
-  surAction: "#FFFFFF",
+  fond: "#1734BE",
+  motif: "#0F2693",
+  texte: "#FFFFFF",
+  action: "#F8E45C",
+  surAction: "#1734BE",
 } as const;
 
 export const espace = [4, 8, 12, 16, 24, 32, 48, 72] as const;
@@ -113,6 +133,8 @@ export const semaine = {
   fin: 20,
   ecart: 4,
   contour: 2, // heures, px
+  hachureTrait: 2, // séance sans place : épaisseur d'un trait, px
+  hachurePas: 8, // séance sans place : distance entre deux traits, px
 } as const;
 
 export const duree = {
@@ -132,15 +154,15 @@ export const ajouts = {
   /** Rôles de couleur qui n'ont pas de ligne dans les jetons de la page 23. */
   couleurs: {
     sombre: {
-      // Slate Grey, page 8 : icônes inactives et jours passés, jamais du petit texte.
-      inactif: "#8493A3",
-      // Page 5 : bleu sur Navy en version principale.
-      logo: couleurs.marque.bleu,
+      // Icônes inactives et jours passés, jamais du petit texte.
+      inactif: "#D5DCFF",
+      // Blanc sur cobalt.
+      logo: couleurs.marque.blanc,
     },
     clair: {
-      inactif: "#8493A3",
-      // Page 5 : Navy sur blanc ou Light Grey.
-      logo: couleurs.marque.navy,
+      inactif: "#4A5FD0",
+      // Cobalt sur blanc ou sur jaune.
+      logo: couleurs.marque.cobalt,
     },
   },
   /** Page 4 et page 24 : approche du logo, −0,03 em. */
@@ -156,7 +178,7 @@ export const ajouts = {
   },
   /**
    * Un QR code se lit en sombre sur clair, dans les deux thèmes : sur fond sombre, le téléphone qui le scanne
-   * ne le reconnaît pas. Le panneau garde donc les couleurs du thème clair (texte navy sur blanc).
+   * ne le reconnaît pas. Le panneau garde donc les couleurs du thème clair (texte cobalt sur blanc).
    */
   qr: { fond: couleurs.clair.fond, module: couleurs.clair.texte },
   /**
