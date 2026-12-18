@@ -13,8 +13,10 @@ connectées, IA dans l'application. Une idée de ce type va dans `docs/IDEES.md`
 
 ## Priorité des règles (la plus haute gagne ; signaler toute contradiction)
 
-1. Sécurité et confidentialité : aucune donnée personnelle ne quitte l'appareil, aucun traceur,
-   un lien de calendrier est un secret (jamais dans une adresse, un journal ou une erreur).
+1. Sécurité et confidentialité : aucune donnée personnelle ne quitte l'appareil en clair, aucun traceur,
+   un lien de calendrier est un secret (jamais dans une adresse, un journal ou une erreur). Une seule exception,
+   facultative et voulue par la personne : « Relier mes appareils » envoie des copies chiffrées de bout en bout,
+   sans que le serveur reçoive jamais le secret (`docs/SYNCHRO.md`).
 2. Règles de placement (`src/placement/`, étape 2) : constantes dans `config.ts`, jamais
    modifiées sans accord. Si un test de contrôle échoue, on corrige le code, pas la valeur attendue.
 3. Charte graphique (résumé dans `docs/DESIGN.md`).
