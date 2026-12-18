@@ -1,20 +1,123 @@
 # VYRA
 
-Ta semaine change. Ton sport s'adapte.
+**Ta semaine change. Ton sport s’adapte.**  
+*Study. Move. Adapt.*
 
-VYRA est une application web gratuite et open source. Elle place les séances de
-sport des étudiants et des gymnasiens dans les trous de leur horaire, et propose
-une autre place quand un cours bouge. Aucun compte, aucune publicité : les données
-restent sur l'appareil.
+VYRA est une application web gratuite et open source pour les étudiants et les
+gymnasiens qui font du sport environ trois fois par semaine. Elle place les séances
+dans les trous de l’horaire, trajet et douche compris. Quand un cours bouge, elle
+propose une autre place. La personne décide : rien ne bouge sans son accord.
 
-**Statut : en construction.** Rien n'est encore utilisable.
+- Aucun compte, aucun serveur, aucune publicité, aucun traceur.
+- Ton horaire reste sur ton appareil.
+- Le code est ouvert (licence MIT) : utilise-le, modifie-le, fais-en ta version.
 
-Le code est publié sous licence MIT (voir `LICENSE`). Le logiciel est fourni sans
-garantie.
+> **Où en est le projet :** étape 1 sur 11 (le socle). Une page publique et un écran
+> de départ de l’application existent. Le placement des séances n’est pas encore là.
+> Rien n’est utilisable pour planifier une semaine.
+
+<img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
+
+## Lancer le projet chez toi
+
+Il faut [Node.js](https://nodejs.org) 22.13 ou plus récent. Aucune clé, aucun compte,
+aucun service externe.
+
+```bash
+git clone https://github.com/KAANARD-G/VYRA.git && cd VYRA
+```
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Ouvre ensuite l’adresse affichée (en général `http://localhost:5173`). La page publique est
+à la racine, l’application est sous `/app/`.
+
+## Vérifier que tout va bien
+
+```bash
+npm run verifier
+```
+
+Cette commande lance le contrôle des types, le lint (qui relève les erreurs de style et de
+logique), les tests, la construction du site et la vérification des licences. Les tests dans un
+vrai navigateur se lancent à part :
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm run test:e2e
+```
+
+## Publier ta propre copie
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/KAANARD-G/VYRA)
+
+Le fichier `netlify.toml` contient déjà la commande de construction, le dossier publié, les
+redirections et les en-têtes de sécurité. Le projet n’a besoin d’aucun secret.
+
+**Si tu publies ta copie, prends un autre nom et un autre logo** (surtout sur un store), pour
+éviter la confusion avec ce projet. La licence MIT couvre le code, pas la marque.
+
+## Changer le nom, les textes, les couleurs
+
+| Quoi | Où |
+|---|---|
+| Nom, signature, lien du code, langue, fuseau | `src/personnaliser.ts` |
+| Toutes les phrases de l’interface | `src/textes/` |
+| Couleurs, polices, tailles, espaces | `src/theme/theme.ts` |
+
+Un changement de nom se fait à un seul endroit. Un test échoue si le nom est écrit en dur ailleurs.
+
+## Structure
+
+```
+index.html            page publique (HTML produit à la construction, lisible sans JavaScript)
+app/index.html        application
+src/
+  site/               pages publiques
+  app/                écrans, navigation
+  composants/         éléments d'interface réutilisables
+  marque/             le symbole
+  textes/             tous les textes
+  theme/              jetons de design et CSS généré
+  personnaliser.ts    nom et réglages de base
+outils/               construction, licences, règles du code
+e2e/                  tests dans un navigateur
+public/polices/       Space Grotesk et Inter (licence SIL OFL)
+docs/                 décisions, idées, règles de design
+netlify.toml          publication
+```
+
+Les prochaines étapes ajouteront `src/placement/` (les règles de placement, du TypeScript pur),
+`src/import/` et `src/donnees/`.
+
+## Confidentialité et garantie
+
+Aucune donnée personnelle ne quitte l’appareil. Le site est hébergé par un tiers, qui voit des
+informations techniques comme l’adresse IP. Chaque copie publiée par quelqu’un d’autre est sous
+la responsabilité de cette personne.
+
+**Le logiciel est fourni sans garantie** (voir `LICENSE`).
+
+## Contribuer, signaler un problème
+
+Voir `CONTRIBUTING.md`. Pour une faille de sécurité, voir `SECURITY.md` : ne l’écris pas dans un
+ticket public.
 
 ---
 
-*English summary:* VYRA is a free, open source web app that fits sport sessions
-into the gaps of a student's timetable and suggests a new slot when a class moves.
-No account, no ads, no tracking: your data stays on your device. Work in progress,
-not usable yet. MIT licensed, provided without warranty.
+*English summary.* VYRA is a free, open source web app for students who work out about three times a
+week. It fits the sessions into the gaps of their timetable, travel and shower time included, and
+suggests a new slot when a class moves. The person decides, nothing moves without consent. No
+account, no ads, no tracking: the timetable stays on the device. Status: step 1 of 11 (foundations),
+not usable yet. To run it: Node.js 22.13 or newer, then `git clone`, `npm install`, `npm run dev`.
+MIT licensed, **provided without warranty**. If you publish your own copy, please give it another
+name and logo.
