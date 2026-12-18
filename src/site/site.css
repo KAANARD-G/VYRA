@@ -6,8 +6,28 @@
   flex-direction: column;
 }
 
+.entete-bande {
+  background-color: var(--couleur-surface);
+}
+
 .entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-8) var(--espace-16);
   padding-top: var(--espace-24);
+}
+
+.entete-marque {
+  display: flex;
+  flex-direction: column;
+}
+
+.entete-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--taille-tactile-min);
 }
 
 .logo {
@@ -22,34 +42,35 @@
 }
 
 .signature {
-  margin-top: var(--espace-8);
+  margin-top: var(--espace-4);
   font-family: var(--police-titre);
   font-weight: 700;
-  font-size: var(--texte-titre3-taille);
-  line-height: var(--texte-titre3-interligne);
+  font-size: var(--texte-corps-fort-taille);
+  line-height: var(--texte-corps-fort-interligne);
 }
 
 .principal {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--espace-48);
-  padding-block: var(--espace-48);
 }
 
-.principal h1 {
-  max-width: var(--largeur-texte);
+/* Les pages de texte : la colonne porte les marges. */
+.colonne.principal {
+  gap: var(--espace-48);
+  padding-block: var(--espace-48);
 }
 
 .principal p {
   max-width: var(--largeur-texte);
 }
 
-.presentation {
+/* Les blocs de l'accueil, sous le haut de page. */
+.contenu {
   display: flex;
   flex-direction: column;
-  gap: var(--espace-24);
-  padding-top: var(--espace-24);
+  gap: var(--espace-48);
+  padding-block: var(--espace-48);
 }
 
 .section {
@@ -57,6 +78,11 @@
   flex-direction: column;
   gap: var(--espace-16);
   max-width: var(--largeur-texte);
+}
+
+/* Les trois étapes se lisent côte à côte : la section prend toute la largeur. */
+.section-large {
+  max-width: none;
 }
 
 /* Un lien qui a l'allure du bouton principal : une page publique n'a pas de composant React. */
@@ -76,6 +102,12 @@
   line-height: var(--texte-corps-fort-interligne);
   font-weight: var(--texte-corps-fort-graisse);
   text-decoration: none;
+  transition: background-color var(--duree-appui) var(--courbe-appui);
+}
+
+.bouton-site:hover,
+.bouton-site:active {
+  background-color: var(--couleur-action-appuyee);
 }
 
 .etapes {

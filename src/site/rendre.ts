@@ -6,6 +6,7 @@
 
 import { marque } from "../personnaliser.ts";
 import { fr } from "../textes/fr.ts";
+import { dessinSemaine } from "./semaine-svg.ts";
 
 const ECHAPPEMENTS: Record<string, string> = {
   "&": "&amp;",
@@ -24,10 +25,17 @@ export interface OptionsRendu {
   base: string;
 }
 
-function entete(base: string): string {
-  return `<header class="colonne entete">
-    <a class="logo" href="${echapper(base)}" aria-label="${echapper(fr.site.accueilLibelle)}">${echapper(marque.nom)}.</a>
-    <p class="signature">${echapper(marque.signature)}</p>
+/** `bande` : l'en-tête de l'accueil est sur le même plan que le haut de page. */
+function entete(base: string, bande = false): string {
+  const interieur = `<div class="colonne entete">
+      <div class="entete-marque">
+        <a class="logo" href="${echapper(base)}" aria-label="${echapper(fr.site.accueilLibelle)}">${echapper(marque.nom)}.</a>
+        <p class="signature">${echapper(marque.signature)}</p>
+      </div>
+      <a class="entete-lien texte-corps-fort" href="${echapper(base)}app/">${echapper(fr.site.ouvrir)}</a>
+    </div>`;
+  return `<header class="${bande ? "entete-bande" : "entete-plein"}">
+    ${interieur}
   </header>`;
 }
 
@@ -43,54 +51,93 @@ function pied(base: string): string {
   </footer>`;
 }
 
-/** Les sections d'une page de texte (Confidentialité, Aide) : un titre, un paragraphe. */
+/** Les rubriques d'une page de texte (Confidentialité, Aide) : un titre à gauche, un paragraphe à droite. */
 function sections(liste: readonly { readonly titre: string; readonly texte: string }[]): string {
   return liste
-    .map((section) => `<section class="section">
+    .map(
+      (section) => `<section class="rubrique">
       <h2 class="texte-titre2">${echapper(section.titre)}</h2>
-      <p class="texte-corps">${echapper(section.texte)}</p>
-    </section>`)
+      <p class="texte-corps rubrique-texte">${echapper(section.texte)}</p>
+    </section>`,
+    )
     .join("\n    ");
 }
 
 export function rendreSite({ base }: OptionsRendu): string {
   const t = fr.site;
   const etapes = t.etapes.liste
-    .map((etape) => `<li>
+    .map(
+      (etape, i) => `<li>
+        <span class="etape-numero texte-chiffre-m chiffres" aria-hidden="true">${String(i + 1)}</span>
         <h3 class="texte-titre3">${echapper(etape.titre)}</h3>
         <p class="texte-corps">${echapper(etape.texte)}</p>
-      </li>`)
+      </li>`,
+    )
     .join("\n      ");
   const questions = t.faq.liste
-    .map((q) => `<details class="question">
+    .map(
+      (q) => `<details class="question">
         <summary class="texte-corps-fort">${echapper(q.q)}</summary>
         <p class="texte-corps">${echapper(q.r)}</p>
-      </details>`)
+      </details>`,
+    )
     .join("\n      ");
+  // La promesse tient en deux phrases : une par ligne sur grand écran, sans changer le texte lu.
+  const lignes = t.promesse
+    .split(/(?<=\.)\s+/)
+    .map((phrase) => `<span class="vitrine-ligne">${echapper(phrase)}</span>`)
+    .join(" ");
   return `<div class="page">
-  ${entete(base)}
-  <main class="colonne principal">
-    <section class="presentation">
-      <h1 class="texte-titre1">${echapper(t.promesse)}</h1>
-      <p class="texte-corps accroche">${echapper(t.accroche)}</p>
-      <p><a class="bouton-site" href="${echapper(base)}app/">${echapper(t.cta)}</a></p>
-      <p class="texte-legende secondaire">${echapper(t.ctaNote)}</p>
+  ${entete(base, true)}
+  <main class="principal">
+    <section class="vitrine">
+      <div class="colonne vitrine-contenu">
+        <h1 class="vitrine-titre">${lignes}</h1>
+        <div class="vitrine-corps">
+          <div class="vitrine-texte">
+            <p class="texte-corps accroche">${echapper(t.accroche)}</p>
+            <a class="bouton-site" href="${echapper(base)}app/">${echapper(t.cta)}</a>
+            <p class="texte-legende secondaire">${echapper(t.ctaNote)}</p>
+          </div>
+          <figure class="vitrine-semaine">
+            <div class="vitrine-plan">${dessinSemaine(echapper(t.semaineLibelle))}</div>
+            <figcaption class="texte-legende secondaire">${echapper(t.semaineLegende)}</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
-    <section class="section" aria-labelledby="etapes">
-      <h2 class="texte-titre2" id="etapes">${echapper(t.etapes.titre)}</h2>
-      <ol class="etapes">
+    <div class="colonne contenu">
+      <section class="section section-large" aria-labelledby="etapes">
+        <h2 class="texte-titre2" id="etapes">${echapper(t.etapes.titre)}</h2>
+        <ol class="etapes">
       ${etapes}
-      </ol>
+        </ol>
+      </section>
+    </div>
+    <section class="bande" aria-labelledby="donnees">
+      <div class="colonne bande-contenu">
+        <h2 class="texte-titre2" id="donnees">${echapper(t.donnees.titre)}</h2>
+        <div class="rubrique-texte">
+          <p class="texte-corps">${echapper(t.donnees.texte)}</p>
+          <p class="texte-corps-fort"><a href="${echapper(base)}confidentialite/">${echapper(t.donnees.lien)}</a></p>
+        </div>
+      </div>
     </section>
-    <section class="section" aria-labelledby="code">
-      <h2 class="texte-titre2" id="code">${echapper(t.code.titre)}</h2>
-      <p class="texte-corps">${echapper(t.code.texte)}</p>
-      <p class="texte-corps-fort"><a href="${echapper(marque.lienCode)}">${echapper(t.lienCode)}</a></p>
-    </section>
-    <section class="section" aria-labelledby="faq">
-      <h2 class="texte-titre2" id="faq">${echapper(t.faq.titre)}</h2>
-      ${questions}
-    </section>
+    <div class="colonne contenu">
+      <section class="rubrique" aria-labelledby="code">
+        <h2 class="texte-titre2" id="code">${echapper(t.code.titre)}</h2>
+        <div class="rubrique-texte">
+          <p class="texte-corps">${echapper(t.code.texte)}</p>
+          <p class="texte-corps-fort"><a href="${echapper(marque.lienCode)}">${echapper(t.lienCode)}</a></p>
+        </div>
+      </section>
+      <section class="rubrique" aria-labelledby="faq">
+        <h2 class="texte-titre2" id="faq">${echapper(t.faq.titre)}</h2>
+        <div class="rubrique-texte rubrique-questions">
+        ${questions}
+        </div>
+      </section>
+    </div>
   </main>
   ${pied(base)}
 </div>`;
@@ -101,12 +148,14 @@ export function rendreConfidentialite({ base }: OptionsRendu): string {
   return `<div class="page">
   ${entete(base)}
   <main class="colonne principal">
-    <h1 class="texte-titre1">${echapper(t.titre)}</h1>
+    <h1 class="page-titre">${echapper(t.titre)}</h1>
     ${sections(t.sections)}
-    <section class="section">
+    <section class="rubrique">
       <h2 class="texte-titre2">${echapper(t.codeTitre)}</h2>
-      <p class="texte-corps">${echapper(t.codeTexte)}</p>
-      <p class="texte-corps-fort"><a href="${echapper(marque.lienCode)}">${echapper(fr.site.lienCode)}</a></p>
+      <div class="rubrique-texte">
+        <p class="texte-corps">${echapper(t.codeTexte)}</p>
+        <p class="texte-corps-fort"><a href="${echapper(marque.lienCode)}">${echapper(fr.site.lienCode)}</a></p>
+      </div>
     </section>
   </main>
   ${pied(base)}
@@ -118,12 +167,14 @@ export function rendreAide({ base }: OptionsRendu): string {
   return `<div class="page">
   ${entete(base)}
   <main class="colonne principal">
-    <h1 class="texte-titre1">${echapper(t.titre)}</h1>
+    <h1 class="page-titre">${echapper(t.titre)}</h1>
     ${sections(t.sections)}
-    <section class="section">
+    <section class="rubrique">
       <h2 class="texte-titre2">${echapper(t.problemeTitre)}</h2>
-      <p class="texte-corps">${echapper(t.problemeTexte)}</p>
-      <p class="texte-corps-fort"><a href="${echapper(marque.lienCode)}/issues">${echapper(t.problemeLien)}</a></p>
+      <div class="rubrique-texte">
+        <p class="texte-corps">${echapper(t.problemeTexte)}</p>
+        <p class="texte-corps-fort"><a href="${echapper(marque.lienCode)}/issues">${echapper(t.problemeLien)}</a></p>
+      </div>
     </section>
   </main>
   ${pied(base)}

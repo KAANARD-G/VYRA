@@ -71,3 +71,14 @@ explication. « Ta muscu ne rentre plus. Vendredi 12:15 ? » et non « Oups, tu 
 6. Les états vide, chargement, erreur et hors ligne existent.
 7. Aucun des réflexes à éviter (voir `CLAUDE.md`). Test : cacher le logo. Si l'écran pourrait
    appartenir à une autre application, il faut le reprendre.
+
+## Page publique
+
+L'accueil, Confidentialité et Aide suivent la charte avec trois choix propres à une page de présentation :
+
+- **Plans de couleur.** Le haut de page et la bande « Ton horaire reste chez toi » sont sur la surface, le reste sur le fond.
+  Le dessin est posé sur le fond, entouré d'un filet. Jamais plus de deux niveaux, jamais d'ombre ni de flou.
+- **Grands titres.** Les titres de la page publique sont plus grands que les styles de l'application (jetons `ajouts.vitrine`).
+  Texte à gauche, une rubrique = un titre à gauche et un texte à droite.
+- **Un seul mouvement**, le dessin de la semaine : un cours glisse, la séance prévue passe en conflit (un seul signal rouge),
+  puis elle glisse vers une autre place. Une fois, jamais en boucle. Moins d'animations demandées : fondu, sans signal rouge.
