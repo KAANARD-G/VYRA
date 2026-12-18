@@ -12,7 +12,7 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | 3 Composants | `claude/laughing-dirac-2xrcr2` | n° 7 (vers `main`) | fini, testé, ouverte, non fusionnée |
 | 4 Horaire | `claude/etape-4-horaire` | n° 8 (vers `main`, contient aussi l'étape 3) | fini, testé, ouverte, non fusionnée |
 | 5 Semaine | `claude/etape-5-semaine` | n° 9 (vers `main`, contient les étapes 3 et 4) | fini, testé, ouverte, non fusionnée |
-| 6 Imprévus | `claude/etape-6-imprevus` | à ouvrir | fini, testé, à pousser |
+| 6 Imprévus | `claude/etape-6-imprevus` | n° 10 (vers `main`, contient les étapes 3 à 5) | fini, testé, ouverte, non fusionnée |
 
 ## Pour reprendre si la session s'arrête
 
