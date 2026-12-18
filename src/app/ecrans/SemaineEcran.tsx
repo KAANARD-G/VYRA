@@ -30,7 +30,7 @@ import {
 import { bilanDuDimanche, noterLeBilan } from "../../donnees/semestre.ts";
 import { MODELES_SPORTS, iconeDuSport, sportDepuisModele } from "../../donnees/sports.ts";
 import type { DonneesProfil, EtatSeance } from "../../donnees/types.ts";
-import { ajouterJours, differenceEnJours } from "../../placement/index.ts";
+import { ajouterJours, differenceEnJours, instantLocal } from "../../placement/index.ts";
 import { nouvelIdentifiant } from "../../plateforme/fichiers.ts";
 import { fr } from "../../textes/fr.ts";
 import { useDonnees } from "../donnees-react.tsx";
@@ -75,7 +75,8 @@ function phraseDEtat(vue: VueSemaine): string {
   }
 }
 
-function blocsDeLaVue(vue: VueSemaine): BlocSemaine[] {
+/** `depuis` : la semaine en cours seulement, pour y repérer la prochaine séance. Sans lui, aucune ne l'est. */
+function blocsDeLaVue(vue: VueSemaine, depuis?: { readonly lundi: string; readonly maintenant: number }): BlocSemaine[] {
   const evenements: BlocSemaine[] = vue.evenements.map((e) => ({
     id: `evenement:${e.id}`,
     jourIndex: e.jourIndex,
@@ -86,6 +87,12 @@ function blocsDeLaVue(vue: VueSemaine): BlocSemaine[] {
   }));
   // Un seul signal rouge par écran : on montre le conflit le plus proche, les autres sont dits en texte (docs/DESIGN.md).
   const premierConflit = vue.seances.find((s) => s.enConflit)?.id;
+  const aVenir = (s: SeanceVue): number =>
+    depuis === undefined ? Number.NaN : instantLocal(ajouterJours(depuis.lundi, s.jourIndex), s.debutMinute) - depuis.maintenant;
+  // Le rose n'est que pour la prochaine séance acceptée, qui n'est ni en conflit ni une proposition.
+  const prochaine = vue.seances
+    .filter((s) => s.etat !== "sautee" && s.etat !== "proposee" && !s.enConflit && aVenir(s) >= 0)
+    .sort((a, b) => aVenir(a) - aVenir(b))[0]?.id;
   const seances: BlocSemaine[] = vue.seances
     .filter((s) => s.etat !== "sautee")
     .map((s) => ({
@@ -93,7 +100,7 @@ function blocsDeLaVue(vue: VueSemaine): BlocSemaine[] {
       jourIndex: s.jourIndex,
       debutMinute: s.debutMinute,
       finMinute: s.finMinute,
-      type: s.id === premierConflit ? "conflit" : s.etat === "proposee" ? "proposition" : "sport",
+      type: s.id === premierConflit ? "conflit" : s.etat === "proposee" ? "proposition" : s.id === prochaine ? "prochaine" : "sport",
       titre: s.sportNom,
     }));
   return [...evenements, ...seances];
@@ -134,7 +141,10 @@ export function SemaineEcran() {
   const departGlisse = useRef<{ x: number; y: number } | null>(null);
 
   const vue = useMemo(() => vueDeLaSemaine(donnees, lundi, maintenant, enLigne), [donnees, lundi, maintenant, enLigne]);
-  const blocs = useMemo(() => blocsDeLaVue(vue), [vue]);
+  const blocs = useMemo(
+    () => blocsDeLaVue(vue, lundi === lundiDAujourdhui(maintenant) ? { lundi, maintenant } : undefined),
+    [vue, lundi, maintenant],
+  );
   const bilan = useMemo(() => bilanDuDimanche(donnees, maintenant), [donnees, maintenant]);
   const seance = vue.seances.find((s) => s.id === selection) ?? null;
 

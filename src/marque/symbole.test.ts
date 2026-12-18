@@ -37,7 +37,7 @@ describe("symbole (charte, page 24)", () => {
   });
 
   it("l'image du README (docs/icone.svg) est celle que le code produit", () => {
-    const attendu = iconeSvg({ fond: couleurs.marque.navy, forme: couleurs.marque.bleu, point: couleurs.marque.rouge });
+    const attendu = iconeSvg({ fond: couleurs.marque.cobalt, forme: couleurs.marque.blanc, point: couleurs.marque.citron });
     const fichier = readFileSync(join(import.meta.dirname, "../../docs/icone.svg"), "utf8");
     expect(fichier).toBe(attendu);
   });

@@ -331,32 +331,55 @@ button.semaine-bloc-contenu {
 .bloc-cours {
   background-color: var(--couleur-cours);
   color: var(--couleur-texte);
+  /* Le fond d'un cours est très proche de celui de l'écran : un contour le sépare. */
+  border: var(--filet) solid var(--couleur-texte-secondaire);
 }
 
 .bloc-sport {
   background-color: var(--couleur-sport);
-  color: var(--couleur-fond);
+  color: var(--couleur-sur-sport);
+}
+
+.bloc-prochaine {
+  background-color: var(--couleur-prochaine);
+  color: var(--couleur-sur-prochaine);
 }
 
 .bloc-examen {
-  background-color: var(--couleur-examen);
-  color: var(--couleur-fond);
+  background-color: transparent;
+  color: var(--couleur-texte);
+  border: var(--filet) solid var(--couleur-examen);
 }
 
 .bloc-proposition {
-  border: var(--semaine-contour) solid var(--couleur-actif);
-  color: var(--couleur-actif);
+  border: var(--semaine-contour) solid var(--couleur-texte);
+  color: var(--couleur-texte);
 }
 
+/* Séance sans place : hachures et trait épais dans la couleur du texte. La phrase du bloc le dit aussi. */
 .bloc-conflit {
-  border: var(--semaine-contour) solid var(--couleur-place-manque);
-  /* Le rouge reste le contour : en petit texte sur la surface du bloc, il n'atteint pas 4,5 à 1. */
+  border: var(--semaine-contour) solid var(--couleur-texte);
   color: var(--couleur-texte);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--couleur-texte) 0,
+    var(--couleur-texte) var(--hachure-trait),
+    transparent var(--hachure-trait),
+    transparent var(--hachure-pas)
+  );
 }
 
 .semaine-bloc-titre {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Sur les hachures, le titre garde un fond plein : le texte reste lisible. */
+.bloc-conflit .semaine-bloc-titre {
+  display: inline-block;
+  max-width: 100%;
+  padding-inline: var(--espace-4);
+  background-color: var(--couleur-fond);
 }
 
 /* ---------- Trace ---------- */
@@ -420,8 +443,10 @@ button.semaine-bloc-contenu {
   background-color: var(--couleur-place-juste);
 }
 
+/* Pas assez de place : le point est creux, dans la couleur du texte. */
 .trace-point-semaine.etat-insuffisant {
-  background-color: var(--couleur-place-manque);
+  background-color: transparent;
+  border: var(--trace-epaisseur) solid var(--couleur-place-manque);
 }
 
 .trace-point-creux {

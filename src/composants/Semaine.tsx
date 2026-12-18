@@ -126,7 +126,11 @@ export function Semaine({
           ))}
         </div>
         <ol className="semaine-jours">
-          <li className="semaine-midi" aria-hidden="true" style={{ "--haut": `${((12 - plage.debut) / heures) * 100}%` } as CSSProperties} />
+          <li
+            className="semaine-midi"
+            aria-hidden="true"
+            style={{ "--haut": `${((12 - plage.debut) / heures) * 100}%` } as CSSProperties}
+          />
           {fr.composants.jours.map((nomJour, jourIndex) => {
             const duJour = blocs.filter((b) => b.jourIndex === jourIndex);
             const apercu = dessin?.jourIndex === jourIndex ? plageDessinee(dessin.depart, dessin.arrivee, plage, 0) : null;
@@ -154,7 +158,14 @@ export function Semaine({
                       zIndex: ordreDeSuperposition(bloc.type),
                     } as CSSProperties;
                     const phrase = phraseDuBloc(bloc);
-                    const titre = titres ? <span className="semaine-bloc-titre texte-legende masque-mobile" aria-hidden="true">{bloc.titre}</span> : null;
+                    const texteTitre = bloc.type === "examen" ? `${fr.composants.semaine.types.examen} : ${bloc.titre}` : bloc.titre;
+                    // Du texte blanc de 13 px sur le rose n'atteint pas 4,5 : la prochaine séance n'affiche pas son titre, sa phrase reste lue à voix haute.
+                    const titre =
+                      titres && bloc.type !== "prochaine" ? (
+                        <span className="semaine-bloc-titre texte-legende masque-mobile" aria-hidden="true">
+                          {texteTitre}
+                        </span>
+                      ) : null;
                     const choisi = bloc.id !== undefined && bloc.id === selectionId;
                     return (
                       <li
@@ -187,7 +198,12 @@ export function Semaine({
                     <li
                       className="semaine-bloc bloc-apercu"
                       aria-hidden="true"
-                      style={{ "--haut": `${positionDuBloc(apercu, plage).hautPourcent}%`, "--hauteur": `${positionDuBloc(apercu, plage).hauteurPourcent}%` } as CSSProperties}
+                      style={
+                        {
+                          "--haut": `${positionDuBloc(apercu, plage).hautPourcent}%`,
+                          "--hauteur": `${positionDuBloc(apercu, plage).hauteurPourcent}%`,
+                        } as CSSProperties
+                      }
                     />
                   )}
                 </ul>

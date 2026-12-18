@@ -36,7 +36,7 @@ describe("CSS généré", () => {
     for (const [role, valeur] of Object.entries(couleurs.clair)) {
       expect(css).toContain(`--couleur-${enKebab(role)}: ${valeur};`);
     }
-    expect(css).toContain("--couleur-fond: #03203D;");
+    expect(css).toContain("--couleur-fond: #1734BE;");
   });
 
   it("suit le réglage du téléphone, et sombre par défaut", () => {

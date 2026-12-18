@@ -23,7 +23,7 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 > « Relier mes appareils » (voir `docs/SYNCHRO.md`) est écrit et testé dans un navigateur avec un faux serveur ;
 > il n'a pas encore été essayé sur deux vrais appareils, ni relu par une personne qui connaît la sécurité.
 
-<img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
+<img src="docs/icone.svg" alt="L’icône VYRA : un V blanc dont la branche droite dépasse la gauche, avec un point jaune, sur fond bleu cobalt" width="96">
 
 ## Lancer le projet chez toi
 

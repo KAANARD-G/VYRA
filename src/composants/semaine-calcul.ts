@@ -9,7 +9,7 @@ import { semaine } from "../theme/theme.ts";
 const MINUTES_PAR_HEURE = 60;
 const MINUTES_PAR_JOUR = 24 * MINUTES_PAR_HEURE;
 
-export type TypeBloc = "cours" | "sport" | "examen" | "proposition" | "conflit";
+export type TypeBloc = "cours" | "sport" | "prochaine" | "examen" | "proposition" | "conflit";
 
 export interface BlocSemaine {
   /** Sert à retrouver le bloc quand on le touche. */
@@ -71,6 +71,7 @@ export function ordreDeSuperposition(type: TypeBloc): number {
     case "cours":
       return 1;
     case "sport":
+    case "prochaine":
       return 2;
     case "proposition":
       return 3;

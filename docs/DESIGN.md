@@ -10,21 +10,27 @@ traverse, un point qui dit où l'on se trouve. Un plan tombe, un autre le rempla
 
 ## Couleurs
 
-Trois couleurs de marque : Midnight Navy `#03203D` (le fond), Léman Blue `#639CC5` (le sport et
-l'action principale), Vital Red `#EB2F33` (ce qui ne rentre plus, rien d'autre).
+Quatre couleurs, valeurs exactes dans `src/theme/theme.ts` : jaune citron `#F8E45C` (le fond de
+l'accueil, l'énergie), bleu cobalt `#1734BE` (textes, boutons, séances à venir), rose vif `#ED2B8C`
+(la prochaine séance, et rien d'autre), blanc `#FFFFFF` (les écrans où il y a beaucoup à lire).
 
-- Thème sombre par défaut. Le thème clair suit le réglage du téléphone.
+- Thème clair : fond blanc, fond de l'accueil citron, surface et cours `#FDF5BF`, texte cobalt,
+  bouton cobalt avec texte blanc. Thème sombre : fond cobalt, surface `#0F2693`, texte blanc,
+  bouton citron avec texte cobalt. Le thème suit le réglage du téléphone.
 - Les composants appellent des rôles (`fond`, `action`, `texte`), jamais les couleurs de marque.
-- Un écran porte un seul signal rouge. S'il y a deux conflits, on montre le plus proche et on
-  annonce l'autre en texte.
-- Le rouge ne sert ni à décorer, ni à colorer un bouton courant, ni à remplir un écran.
-- Trois états suffisent pour la place : il y a de la place (bleu), c'est juste (blanc, ou Navy en
-  thème clair), ça ne rentre pas (rouge). La position du point les répète : jamais la couleur seule.
-- Les gris sont tous bleutés. Aucun gris neutre, aucun noir pur.
-- Une surface se détache par son ton, pas par une ombre. Deux niveaux au maximum.
+- Il n'y a plus de rouge. Un conflit, une séance sans place ou une erreur ne sont jamais roses : on
+  les dit par des hachures, un trait épais, une icône et une phrase, dans la couleur du texte.
+  Un examen a un contour fin et le mot « Examen ». L'information ne dépend jamais de la couleur seule.
+- Le rose n'existe qu'en thème clair, pour la prochaine séance. Il n'y a pas de rose en thème sombre
+  (la prochaine séance y est citron).
+- Trois états suffisent pour la place : il y a de la place (plein), c'est juste (teinte secondaire),
+  ça ne rentre pas (point creux). La position du point les répète : jamais la couleur seule.
+- Une surface se détache par son ton, pas par une ombre. Un cours a en plus un contour fin, car son
+  fond est très proche de celui de l'écran. Deux niveaux au maximum.
 - Contraste : 4,5 au minimum pour un texte courant, 3 pour un grand texte (24 px et plus, ou 19 px
-  en gras) et pour une icône utile. Un test vérifie les rôles de texte dans les deux thèmes.
-- Interdits : blanc sur Léman Blue, Léman Blue en texte sur blanc, rouge sur Léman Blue.
+  en gras) et pour une icône utile. Blanc sur rose fait 3,94 : seulement en grand texte. Un test
+  vérifie les rôles de texte dans les deux thèmes.
+- Interdits : rose sur cobalt, citron sur blanc, blanc sur citron, petit texte sur rose.
 
 ## Logo et symbole
 
@@ -32,7 +38,7 @@ Le logo s'écrit « VYRA. » en Space Grotesk Bold, approche −0,03 em, d'une s
 phrase, on écrit VYRA sans point. Le symbole est un V dont la branche droite dépasse la gauche, avec
 un point. Ils ne se collent jamais (c'est l'un ou l'autre), ne s'inclinent pas, n'ont ni ombre ni
 dégradé. Taille minimale : 64 px pour le logo, 16 px pour le symbole. Le logo apparaît au lancement,
-pas en tête de chaque écran. Le point peut passer en rouge sur l'icône de l'application seulement.
+pas en tête de chaque écran. Sur l'icône de l'application : fond cobalt, symbole blanc, point citron. Sur citron ou blanc : symbole cobalt, point rose.
 
 ## Typographie
 

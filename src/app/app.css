@@ -50,7 +50,7 @@
 .alerte {
   max-width: var(--largeur-texte);
   padding-left: var(--espace-12);
-  border-left: var(--champ-contour-erreur) solid var(--couleur-erreur-texte);
+  border-left: var(--trace-epaisseur) solid var(--couleur-erreur-texte);
   color: var(--couleur-erreur-texte);
 }
 
@@ -253,6 +253,7 @@ a.bouton {
   --couleur-sur-action: var(--seance-sur-action);
   --couleur-surface: var(--seance-motif);
   --couleur-actif: var(--seance-texte);
+  --couleur-erreur-texte: var(--seance-texte);
   min-height: 100dvh;
   background-color: var(--seance-fond);
   color: var(--seance-texte);

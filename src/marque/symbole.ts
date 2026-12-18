@@ -32,7 +32,7 @@ export function symboleSvg(couleurs: CouleursSymbole): string {
 }
 
 /**
- * Icône : fond Navy, symbole bleu à 50 % de la hauteur, point rouge
+ * Icône : fond cobalt, symbole blanc à 50 % de la hauteur, point citron
  * (charte, page 20). Carré à angles droits : le système l'arrondit.
  */
 export function iconeSvg(couleurs: CouleursSymbole & { fond: string }): string {

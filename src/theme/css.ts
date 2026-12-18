@@ -76,6 +76,8 @@ function variablesCommunes(): Variables {
   v.push(["--semaine-fin", String(semaine.fin)]);
   v.push(["--semaine-ecart", enPx(semaine.ecart)]);
   v.push(["--semaine-contour", enPx(semaine.contour)]);
+  v.push(["--hachure-trait", enPx(semaine.hachureTrait)]);
+  v.push(["--hachure-pas", enPx(semaine.hachurePas)]);
 
   v.push(["--duree-appui", enMs(duree.appui)]);
   v.push(["--duree-ecran", enMs(duree.ecran)]);
