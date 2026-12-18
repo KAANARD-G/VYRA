@@ -1,0 +1,21 @@
+# Dépendances et résultats de construction
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Variables locales : jamais dans le dépôt (le modèle est .env.example)
+.env
+.env.*
+!.env.example
+*.local
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Documents de travail gardés hors du dépôt public (voir docs/DECISIONS.md)
+docs/prive/
