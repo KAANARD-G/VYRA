@@ -104,3 +104,42 @@ describe("chaque rôle de texte respecte 4,5 sur son fond, dans les deux thèmes
     expect(rapportContraste(ajouts.couleurs.clair.inactif, clair.fond)).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe("contrastes des composants, dans les deux thèmes", () => {
+  const themes = [
+    ["sombre", sombre],
+    ["clair", clair],
+  ] as const;
+
+  it.each(themes)("thème %s : le contour d'un champ atteint 3 sur le fond et sur la surface", (_nom, c) => {
+    expect(rapportContraste(c.texteSecondaire, c.fond)).toBeGreaterThanOrEqual(3);
+    expect(rapportContraste(c.texteSecondaire, c.surface)).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(themes)("thème %s : le texte d'un bloc de semaine respecte 4,5 sur son bloc", (_nom, c) => {
+    expect(rapportContraste(c.texte, c.cours)).toBeGreaterThanOrEqual(4.5);
+    expect(rapportContraste(c.fond, c.sport)).toBeGreaterThanOrEqual(4.5);
+    expect(rapportContraste(c.fond, c.examen)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(themes)("thème %s : le contour d'une proposition et d'un conflit atteint 3 sur le fond", (_nom, c) => {
+    expect(rapportContraste(c.actif, c.fond)).toBeGreaterThanOrEqual(3);
+    expect(rapportContraste(c.placeManque, c.fond)).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(themes)("thème %s : le texte rouge d'une erreur et d'un bouton « supprimer » respecte 4,5", (_nom, c) => {
+    expect(rapportContraste(c.erreurTexte, c.fond)).toBeGreaterThanOrEqual(4.5);
+    expect(rapportContraste(c.erreurTexte, c.surface)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(themes)("thème %s : le point de la semaine en cours se voit sur le fond", (_nom, c) => {
+    expect(rapportContraste(c.placeLarge, c.fond)).toBeGreaterThanOrEqual(3);
+    expect(rapportContraste(c.placeJuste, c.fond)).toBeGreaterThanOrEqual(3);
+  });
+
+  it("un jour de semaine tient dans la grille : la hauteur d'une heure grandit avec l'écran", () => {
+    const { semaineHeure } = ajouts.composants;
+    expect(semaineHeure.mobile).toBeLessThan(semaineHeure.tablette);
+    expect(semaineHeure.tablette).toBeLessThan(semaineHeure.bureau);
+  });
+});

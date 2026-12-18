@@ -22,6 +22,28 @@ export const fr = {
     description2: "Le sport qui suit tes études.",
     licence: "Logiciel libre sous licence MIT, fourni sans garantie.",
   },
+  composants: {
+    jours: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
+    joursInitiales: ["L", "M", "M", "J", "V", "S", "D"],
+    chargement: "Chargement en cours",
+    semaine: {
+      titre: "Ta semaine",
+      aujourdhui: "aujourd’hui",
+      types: { cours: "Cours", sport: "Sport", examen: "Examen", proposition: "Proposition", conflit: "Conflit" },
+      suffixes: { cours: "", sport: "", examen: "", proposition: "proposition", conflit: "conflit" },
+      de: "de",
+      a: "à",
+      heure: "h",
+    },
+    trace: {
+      titre: "Place libre semaine après semaine",
+      besoin: "Besoin",
+      semaine: "Semaine",
+      etats: { ample: "Place large", juste: "Place juste", insuffisant: "Place manquante" },
+      inconnue: "Horaire incomplet, place inconnue",
+      placeLibre: "de place libre",
+    },
+  },
   app: {
     titreDocument: `${marque.nom}, ta semaine`,
     titre: "L’application arrive.",

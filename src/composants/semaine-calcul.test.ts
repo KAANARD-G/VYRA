@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  heuresAffichees,
+  ordreDeSuperposition,
+  plageDesHeures,
+  positionDuBloc,
+  type BlocSemaine,
+} from "./semaine-calcul.ts";
+
+const bloc = (debutMinute: number, finMinute: number): BlocSemaine => ({
+  jourIndex: 0,
+  debutMinute,
+  finMinute,
+  type: "cours",
+  titre: "Cours",
+});
+
+describe("plageDesHeures", () => {
+  it("garde 8 h à 20 h quand tout y tient", () => {
+    expect(plageDesHeures([bloc(9 * 60, 11 * 60)])).toEqual({ debut: 8, fin: 20 });
+  });
+
+  it("s'agrandit pour un cours tôt le matin, sans couper", () => {
+    expect(plageDesHeures([bloc(7 * 60 + 30, 9 * 60)])).toEqual({ debut: 7, fin: 20 });
+  });
+
+  it("s'agrandit pour une séance qui finit tard, à l'heure pleine suivante", () => {
+    expect(plageDesHeures([bloc(19 * 60, 21 * 60 + 30)])).toEqual({ debut: 8, fin: 22 });
+  });
+
+  it("ne dépasse jamais la journée", () => {
+    expect(plageDesHeures([bloc(0, 24 * 60)])).toEqual({ debut: 0, fin: 24 });
+  });
+});
+
+describe("positionDuBloc", () => {
+  const plage = { debut: 8, fin: 20 };
+
+  it("place un bloc en haut de la grille", () => {
+    const p = positionDuBloc(bloc(8 * 60, 9 * 60), plage);
+    expect(p.hautPourcent).toBeCloseTo(0);
+    expect(p.hauteurPourcent).toBeCloseTo(100 / 12);
+  });
+
+  it("place midi au milieu", () => {
+    expect(positionDuBloc(bloc(14 * 60, 15 * 60), plage).hautPourcent).toBeCloseTo(50);
+  });
+
+  it("coupe ce qui sort de la plage plutôt que de déborder", () => {
+    const p = positionDuBloc(bloc(7 * 60, 9 * 60), plage);
+    expect(p.hautPourcent).toBe(0);
+    expect(p.hauteurPourcent).toBeCloseTo(100 / 12);
+  });
+});
+
+describe("heuresAffichees", () => {
+  it("écrit la première heure, midi et 18 h", () => {
+    expect(heuresAffichees({ debut: 8, fin: 20 })).toEqual([8, 12, 18]);
+  });
+
+  it("n'écrit pas deux fois la même heure", () => {
+    expect(heuresAffichees({ debut: 12, fin: 20 })).toEqual([12, 18]);
+  });
+
+  it("n'écrit pas une heure hors de la plage", () => {
+    expect(heuresAffichees({ debut: 7, fin: 16 })).toEqual([7, 12]);
+  });
+});
+
+describe("ordreDeSuperposition", () => {
+  it("dessine l'examen au-dessus des cours et du sport", () => {
+    expect(ordreDeSuperposition("examen")).toBeGreaterThan(ordreDeSuperposition("cours"));
+    expect(ordreDeSuperposition("examen")).toBeGreaterThan(ordreDeSuperposition("sport"));
+  });
+});

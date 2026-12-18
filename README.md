@@ -12,9 +12,9 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 - Ton horaire reste sur ton appareil.
 - Le code est ouvert (licence MIT) : utilise-le, modifie-le, fais-en ta version.
 
-> **Où en est le projet :** étape 2 sur 11. Le socle (une page publique et un écran de départ)
-> et les règles de placement des séances existent, testées, mais sans écran pour les utiliser.
-> Rien n’est encore utilisable pour planifier une semaine.
+> **Où en est le projet :** étape 3 sur 11. Le socle (une page publique et un écran de départ),
+> les règles de placement des séances et les composants d’interface (texte, bouton, champ, ligne,
+> semaine, trace) existent, testés. Rien n’est encore utilisable pour planifier une semaine.
 
 <img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
 

@@ -22,6 +22,7 @@ import {
   trace,
   type NomTheme,
 } from "./theme.ts";
+import { enKebab } from "./noms.ts";
 
 const PX_PAR_REM = 16;
 
@@ -42,9 +43,7 @@ function enEm(valeur: number): string {
   return valeur === 0 ? "0" : `${Number(valeur.toFixed(4))}em`;
 }
 
-export function enKebab(nom: string): string {
-  return nom.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-}
+export { enKebab };
 
 function courbe(points: readonly [number, number, number, number]): string {
   return `cubic-bezier(${points.join(", ")})`;
@@ -97,6 +96,20 @@ function variablesCommunes(): Variables {
   v.push(["--courbe-ecran", courbe(ajouts.courbe.ecran)]);
   v.push(["--courbe-seance", courbe(ajouts.courbe.seance)]);
   v.push(["--courbe-deplacement", courbe(ajouts.courbe.deplacement)]);
+
+  const { composants } = ajouts;
+  v.push(["--semaine-heure", enRem(composants.semaineHeure.mobile)]);
+  v.push(["--trace-hauteur-grand", enRem(composants.traceHauteur.grand)]);
+  v.push(["--trace-hauteur-petit", enRem(composants.traceHauteur.petit)]);
+  v.push(["--filet", enPx(composants.filet)]);
+  v.push(["--champ-contour", enPx(composants.champContour)]);
+  v.push(["--champ-contour-erreur", enPx(composants.champContourErreur)]);
+  v.push(["--bouton-contour", enPx(composants.boutonContour)]);
+  v.push(["--icone-liste", enRem(composants.icone.liste)]);
+  v.push(["--icone-bouton", enRem(composants.icone.bouton)]);
+  v.push(["--icone-ligne-double", enRem(composants.icone.ligneDouble)]);
+  v.push(["--chargement-delai", enMs(composants.chargement.delai)]);
+  v.push(["--chargement-tour", enMs(composants.chargement.tour)]);
 
   v.push(["--focus-epaisseur", enPx(ajouts.focus.epaisseur)]);
   v.push(["--focus-decalage", enPx(ajouts.focus.decalage)]);
@@ -171,14 +184,16 @@ export function genererCssTheme({ base }: OptionsCss): string {
       [
         ["--marge-ecran", enRem(grille.tablette.marge)],
         ["--grille-colonnes", String(grille.tablette.colonnes)],
+        ["--semaine-heure", enRem(ajouts.composants.semaineHeure.tablette)],
       ],
       "  ",
-    )}\n}`,
+    )}\n  .masque-mobile {\n    display: block;\n  }\n}`,
     `@media (min-width: ${rupture.bureau}px) {\n${bloc(
       ":root",
       [
         ["--marge-ecran", enRem(grille.bureau.marge)],
         ["--grille-colonnes", String(grille.bureau.colonnes)],
+        ["--semaine-heure", enRem(ajouts.composants.semaineHeure.bureau)],
       ],
       "  ",
     )}\n}`,
@@ -202,6 +217,7 @@ export function genererCssTheme({ base }: OptionsCss): string {
     sombreForce,
     clairForce,
     clairAuto,
+    ".masque-mobile {\n  display: none;\n}",
     ...ecrans,
     mouvementReduit,
     classesTexte(),

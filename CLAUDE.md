@@ -41,6 +41,9 @@ connectées, IA dans l'application. Une idée de ce type va dans `docs/IDEES.md`
 `src/placement` règles de placement (TypeScript pur, sans React ni réseau : `config.ts` constantes,
 `semaine.ts` choix de la semaine, `place.ts` place pour le sport, `replacer.ts` replacement et séance
 de secours, `examens.ts` mode examens, `verifier.ts` un créneau est-il possible, `temps.ts` heure de Zurich).
+`src/composants` : `Texte`, `Bouton`, `Champ`, `Ligne` (et `Liste`), `Semaine`, `Trace`, `Icone`, plus leurs calculs
+(`format.ts`, `semaine-calcul.ts`, `trace-calcul.ts`) et `composants.css`. La galerie `src/app/Galerie.tsx`
+(`/app/#composants`) sert à les relire et n'est pas publiée en production.
 À venir : `src/import`, `src/donnees`,
 `src/plateforme` (seul dossier autorisé à toucher au système : notifications, fichiers, partage).
 
