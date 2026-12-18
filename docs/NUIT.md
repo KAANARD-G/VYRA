@@ -14,6 +14,7 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | 5 Semaine | `claude/etape-5-semaine` | n° 9 (vers `main`, contient les étapes 3 et 4) | fini, testé, ouverte, non fusionnée |
 | 6 Imprévus | `claude/etape-6-imprevus` | n° 10 (vers `main`, contient les étapes 3 à 5) | fini, testé, ouverte, non fusionnée |
 | 7 Import (fichier .ics) | `claude/etape-7-import` | n° 11 (vers `main`, contient les étapes 3 à 6) | fichier fini, testé, ouverte, non fusionnée ; lien et relais pas faits |
+| 8 Semestre | `claude/etape-8-semestre` | à ouvrir (vers `main`, contient les étapes 3 à 7) | fini et testé |
 
 ## Pour reprendre si la session s'arrête
 
@@ -72,3 +73,19 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 - Pas testé : vrai fichier exporté par un vrai calendrier (Google, Apple, Outlook, PDF d'école converti), car aucun vrai horaire
   n'a le droit d'entrer dans le dépôt ; des fichiers inventés qui suivent le format sont testés. Safari iPhone : le choix
   de fichier dépend du système.
+
+### Étape 8 (semestre)
+- Fait : écran Semestre (phrase d'état, trace de la place libre sur 20 semaines au plus, semaines serrées, examens),
+  mode examens (« Alléger ces semaines » : 0 à 3 séances gardées, reprise en douceur, « Remettre le rythme normal »),
+  bilan du dimanche sur Semaine, case « C'est un examen » dans Horaire, notes « Semaine allégée » et « Reprise en douceur » sur Semaine.
+- Testé : `npm run verifier` (617 tests unitaires dont 34 pour le semestre et les allègements, avec les valeurs de
+  contrôle du brief : 700 minutes de place, 340 avec deux examens), 122 tests navigateur (Chromium) dont 9 pour le semestre :
+  les états vides, la trace, la liste des semaines serrées, le choix du minimum, l'allègement et sa trace sur Semaine,
+  le défaire, un rechargement, le bilan du dimanche (garder, alléger), un examen saisi à la main, axe WCAG 2.2 AA en
+  2 tailles et 2 thèmes. Captures lues : mobile et ordinateur, sombre et clair.
+- Mesuré : le calcul de 20 semaines prend moins de 50 ms ici (9 ms pour 6 semaines). Pas mesuré sur un téléphone.
+- Pas fait : saisie des vacances à la main (elles viennent de l'import), lien d'une ligne du semestre vers la semaine
+  correspondante (l'écran Semaine ne se règle pas par l'adresse).
+- Pas testé : écran tactile réel, Safari iPhone, bilan sur plusieurs dimanches de suite, changement d'heure pendant une semaine allégée.
+- Choix : lignes « Étape 8 » de `docs/DECISIONS.md`. Les moins sûrs : le filet de la trace reste au rythme normal,
+  « Alléger la semaine prochaine » = une séance de moins.

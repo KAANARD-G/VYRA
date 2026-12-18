@@ -2,12 +2,12 @@ import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
 
 import { Coque } from "./Coque.tsx";
 import { useDonnees } from "./donnees-react.tsx";
-import { Bientot } from "./ecrans/Bientot.tsx";
 import { Horaire } from "./ecrans/Horaire.tsx";
 import { Importer } from "./ecrans/Importer.tsx";
 import { Profil } from "./ecrans/Profil.tsx";
 import { Secours } from "./ecrans/Secours.tsx";
 import { SemaineEcran } from "./ecrans/SemaineEcran.tsx";
+import { Semestre } from "./ecrans/Semestre.tsx";
 import { Sports } from "./ecrans/Sports.tsx";
 import { identifiantDe, ongletDe, routeDe } from "./routes.ts";
 
@@ -65,7 +65,7 @@ export function App() {
       ) : route === "sports" ? (
         <Sports />
       ) : route === "semestre" ? (
-        <Bientot ecran="semestre" />
+        <Semestre />
       ) : (
         <SemaineEcran />
       )}

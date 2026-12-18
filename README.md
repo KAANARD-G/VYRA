@@ -12,11 +12,12 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 - Ton horaire reste sur ton appareil.
 - Le code est ouvert (licence MIT) : utilise-le, modifie-le, fais-en ta version.
 
-> **Où en est le projet :** étape 7 sur 11. Le socle, les règles de placement, les composants, la
+> **Où en est le projet :** étape 8 sur 11. Le socle, les règles de placement, les composants, la
 > saisie de l’horaire, les sports, l’écran Semaine (proposition, acceptation, déplacement), les
-> imprévus (« Ma journée a changé », séance de secours, annulation) et l’import d’un fichier de
-> calendrier `.ics` existent, testés. L’import par lien (relais) n’est pas fait. La vue du semestre
-> arrive ensuite.
+> imprévus (« Ma journée a changé », séance de secours, annulation), l’import d’un fichier de
+> calendrier `.ics` et la vue du semestre (trace, semaines serrées, examens, mode examens, bilan du
+> dimanche) existent, testés. L’import par lien (relais) n’est pas fait. La page publique et
+> l’installation sur téléphone arrivent ensuite.
 
 <img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
 

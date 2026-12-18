@@ -17,6 +17,7 @@ import {
   versHeureLocale,
 } from "../placement/index.ts";
 import type { EntreeSemaine, Jour, MotifImpossible, RaisonSansPlace, SeanceFixe, Sport } from "../placement/index.ts";
+import { allegementDe, seancesVisees, sportsPourLaSemaine } from "./allegements.ts";
 import { developperEvenements, evenementsDeLaSemaine, lundiDe } from "./evenements.ts";
 import type { DonneesProfil, EtatSeance, EvenementStocke, SeanceStockee } from "./types.ts";
 
@@ -40,7 +41,7 @@ export type EtatSemaine =
   | "proposition"
   | "tout-rentre";
 
-export type NoteSemaine = "examens" | "horaire-perime" | "hors-ligne";
+export type NoteSemaine = "examens" | "allegee" | "reprise" | "horaire-perime" | "hors-ligne";
 
 export interface SeanceVue {
   /** L'identifiant enregistré, ou « proposition:sport:numéro » tant qu'elle n'est pas acceptée. */
@@ -83,6 +84,8 @@ export interface VueSemaine {
   readonly sansPlace: readonly SansPlaceVue[];
   readonly evenements: readonly EvenementVue[];
   readonly nombreExamens: number;
+  /** Le nombre de séances visées cette semaine (moins que d'habitude si elle est allégée). */
+  readonly seancesVisees: number;
   readonly nombreProposees: number;
   readonly nombreFaites: number;
 }
@@ -122,7 +125,7 @@ export function entreePourLaSemaine(donnees: DonneesProfil, lundi: Jour, mainten
     maintenant,
     lundi,
     evenements: developperEvenements(donnees.evenements, lundi),
-    sports: donnees.sports.filter((s) => s.fois > 0),
+    sports: sportsPourLaSemaine(donnees, lundi),
     seancesFixes: fixesDe(seancesDeLaSemaine(donnees.seances, lundi)),
     reglages: donnees.reglages,
   };
@@ -207,6 +210,8 @@ export function vueDeLaSemaine(donnees: DonneesProfil, lundi: Jour, maintenant: 
 
   const notes: NoteSemaine[] = [];
   if (nombreExamens > 0 && etat !== "examens") notes.push("examens");
+  if (allegementDe(donnees, lundi) !== undefined) notes.push("allegee");
+  else if (allegementDe(donnees, ajouterJours(lundi, -7)) !== undefined) notes.push("reprise");
   if (horairePerime(donnees, maintenant)) notes.push("horaire-perime");
   if (!enLigne) notes.push("hors-ligne");
 
@@ -218,6 +223,7 @@ export function vueDeLaSemaine(donnees: DonneesProfil, lundi: Jour, maintenant: 
     sansPlace,
     evenements,
     nombreExamens,
+    seancesVisees: seancesVisees(donnees, lundi),
     nombreProposees,
     nombreFaites,
   };

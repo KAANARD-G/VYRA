@@ -12,6 +12,7 @@ import { marque } from "../personnaliser.ts";
 import {
   donneesVides,
   VERSION_FORMAT,
+  type Allegement,
   type ChoixTheme,
   type DonneesProfil,
   type EtatSeance,
@@ -27,6 +28,7 @@ const MAX_EVENEMENTS = 5000;
 const MAX_SPORTS = 50;
 const MAX_SEANCES = 5000;
 const MAX_VACANCES = 100;
+const MAX_ALLEGEMENTS = 200;
 const MAX_TEXTE = 120;
 const MINUTES_PAR_JOUR = 24 * 60;
 
@@ -206,6 +208,16 @@ function vacances(brut: unknown, chemin: string): PeriodeVacances[] {
   });
 }
 
+function allegements(brut: unknown, chemin: string): Allegement[] {
+  return tableau(brut ?? [], chemin, MAX_ALLEGEMENTS).map((a, i) => {
+    const o = objet(a, `${chemin}[${String(i)}]`);
+    return {
+      lundi: jour(o.lundi, `${chemin}[${String(i)}].lundi`),
+      minimum: entier(o.minimum, `${chemin}[${String(i)}].minimum`, 0, 3),
+    };
+  });
+}
+
 /** Vérifie les données d'un profil (celles d'un export, ou celles lues dans le stockage). */
 export function verifierDonnees(brut: unknown): DonneesProfil {
   const o = objet(brut, "profil");
@@ -223,6 +235,8 @@ export function verifierDonnees(brut: unknown): DonneesProfil {
     vacances: vacances(o.vacances, "profil.vacances"),
     derniereSauvegarde: nombreOuNul(o.derniereSauvegarde, "profil.derniereSauvegarde"),
     horaireMisAJourLe: nombreOuNul(o.horaireMisAJourLe, "profil.horaireMisAJourLe"),
+    ...(o.allegements === undefined || o.allegements === null ? {} : { allegements: allegements(o.allegements, "profil.allegements") }),
+    ...(o.bilanVuLe === undefined || o.bilanVuLe === null ? {} : { bilanVuLe: jour(o.bilanVuLe, "profil.bilanVuLe") }),
   };
 }
 

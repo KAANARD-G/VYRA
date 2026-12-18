@@ -26,6 +26,7 @@ import {
   type SeanceVue,
   type VueSemaine,
 } from "../../donnees/semaine-vue.ts";
+import { bilanDuDimanche, noterLeBilan } from "../../donnees/semestre.ts";
 import { MODELES_SPORTS, sportDepuisModele } from "../../donnees/sports.ts";
 import type { DonneesProfil, EtatSeance } from "../../donnees/types.ts";
 import { ajouterJours, differenceEnJours } from "../../placement/index.ts";
@@ -133,6 +134,7 @@ export function SemaineEcran() {
 
   const vue = useMemo(() => vueDeLaSemaine(donnees, lundi, maintenant, enLigne), [donnees, lundi, maintenant, enLigne]);
   const blocs = useMemo(() => blocsDeLaVue(vue), [vue]);
+  const bilan = useMemo(() => bilanDuDimanche(donnees, maintenant), [donnees, maintenant]);
   const seance = vue.seances.find((s) => s.id === selection) ?? null;
 
   const aujourdhui = aujourdhuiLocal(maintenant);
@@ -425,9 +427,43 @@ export function SemaineEcran() {
             </Bouton>
           </div>
         )}
+        {bilan === null || lundi !== lundiDAujourdhui(maintenant) ? null : (
+          <section className="bloc-ecran" aria-labelledby="titre-bilan">
+            <Texte variante="titre3" balise="h2" id="titre-bilan">
+              {fr.bilan.titre}
+            </Texte>
+            <Texte variante="corps" balise="p">
+              {fr.bilan.phrase(bilan.faites, bilan.prevues)} {fr.bilan.question}
+            </Texte>
+            <div className="rangee-boutons">
+              <Bouton
+                variante="secondaire"
+                onClick={() => {
+                  magasin.modifier((d) => noterLeBilan(d, bilan, false));
+                  setAnnonce(fr.bilan.annonces.garde);
+                }}
+              >
+                {fr.bilan.garder}
+              </Bouton>
+              <Bouton
+                variante="secondaire"
+                onClick={() => {
+                  magasin.modifier((d) => noterLeBilan(d, bilan, true));
+                  setAnnonce(fr.bilan.annonces.allegee);
+                }}
+              >
+                {fr.bilan.alleger}
+              </Bouton>
+            </div>
+          </section>
+        )}
         {vue.notes.map((note) => (
           <Texte key={note} variante="legende" secondaire>
-            {note === "examens" ? t.notes.examens(vue.nombreExamens) : t.notes[note]}
+            {note === "examens"
+              ? t.notes.examens(vue.nombreExamens)
+              : note === "allegee" || note === "reprise"
+                ? t.notes[note](vue.seancesVisees)
+                : t.notes[note]}
           </Texte>
         ))}
       </header>

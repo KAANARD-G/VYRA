@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Bouton } from "../../composants/Bouton.tsx";
 import { Case } from "../../composants/Case.tsx";
 import { Champ } from "../../composants/Champ.tsx";
-import { formaterDuree, formaterHeure } from "../../composants/format.ts";
+import { formaterDuree, formaterHeure, formaterJourLong } from "../../composants/format.ts";
 import { Liste, Ligne } from "../../composants/Ligne.tsx";
 import { Selection } from "../../composants/Selection.tsx";
 import { Semaine, type BlocSemaine } from "../../composants/Semaine.tsx";
@@ -38,17 +38,20 @@ interface Brouillon {
   readonly fin: string;
   readonly chaqueSemaine: boolean;
   readonly date: string;
+  /** Vrai pour un examen : il compte dans la semaine et dans le semestre. */
+  readonly examen?: boolean;
 }
 
 function brouillonDepuis(e: EvenementStocke, jour: string): Brouillon {
   return {
     id: e.id,
-    titre: e.titre === t.titreParDefaut ? "" : e.titre,
+    titre: e.titre === t.titreParDefaut || e.titre === t.titreExamenParDefaut ? "" : e.titre,
     jourIndex: e.jourIndex,
     debut: formaterHeure(e.debutMinute),
     fin: formaterHeure(e.finMinute),
     chaqueSemaine: e.repetition === "hebdomadaire",
     date: e.date ?? jour,
+    examen: e.type === "examen",
   };
 }
 
@@ -73,8 +76,9 @@ export function verifierBrouillon(b: Brouillon): Verification {
 function enEvenement(b: Brouillon, v: Verification, ancien: EvenementStocke | undefined): EvenementStocke {
   return {
     id: b.id ?? nouvelIdentifiant(),
-    type: ancien?.type ?? "cours",
-    titre: b.titre.trim() === "" ? t.titreParDefaut : b.titre.trim(),
+    // Un examen décoché redevient un cours ; un travail ou un temps perso reste ce qu'il est.
+    type: b.examen === true ? "examen" : ancien === undefined || ancien.type === "examen" ? "cours" : ancien.type,
+    titre: b.titre.trim() === "" ? (b.examen === true ? t.titreExamenParDefaut : t.titreParDefaut) : b.titre.trim(),
     repetition: b.chaqueSemaine ? "hebdomadaire" : "aucune",
     jourIndex: b.jourIndex,
     date: b.chaqueSemaine ? null : b.date,
@@ -100,16 +104,17 @@ export function Horaire() {
   const [copie, setCopie] = useState<ReadonlySet<number> | null>(null);
   const [annonce, setAnnonce] = useState("");
 
-  const dessines = evenementsDeLaSemaine(evenements, lundi).filter(({ evenement }) => evenement.type === "cours");
+  const dessines = evenementsDeLaSemaine(evenements, lundi).filter(({ evenement }) => evenement.type === "cours" || evenement.type === "examen");
   const blocs: BlocSemaine[] = dessines.map(({ evenement, jourIndex }) => ({
     id: evenement.id,
     jourIndex,
     debutMinute: evenement.debutMinute,
     finMinute: evenement.finMinute,
-    type: "cours",
+    type: evenement.type === "examen" ? "examen" : "cours",
     titre: evenement.titre,
   }));
   const nombreDeCours = evenements.filter((e) => e.type === "cours").length;
+  const aListerLesCours = evenements.some((e) => e.type === "cours" || e.type === "examen");
   const verification = brouillon === null ? null : verifierBrouillon(brouillon);
   const ancien = brouillon?.id === null || brouillon === null ? undefined : evenements.find((e) => e.id === brouillon.id);
 
@@ -200,21 +205,21 @@ export function Horaire() {
         {annonce === "" ? t.resume(nombreDeCours) : annonce}
       </p>
 
-      {nombreDeCours === 0 ? null : (
+      {!aListerLesCours ? null : (
         <section className="bloc-ecran" aria-labelledby="titre-cours">
           <Texte variante="titre3" balise="h2" id="titre-cours">
             {t.liste}
           </Texte>
           <Liste libelle={t.liste}>
             {[...evenements]
-              .filter((e) => e.type === "cours")
+              .filter((e) => e.type === "cours" || e.type === "examen")
               .sort((a, b) => a.jourIndex - b.jourIndex || a.debutMinute - b.debutMinute)
               .map((e) => (
                 <Ligne
                   key={e.id}
                   icone="cours"
                   titre={e.titre}
-                  detail={`${fr.composants.jours[e.jourIndex] ?? ""}, ${formaterHeure(e.debutMinute)} ${fr.composants.semaine.a} ${formaterHeure(e.finMinute)}`}
+                  detail={`${e.repetition === "aucune" && e.date !== null ? formaterJourLong(e.date, fr.composants.jours) : (fr.composants.jours[e.jourIndex] ?? "")}, ${formaterHeure(e.debutMinute)} ${fr.composants.semaine.a} ${formaterHeure(e.finMinute)}`}
                   duree={formaterDuree(e.finMinute - e.debutMinute)}
                   onClick={() => {
                     setCopie(null);
@@ -270,6 +275,13 @@ export function Horaire() {
             longueurMax={60}
             onChange={(e) => {
               setBrouillon({ ...brouillon, titre: e.target.value });
+            }}
+          />
+          <Case
+            libelle={t.champs.examen}
+            coche={brouillon.examen === true}
+            onChange={(e) => {
+              setBrouillon({ ...brouillon, examen: e.target.checked, ...(e.target.checked ? { chaqueSemaine: false } : {}) });
             }}
           />
           <Selection

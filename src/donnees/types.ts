@@ -61,6 +61,12 @@ export interface PeriodeVacances {
   readonly fin: Jour;
 }
 
+/** Une semaine allégée (mode examens) : le lundi de la semaine et le nombre de séances gardées, de 0 à 3. */
+export interface Allegement {
+  readonly lundi: Jour;
+  readonly minimum: number;
+}
+
 export interface DonneesProfil {
   readonly version: number;
   readonly prenom: string | null;
@@ -74,6 +80,10 @@ export interface DonneesProfil {
   readonly derniereSauvegarde: number | null;
   /** Dernière mise à jour de l'horaire par lien, ou `null`. */
   readonly horaireMisAJourLe: number | null;
+  /** Semaines allégées par la personne (mode examens). Facultatif : absent, rien n'est allégé. */
+  readonly allegements?: readonly Allegement[];
+  /** Le dimanche dont la personne a déjà vu le bilan. Facultatif. */
+  readonly bilanVuLe?: Jour;
 }
 
 export interface ProfilResume {

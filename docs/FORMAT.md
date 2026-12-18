@@ -70,6 +70,13 @@ le changement d'heure.
 `revisionParExamenMinutes`. Un champ absent prend la valeur par défaut du placement.
 `vacances` est une liste de `{ debut, fin }` (dates).
 
+### `allegements`, `bilanVuLe` (facultatifs)
+
+`allegements` est une liste de `{ lundi, minimum }` : les semaines que la personne a allégées (mode
+examens). `lundi` est la date du lundi, `minimum` le nombre de séances gardées, de 0 à 3. `bilanVuLe`
+est la date du dernier dimanche dont la personne a vu le bilan. Absents, rien n'est allégé et aucun
+bilan n'est vu : le format reste en version 1.
+
 ## Ce que l'import vérifie
 
 Un fichier peut venir d'un inconnu. L'import :
@@ -81,7 +88,7 @@ Un fichier peut venir d'un inconnu. L'import :
 5. ne garde que les champs connus et coupe les textes trop longs ;
 6. montre ce qui va changer, garde une copie du profil actuel, puis remplace seulement après un clic.
 
-Limites : 5 000 événements, 50 sports, 5 000 séances, 100 périodes de vacances.
+Limites : 5 000 événements, 50 sports, 5 000 séances, 100 périodes de vacances, 200 semaines allégées.
 
 ## Versions
 
