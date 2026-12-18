@@ -32,6 +32,18 @@
     Referrer-Policy = "no-referrer"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
 
+# Le service worker et le manifeste se vérifient à chaque visite : une mise à jour doit arriver vite.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Content-Type = "application/manifest+json; charset=utf-8"
+
 # Les fichiers dont le nom change à chaque version peuvent être gardés un an.
 [[headers]]
   for = "/assets/*"

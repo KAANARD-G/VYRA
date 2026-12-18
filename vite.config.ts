@@ -44,6 +44,8 @@ export default defineConfig({
       input: {
         site: resolve(racine, "index.html"),
         app: resolve(racine, "app/index.html"),
+        confidentialite: resolve(racine, "confidentialite/index.html"),
+        aide: resolve(racine, "aide/index.html"),
       },
     },
   },

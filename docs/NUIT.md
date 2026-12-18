@@ -15,6 +15,7 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | 6 Imprévus | `claude/etape-6-imprevus` | n° 10 (vers `main`, contient les étapes 3 à 5) | fini, testé, ouverte, non fusionnée |
 | 7 Import (fichier .ics) | `claude/etape-7-import` | n° 11 (vers `main`, contient les étapes 3 à 6) | fichier fini, testé, ouverte, non fusionnée ; lien et relais pas faits |
 | 8 Semestre | `claude/etape-8-semestre` | n° 12 (vers `main`, contient les étapes 3 à 7) | fini, testé, ouverte, non fusionnée |
+| 9 Site et PWA | `claude/etape-9-pwa` | à ouvrir (vers `main`, contient les étapes 3 à 8) | installation et hors ligne finis et testés ; démonstration pas faite |
 
 ## Pour reprendre si la session s'arrête
 
@@ -89,3 +90,19 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 - Pas testé : écran tactile réel, Safari iPhone, bilan sur plusieurs dimanches de suite, changement d'heure pendant une semaine allégée.
 - Choix : lignes « Étape 8 » de `docs/DECISIONS.md`. Les moins sûrs : le filet de la trace reste au rythme normal,
   « Alléger la semaine prochaine » = une séance de moins.
+
+### Étape 9 (site public et PWA)
+- Fait : application installable (manifeste, 3 icônes PNG, icône de l'écran d'accueil iPhone), hors ligne (service worker
+  écrit à la construction), page publique complète (promesse, bouton, trois étapes, code ouvert, 5 questions), pages
+  Confidentialité et Aide.
+- Testé : `npm run verifier` (620 tests unitaires), 141 tests navigateur (Chromium) dont 3 pour l'installation et le hors
+  ligne (manifeste et icônes servis, service worker sans adresse externe, ouverture sans réseau avec données et polices
+  retrouvées, aucune requête hors du site) et 16 pour le site public (lecture sans JavaScript, FAQ, liens, axe WCAG 2.2 AA
+  sur 3 pages × 2 tailles × 2 thèmes). Captures lues. Lighthouse (téléphone, 4G lente simulée, hors du dépôt) :
+  page publique 100 / 100 / 100 / 100 ; application 98 en performance, 100 en accessibilité, 100 en bonnes pratiques
+  (le SEO de l'application est 54 à dessein : elle est en `noindex`) ; interactive en 2,2 s.
+- Corrigé en route : sans réseau, l'application ne s'ouvrait pas à cause de `Vary: Origin` (voir DECISIONS).
+- Pas fait : **démonstration interactive de la page publique** (voir DECISIONS), import par lien et relais (étape 7).
+- Pas testé : installation sur un vrai iPhone et un vrai Android, Safari iOS hors ligne (WebKit a ses limites de
+  stockage), mise à jour du service worker entre deux versions, Firefox et WebKit en local (ils tournent sur GitHub).
+- Choix : lignes « Étape 9 » de `docs/DECISIONS.md`.

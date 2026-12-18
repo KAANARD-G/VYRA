@@ -17,10 +17,79 @@ export const fr = {
     accueilLibelle: `${marque.nom}, accueil`,
     promesse: "Ta semaine change. Ton sport s’adapte.",
     accroche: `${marque.nom} place ton sport dans les trous de ton horaire. Quand un cours bouge, elle propose une autre place.`,
-    statut: "L’application n’est pas encore prête. Le code est déjà ouvert.",
+    cta: "Organiser ma semaine",
+    ctaNote: "Gratuit, sans compte. Tes données restent sur ton appareil.",
+    etapes: {
+      titre: "Comment ça marche",
+      liste: [
+        { titre: "Importe ton horaire", texte: "Choisis un fichier .ics ou saisis tes cours à la main." },
+        { titre: "Choisis tes sports", texte: "Dis combien de fois par semaine et à quel moment." },
+        { titre: "Réagis aux imprévus", texte: `Un cours bouge ? ${marque.nom} propose une autre place. Tu décides.` },
+      ],
+    },
+    code: {
+      titre: "Le code est ouvert",
+      texte: "Utilise-le, modifie-le, fais-en ta version.",
+    },
+    faq: {
+      titre: "Questions fréquentes",
+      liste: [
+        { q: "Combien ça coûte ?", r: "Rien. Pas de publicité, pas d’abonnement, pas de compte." },
+        {
+          q: "Ça marche avec mon école ?",
+          r: `Si ton calendrier s’exporte en fichier .ics, oui. Sinon, saisis tes cours à la main. ${marque.nom} n’a aucun partenariat avec une école.`,
+        },
+        { q: "Où vont mes données ?", r: "Nulle part. Elles restent dans ton navigateur, sur ton appareil. Tu peux les exporter et les effacer." },
+        {
+          q: "Et sur mon téléphone ?",
+          r: "Ouvre l’application dans ton navigateur, puis ajoute-la à l’écran d’accueil. Elle s’ouvre aussi sans réseau.",
+        },
+        { q: "Je peux avoir ma propre copie ?", r: "Oui. Le code est libre, sous licence MIT. Le fichier README explique comment publier ta version." },
+      ],
+    },
     lienCode: "Voir le code sur GitHub",
+    lienConfidentialite: "Confidentialité",
+    lienAide: "Aide",
+    pied: "Navigation du bas de page",
     description2: "Le sport qui suit tes études.",
     licence: "Logiciel libre sous licence MIT, fourni sans garantie.",
+  },
+  confidentialite: {
+    titreDocument: `${marque.nom}, confidentialité`,
+    titre: "Confidentialité",
+    sections: [
+      { titre: "Ce qui reste chez toi", texte: "Ton horaire, tes sports et tes séances sont enregistrés dans ton navigateur. Rien n’est envoyé." },
+      { titre: `Ce que ${marque.nom} n’utilise pas`, texte: "Aucun compte, aucune publicité, aucun outil de statistiques, aucun cookie de suivi." },
+      {
+        titre: "Hébergement",
+        texte: `Le site est hébergé chez Netlify. Comme chez tout hébergeur, ta visite laisse une trace technique. ${marque.nom} n’y ajoute rien.`,
+      },
+      { titre: "Sauvegarder et effacer", texte: "Dans Profil, tu peux exporter ton profil dans un fichier, l’importer et le supprimer." },
+      {
+        titre: "Un profil n’est pas un compte",
+        texte: "Il ne te protège pas si quelqu’un a ton appareil en main. Verrouille ton appareil avec un code.",
+      },
+    ],
+    codeTitre: "Le vérifier",
+    codeTexte: "Le code est ouvert : tu peux lire ce qu’il fait.",
+  },
+  aide: {
+    titreDocument: `${marque.nom}, aide`,
+    titre: "Aide",
+    sections: [
+      {
+        titre: "Commencer",
+        texte: "Dans Profil, choisis Horaire pour saisir tes cours. Tu peux aussi importer un fichier .ics.",
+      },
+      { titre: "Si ton horaire est un PDF", texte: `${marque.nom} ne lit pas les PDF. Saisis tes cours à la main : cela prend quelques minutes.` },
+      { titre: "Quand un cours bouge", texte: `Dans Semaine, touche « Ma journée a changé ». ${marque.nom} propose une autre place. Tu choisis.` },
+      { titre: "Sur iPhone", texte: "Dans Safari, touche Partager, puis « Sur l’écran d’accueil »." },
+      { titre: "Sur Android", texte: "Dans Chrome, ouvre le menu, puis choisis « Installer l’application »." },
+      { titre: "Sans réseau", texte: "Après une première visite, l’application s’ouvre sans réseau. Tes données sont sur ton appareil." },
+    ],
+    problemeTitre: "Un problème ?",
+    problemeTexte: "Écris-le sur GitHub. N’y mets jamais ton horaire.",
+    problemeLien: "Signaler un problème",
   },
   composants: {
     jours: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],

@@ -20,7 +20,7 @@ test.describe("page publique", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(fr.site.promesse);
     await expect(page.getByRole("link", { name: fr.site.accueilLibelle })).toHaveText(`${marque.nom}.`);
-    await expect(page.getByRole("link", { name: fr.site.lienCode })).toHaveAttribute("href", marque.lienCode);
+    await expect(page.getByRole("link", { name: fr.site.lienCode }).first()).toHaveAttribute("href", marque.lienCode);
     await contexte.close();
   });
 
