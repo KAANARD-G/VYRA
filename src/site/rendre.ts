@@ -68,7 +68,7 @@ export function rendreSite({ base }: OptionsRendu): string {
   const etapes = t.etapes.liste
     .map(
       (etape, i) => `<li>
-        <span class="etape-numero texte-chiffre-m chiffres" aria-hidden="true">${String(i + 1)}</span>
+        <span class="etape-numero texte-chiffre-m chiffres" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
         <h3 class="texte-titre3">${echapper(etape.titre)}</h3>
         <p class="texte-corps">${echapper(etape.texte)}</p>
       </li>`,
@@ -85,7 +85,7 @@ export function rendreSite({ base }: OptionsRendu): string {
   // La promesse tient en deux phrases : une par ligne sur grand écran, sans changer le texte lu.
   const lignes = t.promesse
     .split(/(?<=\.)\s+/)
-    .map((phrase) => `<span class="vitrine-ligne">${echapper(phrase)}</span>`)
+    .map((phrase) => `<span class="vitrine-ligne">${echapper(phrase.slice(0, -1))}<span class="point">.</span></span>`)
     .join(" ");
   return `<div class="page">
   ${entete(base, true)}
@@ -104,6 +104,9 @@ export function rendreSite({ base }: OptionsRendu): string {
             <figcaption class="texte-legende secondaire">${echapper(t.semaineLegende)}</figcaption>
           </figure>
         </div>
+        <ul class="mesures" aria-label="${echapper(t.mesures.libelle)}">
+          ${t.mesures.liste.map((m) => `<li class="mesure"><span class="mesure-valeur chiffres">${echapper(m.valeur)}</span><span class="texte-corps secondaire">${echapper(m.texte)}</span></li>`).join("\n          ")}
+        </ul>
       </div>
     </section>
     <div class="colonne contenu">
@@ -114,6 +117,10 @@ export function rendreSite({ base }: OptionsRendu): string {
         </ol>
       </section>
     </div>
+    <section class="colonne manifeste" aria-labelledby="rythme">
+      <h2 class="manifeste-titre" id="rythme">${echapper(t.rythme.titre.slice(0, -1))}<span class="point">.</span></h2>
+      <p class="texte-corps">${echapper(t.rythme.texte)}</p>
+    </section>
     <section class="bande" aria-labelledby="donnees">
       <div class="colonne bande-contenu">
         <h2 class="texte-titre2" id="donnees">${echapper(t.donnees.titre)}</h2>

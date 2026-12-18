@@ -174,6 +174,55 @@ export function cssSite(): string {
   }
 }
 
+/* Le point final des titres : le point de la marque, en bleu. */
+.point {
+  color: var(--couleur-actif);
+}
+
+/* Bande de mesures : trois chiffres, un filet bleu au-dessus, comme un relevé. */
+.mesures {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mesure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  padding-top: var(--espace-16);
+  border-top: var(--trace-epaisseur) solid var(--couleur-actif);
+}
+
+.mesure-valeur {
+  font-family: var(--police-texte);
+  font-weight: 500;
+  font-size: var(--vitrine-chiffre-taille);
+  line-height: 1;
+  letter-spacing: var(--vitrine-approche);
+}
+
+/* Le manifeste : une phrase très grande, puis une ligne de texte. */
+.manifeste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding-block: var(--espace-72);
+}
+
+.manifeste-titre {
+  margin: 0;
+  max-width: none;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: var(--vitrine-manifeste-taille);
+  line-height: var(--vitrine-interligne);
+  letter-spacing: var(--vitrine-approche);
+}
+
 /* Une bande de la couleur de surface, bord à bord. */
 .bande {
   background-color: var(--couleur-surface);
@@ -214,6 +263,12 @@ export function cssSite(): string {
 }
 
 @media (min-width: ${String(tablette)}px) {
+  .mesures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--espace-32);
+  }
+
   .vitrine-contenu {
     padding-block: var(--espace-72);
   }

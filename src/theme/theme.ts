@@ -167,8 +167,12 @@ export const ajouts = {
   vitrine: {
     titre: { mobile: 40, tablette: 60, bureau: 96 },
     page: { mobile: 40, tablette: 52, bureau: 72 },
-    interligne: 1.02,
-    approche: -0.03,
+    /** Les chiffres de la bande de mesures (accueil), en px selon la largeur d'écran. */
+    chiffre: { mobile: 48, tablette: 64, bureau: 80 },
+    /** Le manifeste de l'accueil : une phrase très grande, en px selon la largeur d'écran. */
+    manifeste: { mobile: 36, tablette: 48, bureau: 64 },
+    interligne: 1,
+    approche: -0.035,
   },
   /** Page 12 : 66 caractères au maximum par ligne. */
   largeurTexteCaracteres: 66,
