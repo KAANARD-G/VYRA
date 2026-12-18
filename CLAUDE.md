@@ -37,8 +37,11 @@ connectées, IA dans l'application. Une idée de ce type va dans `docs/IDEES.md`
 `src/site` pages publiques · `src/app` écrans · `src/composants` éléments d'interface ·
 `src/marque` symbole · `src/textes` tous les textes · `src/theme` jetons et CSS généré ·
 `src/personnaliser.ts` nom et réglages · `outils/` construction et règles du code ·
-`e2e/` tests navigateur · `docs/` décisions, idées, règles de design.
-À venir : `src/placement` (TypeScript pur, sans React ni réseau), `src/import`, `src/donnees`,
+`e2e/` tests navigateur · `docs/` décisions, idées, règles de design ·
+`src/placement` règles de placement (TypeScript pur, sans React ni réseau : `config.ts` constantes,
+`semaine.ts` choix de la semaine, `place.ts` place pour le sport, `replacer.ts` replacement et séance
+de secours, `examens.ts` mode examens, `verifier.ts` un créneau est-il possible, `temps.ts` heure de Zurich).
+À venir : `src/import`, `src/donnees`,
 `src/plateforme` (seul dossier autorisé à toucher au système : notifications, fichiers, partage).
 
 ## Interdits de design (relire la page 22 de la charte avant chaque écran)
