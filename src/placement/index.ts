@@ -11,6 +11,6 @@ export type { MotifImpossible } from "./creneaux.ts";
 export { construireContexte } from "./contexte.ts";
 export { verifierCreneau } from "./verifier.ts";
 export type { VerificationCreneau } from "./verifier.ts";
-export { ajouterJours, instantLocal, jourDeSemaine, versHeureLocale } from "./temps.ts";
+export { ajouterJours, differenceEnJours, instantLocal, jourDeSemaine, versHeureLocale } from "./temps.ts";
 export { MOMENTS } from "./types.ts";
 export type * from "./types.ts";

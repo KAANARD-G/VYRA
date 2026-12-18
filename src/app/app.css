@@ -1,23 +1,322 @@
-/* Écran de départ de l'application. Aucune valeur en dur : tout vient de theme.ts. */
+/* Écrans de l'application. Aucune valeur en dur : tout vient de theme.ts. */
 
-.app-socle {
-  min-height: 100dvh;
+/* ---------- Coque et onglets ---------- */
+
+.ecran {
+  padding-block: var(--espace-24);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--espace-24);
-  padding-block: var(--espace-24) var(--espace-48);
+  gap: var(--espace-32);
 }
 
-.app-socle h1,
-.app-socle p {
+.ecran-entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.ecran-entete p {
   max-width: var(--largeur-texte);
 }
 
-.app-symbole {
-  height: var(--espace-48);
+/* Sur grand écran, un bouton de l'en-tête ne s'étire pas sur toute la largeur. */
+.ecran-entete .bouton {
+  max-width: var(--largeur-texte);
+}
+
+.bloc-ecran {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  max-width: var(--largeur-texte);
+}
+
+.rangee-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+}
+
+.rangee-boutons .bouton {
+  flex: 1 1 auto;
   width: auto;
+}
+
+.annonce {
+  color: var(--couleur-texte-secondaire);
+  min-height: var(--texte-legende-interligne);
+}
+
+.alerte {
+  max-width: var(--largeur-texte);
+  padding-left: var(--espace-12);
+  border-left: var(--champ-contour-erreur) solid var(--couleur-erreur-texte);
+  color: var(--couleur-erreur-texte);
+}
+
+.lien-retour {
   align-self: flex-start;
-  margin-bottom: auto;
-  color: var(--couleur-logo);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--taille-tactile-min);
+  color: var(--couleur-actif);
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  max-width: var(--largeur-texte);
+  padding-top: var(--espace-16);
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.jours-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+}
+
+.jours-choix .bouton {
+  flex: 1 1 auto;
+  width: auto;
+  padding-inline: var(--espace-12);
+}
+
+.jours-choix-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.jours-choix-groupe legend {
+  padding: 0;
+  margin-bottom: var(--espace-8);
+}
+
+.apercu-changements {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.ligne-profil {
+  justify-content: space-between;
+}
+
+.ligne-profil .bouton {
+  width: auto;
+}
+
+a.bouton {
+  text-decoration: none;
+}
+
+.lien-bloc {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--taille-tactile-min);
+}
+
+/* ---------- Semaine, séances et sports ---------- */
+
+.etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.etape {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-16);
+  padding-block: var(--espace-12);
+  border-bottom: var(--filet) solid var(--couleur-ligne);
+}
+
+.etape .secondaire {
+  text-align: right;
+  max-width: 60%;
+}
+
+.sans-place {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.detail-seance {
+  padding-top: var(--espace-16);
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.detail-seance:focus {
+  outline: none;
+}
+
+.detail-seance:focus-visible {
+  outline: var(--focus-epaisseur) solid var(--couleur-actif);
+  outline-offset: var(--focus-decalage);
+}
+
+.phrase-etat {
+  max-width: var(--largeur-texte);
+}
+
+/* Changer de semaine : un seul bloc de trois zones, comme le choix exclusif de la charte (page 17). */
+.semaine-pas {
+  max-width: var(--largeur-texte);
+  margin-block: var(--espace-8);
+  display: grid;
+  grid-template-columns: var(--taille-tactile-min) 1fr var(--taille-tactile-min);
+  background-color: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-ligne);
+  border-radius: var(--rayon-controle);
+  overflow: hidden;
+}
+
+.semaine-pas-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--taille-tactile-min);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  cursor: pointer;
+}
+
+.semaine-pas-bouton + .semaine-pas-bouton {
+  border-inline-start: var(--filet) solid var(--couleur-ligne);
+}
+
+.semaine-pas-bouton:active:not(:disabled) {
+  background-color: var(--couleur-ligne);
+}
+
+/* « Cette semaine » est la zone choisie quand on y est : plus foncée, pas grisée. */
+.semaine-pas-centre:disabled {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  cursor: default;
+}
+
+/* L'écran vide propose une action : un aplat, pas une carte (charte, page 17). */
+.bloc-vide {
+  padding: var(--espace-24);
+  background-color: var(--couleur-surface);
+  max-width: none;
+}
+
+.raccourcis {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.raccourci {
+  display: flex;
+  gap: var(--espace-16);
+}
+
+.raccourci dt {
+  min-width: calc(var(--espace-72) * 2);
+}
+
+.raccourci dd {
+  margin: 0;
+}
+
+/* ---------- Séance de secours : écran bleu plein (charte, page 23) ---------- */
+
+.ecran-secours {
+  --couleur-fond: var(--seance-fond);
+  --couleur-texte: var(--seance-texte);
+  --couleur-texte-secondaire: var(--seance-texte);
+  --couleur-action: var(--seance-action);
+  --couleur-action-appuyee: var(--seance-action);
+  --couleur-sur-action: var(--seance-sur-action);
+  --couleur-surface: var(--seance-motif);
+  --couleur-actif: var(--seance-texte);
+  min-height: 100dvh;
+  background-color: var(--seance-fond);
+  color: var(--seance-texte);
+}
+
+.ecran-secours-contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding-block: var(--espace-48);
+  max-width: calc(var(--largeur-texte) + 2 * var(--marge-ecran));
+  margin-inline: 0;
+}
+
+.ecran-secours .minuteur {
+  padding-block: var(--espace-16);
+  border-block: var(--filet) solid var(--seance-motif);
+}
+
+.ecran-secours .exercice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.exercices-liste {
+  margin: 0;
+  padding-left: var(--espace-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.ecran-secours a.bouton {
+  text-decoration: none;
+}
+
+/* ---------- Imprévus : panneaux de « Ma journée a changé » ---------- */
+
+.panneau-conteneur {
+  padding-top: var(--espace-16);
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.panneau-conteneur:focus {
+  outline: none;
+}
+
+.panneau-conteneur:focus-visible {
+  outline: var(--focus-epaisseur) solid var(--couleur-actif);
+  outline-offset: var(--focus-decalage);
+}
+
+.panneau-imprevu {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------- Import d'un calendrier ---------- */
+
+.liste-import {
+  margin: 0;
+  padding-left: var(--espace-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
 }

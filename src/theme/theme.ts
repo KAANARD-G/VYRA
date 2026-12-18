@@ -166,6 +166,29 @@ export const ajouts = {
   },
   /** Page 21 : si le téléphone demande moins d'animations, tout devient un fondu de 120 ms. */
   fonduReduit: 120,
+  /**
+   * Pages 13 à 17 : mesures que la charte montre en image sans les chiffrer, ou qu'elle laisse
+   * libres. Choix du code, à ajuster après l'aperçu, voir docs/DECISIONS.md.
+   */
+  composants: {
+    /** Hauteur d'une heure dans la grille de la semaine, en px, selon la largeur d'écran. */
+    semaineHeure: { mobile: 24, tablette: 32, bureau: 40 },
+    /** Hauteur de la zone de la trace, en px. */
+    traceHauteur: { grand: 240, petit: 96 },
+    /** Filet entre deux lignes d'une liste et filet de midi, en px. */
+    filet: 1,
+    /** Contour d'un champ, puis contour d'un champ en erreur (page 16), en px. */
+    champContour: 1,
+    champContourErreur: 2,
+    /** Contour du bouton secondaire, en px. */
+    boutonContour: 2,
+    /** Page 15 : 24 dans les listes et les onglets, 20 dans un bouton, 28 devant une ligne double. */
+    icone: { liste: 24, bouton: 20, ligneDouble: 28 },
+    /** Page 16 : trois points s'allument après 400 ms. La durée d'un tour est un choix du code. */
+    chargement: { delai: 400, tour: 900 },
+    /** Dès 1200 de large : la colonne de droite de l'écran Semaine (séances et action), en px. Choix du code. */
+    colonneLaterale: 360,
+  },
 } as const;
 
 export type NomTheme = "sombre" | "clair";

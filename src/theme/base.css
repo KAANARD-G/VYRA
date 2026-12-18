@@ -35,6 +35,14 @@ ol {
   margin: 0;
 }
 
+/* Texte agrandi à 200 % : un long mot passe à la ligne plutôt que de sortir de l'écran. */
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
 a {
   color: var(--couleur-actif);
   text-underline-offset: var(--focus-decalage);

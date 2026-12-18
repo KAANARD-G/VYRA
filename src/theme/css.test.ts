@@ -58,6 +58,21 @@ describe("CSS généré", () => {
     expect(css).toContain(`@media (min-width: ${ajouts.rupture.bureau}px)`);
   });
 
+  it("écrit les mesures des composants, avec la hauteur d'une heure qui grandit avec l'écran", () => {
+    const { semaineHeure } = ajouts.composants;
+    expect(css).toContain(`--semaine-heure: ${enRem(semaineHeure.mobile)};`);
+    expect(css).toContain(`--semaine-heure: ${enRem(semaineHeure.tablette)};`);
+    expect(css).toContain(`--semaine-heure: ${enRem(semaineHeure.bureau)};`);
+    expect(css).toContain("--chargement-delai: 400ms;");
+    expect(css).toContain("--champ-contour-erreur: 2px;");
+  });
+
+  it("cache les éléments « masque-mobile » sous la tablette et les montre au-dessus", () => {
+    expect(css).toMatch(/\.masque-mobile \{\n {2}display: none;\n\}/);
+    const apresTablette = css.slice(css.indexOf(`min-width: ${ajouts.rupture.tablette}px`));
+    expect(apresTablette).toMatch(/\.masque-mobile \{\n {4}display: block;/);
+  });
+
   it("réduit tous les mouvements à un fondu si le téléphone le demande", () => {
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain(`--duree-deplacement: ${ajouts.fonduReduit}ms;`);

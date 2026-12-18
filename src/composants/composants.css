@@ -1,0 +1,507 @@
+/*
+ * Styles des composants. Aucune valeur en dur : couleurs, tailles et durées viennent des
+ * variables générées depuis src/theme/theme.ts. Les angles sont à 0 sauf boutons et champs (4).
+ */
+
+.visuellement-cache {
+  position: absolute;
+  width: var(--filet);
+  height: var(--filet);
+  margin: calc(var(--filet) * -1);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Icône ---------- */
+
+.icone {
+  display: inline-flex;
+  flex: none;
+  color: currentColor;
+}
+
+.icone > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.icone-liste {
+  width: var(--icone-liste);
+  height: var(--icone-liste);
+}
+
+.icone-bouton {
+  width: var(--icone-bouton);
+  height: var(--icone-bouton);
+}
+
+.icone-ligne-double {
+  width: var(--icone-ligne-double);
+  height: var(--icone-ligne-double);
+}
+
+/* ---------- Bouton ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-8);
+  width: 100%;
+  min-height: var(--taille-bouton);
+  padding-inline: var(--espace-24);
+  border: var(--bouton-contour) solid transparent;
+  border-radius: var(--rayon-controle);
+  font-family: var(--police-texte);
+  font-size: var(--texte-corps-fort-taille);
+  line-height: var(--texte-corps-fort-interligne);
+  font-weight: var(--texte-corps-fort-graisse);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duree-appui) var(--courbe-appui),
+    color var(--duree-appui) var(--courbe-appui),
+    border-color var(--duree-appui) var(--courbe-appui);
+}
+
+.bouton-principal {
+  background-color: var(--couleur-action);
+  color: var(--couleur-sur-action);
+}
+
+.bouton-principal:active:not(:disabled) {
+  background-color: var(--couleur-action-appuyee);
+}
+
+.bouton-secondaire {
+  background-color: transparent;
+  color: var(--couleur-texte);
+  border-color: var(--couleur-texte);
+}
+
+.bouton-secondaire:active:not(:disabled) {
+  background-color: var(--couleur-surface);
+}
+
+.bouton-secondaire[aria-pressed="true"] {
+  background-color: var(--couleur-texte);
+  color: var(--couleur-fond);
+}
+
+.bouton-supprimer {
+  background-color: transparent;
+  color: var(--couleur-erreur-texte);
+  border-color: var(--couleur-erreur-texte);
+}
+
+.bouton-supprimer:active:not(:disabled) {
+  background-color: var(--couleur-surface);
+}
+
+.bouton:disabled:not(.bouton-attente) {
+  background-color: var(--couleur-ligne);
+  border-color: var(--couleur-ligne);
+  color: var(--couleur-texte-secondaire);
+  cursor: not-allowed;
+}
+
+.bouton-attente {
+  cursor: progress;
+}
+
+.bouton-points {
+  display: inline-flex;
+  gap: var(--espace-4);
+  opacity: 0;
+  animation: bouton-apparition var(--duree-appui) var(--courbe-appui) var(--chargement-delai) forwards;
+}
+
+.bouton-point {
+  width: var(--espace-4);
+  height: var(--espace-4);
+  border-radius: var(--rayon-cercle);
+  background-color: currentColor;
+  animation: bouton-point var(--chargement-tour) var(--courbe-appui) infinite;
+}
+
+.bouton-point:nth-child(2) {
+  animation-delay: calc(var(--chargement-tour) / 3);
+}
+
+.bouton-point:nth-child(3) {
+  animation-delay: calc(var(--chargement-tour) * 2 / 3);
+}
+
+@keyframes bouton-apparition {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bouton-point {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  33% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Champ ---------- */
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.champ-saisie {
+  width: 100%;
+  min-height: var(--taille-champ);
+  padding-inline: var(--espace-16);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+  border: var(--champ-contour) solid var(--couleur-texte-secondaire);
+  border-radius: var(--rayon-controle);
+}
+
+.champ-saisie:disabled {
+  color: var(--couleur-texte-secondaire);
+  border-color: var(--couleur-ligne);
+}
+
+.champ-erreur .champ-saisie {
+  border-width: var(--champ-contour-erreur);
+  border-color: var(--couleur-erreur-texte);
+}
+
+.champ-message {
+  color: var(--couleur-texte-secondaire);
+}
+
+.champ-erreur .champ-message {
+  color: var(--couleur-erreur-texte);
+}
+
+/* ---------- Liste et ligne ---------- */
+
+.liste {
+  list-style: none;
+  padding: 0;
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.ligne-item {
+  border-bottom: var(--filet) solid var(--couleur-ligne);
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  width: 100%;
+  min-height: var(--taille-ligne);
+  padding: var(--espace-8) 0;
+  color: var(--couleur-texte);
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+}
+
+.ligne-double {
+  min-height: var(--taille-ligne-double);
+}
+
+.ligne-bouton {
+  cursor: pointer;
+}
+
+.ligne-bouton:active {
+  background-color: var(--couleur-surface);
+}
+
+.ligne-texte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ligne-duree {
+  flex: none;
+}
+
+/* ---------- Semaine ---------- */
+
+.semaine {
+  --colonne-heures: var(--espace-48);
+  width: 100%;
+}
+
+.semaine-entete {
+  display: grid;
+  grid-template-columns: var(--colonne-heures) repeat(7, 1fr);
+}
+
+.semaine-jour-lettre {
+  padding-bottom: var(--espace-8);
+  color: var(--couleur-texte-secondaire);
+  text-align: left;
+}
+
+.semaine-jour-lettre.est-aujourdhui {
+  color: var(--couleur-texte);
+  font-weight: 700;
+}
+
+.semaine-corps {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--colonne-heures) 1fr;
+  height: calc(var(--semaine-heure) * var(--heures));
+}
+
+.semaine-heures {
+  position: relative;
+}
+
+.semaine-heure {
+  position: absolute;
+  top: var(--haut);
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.semaine-jours {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  list-style: none;
+  padding: 0;
+}
+
+.semaine-midi {
+  position: absolute;
+  top: var(--haut);
+  left: 0;
+  right: 0;
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.semaine-jour {
+  position: relative;
+}
+
+.semaine-blocs {
+  list-style: none;
+  padding: 0;
+}
+
+.semaine-bloc {
+  position: absolute;
+  top: calc(var(--haut) + var(--semaine-ecart) / 2);
+  height: calc(var(--hauteur) - var(--semaine-ecart));
+  left: calc(var(--semaine-ecart) / 2);
+  right: calc(var(--semaine-ecart) / 2);
+  border-radius: var(--rayon-bloc);
+  overflow: hidden;
+}
+
+.semaine-bloc-contenu {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: var(--espace-4);
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+button.semaine-bloc-contenu {
+  cursor: pointer;
+}
+
+.bloc-cours {
+  background-color: var(--couleur-cours);
+  color: var(--couleur-texte);
+}
+
+.bloc-sport {
+  background-color: var(--couleur-sport);
+  color: var(--couleur-fond);
+}
+
+.bloc-examen {
+  background-color: var(--couleur-examen);
+  color: var(--couleur-fond);
+}
+
+.bloc-proposition {
+  border: var(--semaine-contour) solid var(--couleur-actif);
+  color: var(--couleur-actif);
+}
+
+.bloc-conflit {
+  border: var(--semaine-contour) solid var(--couleur-place-manque);
+  /* Le rouge reste le contour : en petit texte sur la surface du bloc, il n'atteint pas 4,5 à 1. */
+  color: var(--couleur-texte);
+}
+
+.semaine-bloc-titre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Trace ---------- */
+
+.trace {
+  margin: 0;
+}
+
+.trace-zone {
+  position: relative;
+  margin-inline: var(--trace-point-semaine);
+}
+
+.trace-grand .trace-zone {
+  height: var(--trace-hauteur-grand);
+}
+
+.trace-petit .trace-zone {
+  height: var(--trace-hauteur-petit);
+}
+
+.trace-dessin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trace-base {
+  stroke: var(--couleur-texte-secondaire);
+  stroke-width: var(--trace-base);
+}
+
+.trace-ligne {
+  stroke: var(--couleur-actif);
+  stroke-width: var(--trace-epaisseur);
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+}
+
+.trace-petit .trace-ligne {
+  stroke-width: var(--trace-epaisseur-longue);
+}
+
+.trace-point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  border-radius: var(--rayon-cercle);
+}
+
+.trace-point-semaine {
+  width: calc(var(--trace-point-semaine) * 2);
+  height: calc(var(--trace-point-semaine) * 2);
+  background-color: var(--couleur-place-large);
+}
+
+.trace-point-semaine.etat-juste {
+  background-color: var(--couleur-place-juste);
+}
+
+.trace-point-semaine.etat-insuffisant {
+  background-color: var(--couleur-place-manque);
+}
+
+.trace-point-creux {
+  width: calc(var(--trace-point-creux) * 2);
+  height: calc(var(--trace-point-creux) * 2);
+  background-color: var(--couleur-place-manque);
+}
+
+.trace-axe {
+  position: relative;
+  height: var(--texte-legende-interligne);
+  margin-top: var(--espace-8);
+  margin-inline: var(--trace-point-semaine);
+}
+
+.trace-etiquette {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+}
+
+.trace-etiquette.est-premiere {
+  font-weight: 700;
+  color: var(--couleur-texte);
+}
+
+.trace-note {
+  position: relative;
+  margin-top: var(--espace-8);
+}
+
+/* ---------- Mouvements réduits ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton {
+    transition-duration: 0ms;
+  }
+
+  .bouton-point {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Dessin dans la grille ---------- */
+
+.semaine-jour.peut-dessiner {
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.bloc-apercu {
+  border: var(--semaine-contour) solid var(--couleur-actif);
+  pointer-events: none;
+}
+
+.semaine-bloc.est-selectionne {
+  outline: var(--semaine-contour) solid var(--couleur-texte);
+  outline-offset: calc(var(--semaine-contour) * -1);
+}
+
+/* ---------- Case à cocher et liste de choix ---------- */
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+  min-height: var(--taille-tactile-min);
+  cursor: pointer;
+}
+
+.case-saisie {
+  flex: none;
+  width: var(--espace-24);
+  height: var(--espace-24);
+  margin: 0;
+  accent-color: var(--couleur-actif);
+}
+
+select.champ-saisie {
+  appearance: auto;
+}

@@ -18,4 +18,9 @@ export const marque = {
   langue: "fr",
   /** Les horaires sont lus et affichés dans ce fuseau. */
   fuseau: "Europe/Zurich",
+  /** Début des clés de stockage dans le navigateur. Change-le pour ne pas mélanger deux copies. */
+  cleStockage: "vyra",
+  /** Texte qui ouvre un fichier d'export (docs/FORMAT.md) et fin de son nom. */
+  formatExport: "vyra-profil",
+  extensionExport: ".vyra.json",
 } as const;

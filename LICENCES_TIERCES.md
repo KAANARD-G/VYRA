@@ -15,8 +15,8 @@ Les fichiers viennent des paquets npm `@fontsource/space-grotesk` et `@fontsourc
 
 ## Icônes
 
-Les icônes seront celles de Phosphor (https://phosphoricons.com, licence MIT), style Regular.
-Elles ne sont pas encore utilisées (étape 3).
+Les icônes sont celles de Phosphor (https://phosphoricons.com, licence MIT), style Regular, par le
+paquet npm `@phosphor-icons/react`. Seules les icônes utilisées sont livrées avec l'application.
 
 ## Dépendances
 
@@ -27,11 +27,13 @@ La liste complète, avec les versions exactes, est dans `package-lock.json`.
 | Paquet | Rôle | Licence |
 |---|---|---|
 | react, react-dom | Interface | MIT |
+| @phosphor-icons/react | Icônes (livrées avec l'application, seulement celles utilisées) | MIT |
 | vite, @vitejs/plugin-react | Outil de construction (développement) | MIT |
 | typescript | Contrôle des types (développement) | Apache-2.0 |
 | vitest | Tests (développement) | MIT |
 | fast-check, pure-rand | Tests sur des horaires tirés au hasard (développement) | MIT |
 | @playwright/test | Tests dans un navigateur (développement) | Apache-2.0 |
+| @axe-core/playwright, axe-core | Contrôle d'accessibilité dans les tests (développement) | MPL-2.0, voir plus bas |
 | eslint, @eslint/js, typescript-eslint, eslint-plugin-react-hooks, globals | Lint (développement) | MIT |
 | @types/node, @types/react, @types/react-dom | Types (développement) | MIT |
 
@@ -41,3 +43,7 @@ La liste complète, avec les versions exactes, est dans `package-lock.json`.
 dépendance de Vite, utilisée seulement pendant la construction du site : elle n'est pas livrée avec
 le site. La MPL-2.0 est compatible avec MIT comme dépendance ; elle impose seulement de partager les
 modifications faites aux fichiers de ce paquet, que nous ne modifions pas.
+
+`axe-core` et `@axe-core/playwright` (contrôle d'accessibilité) sont aussi sous MPL-2.0. Ils ne servent
+que dans les tests du navigateur (`e2e/`), jamais dans le site livré. Même raisonnement : dépendance
+non modifiée, compatible avec MIT.
