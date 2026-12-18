@@ -65,10 +65,10 @@ export function Semestre() {
   return (
     <main className="colonne ecran">
       <header className="ecran-entete">
-        <Texte variante="titre1" balise="h1">
+        <Texte variante="titre1" balise="h1" className="visuellement-cache">
           {fr.app.onglets.semestre}
         </Texte>
-        <Texte variante="titre3" balise="p">
+        <Texte variante="titre1" balise="p">
           {phraseDEtat(vue.etat, nombreSerrees)}
         </Texte>
       </header>

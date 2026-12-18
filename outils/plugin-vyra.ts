@@ -175,8 +175,6 @@ function enTete(page: Page, options: OptionsPluginVyra, fichiers: FichierGenere[
     `<meta name="theme-color" content="${couleurs.sombre.fond}" media="(prefers-color-scheme: dark)" />`,
     `<meta name="theme-color" content="${couleurs.clair.fond}" media="(prefers-color-scheme: light)" />`,
     `<link rel="icon" href="${echapper(base)}favicon.svg" type="image/svg+xml" />`,
-    `<link rel="preload" href="${echapper(base)}polices/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />`,
-    `<link rel="preload" href="${echapper(base)}polices/inter-variable.woff2" as="font" type="font/woff2" crossorigin />`,
     `<link rel="stylesheet" href="${echapper(base)}${css.nom}" />`,
   ];
   if (page !== "app") {

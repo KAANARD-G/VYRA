@@ -170,9 +170,51 @@ a.bouton {
   max-width: var(--largeur-texte);
 }
 
-.semaine-navigation .bouton {
-  flex: 1 1 auto;
-  padding-inline: var(--espace-8);
+/* Changer de semaine : un seul bloc de trois zones, comme le choix exclusif de la charte (page 17). */
+.semaine-pas {
+  max-width: var(--largeur-texte);
+  margin-block: var(--espace-8);
+  display: grid;
+  grid-template-columns: var(--taille-tactile-min) 1fr var(--taille-tactile-min);
+  background-color: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-ligne);
+  border-radius: var(--rayon-controle);
+  overflow: hidden;
+}
+
+.semaine-pas-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--taille-tactile-min);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  cursor: pointer;
+}
+
+.semaine-pas-bouton + .semaine-pas-bouton {
+  border-inline-start: var(--filet) solid var(--couleur-ligne);
+}
+
+.semaine-pas-bouton:active:not(:disabled) {
+  background-color: var(--couleur-ligne);
+}
+
+/* « Cette semaine » est la zone choisie quand on y est : plus foncée, pas grisée. */
+.semaine-pas-centre:disabled {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  cursor: default;
+}
+
+/* L'écran vide propose une action : un aplat, pas une carte (charte, page 17). */
+.bloc-vide {
+  padding: var(--espace-24);
+  background-color: var(--couleur-surface);
+  max-width: none;
 }
 
 .raccourcis {

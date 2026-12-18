@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 
 import { Bouton } from "../../composants/Bouton.tsx";
 import { Champ } from "../../composants/Champ.tsx";
+import { Icone } from "../../composants/Icone.tsx";
 import { formaterDuree, formaterHeure, formaterJourLong, formaterSemaine } from "../../composants/format.ts";
 import { Ligne, Liste } from "../../composants/Ligne.tsx";
 import { Selection } from "../../composants/Selection.tsx";
@@ -27,7 +28,7 @@ import {
   type VueSemaine,
 } from "../../donnees/semaine-vue.ts";
 import { bilanDuDimanche, noterLeBilan } from "../../donnees/semestre.ts";
-import { MODELES_SPORTS, sportDepuisModele } from "../../donnees/sports.ts";
+import { MODELES_SPORTS, iconeDuSport, sportDepuisModele } from "../../donnees/sports.ts";
 import type { DonneesProfil, EtatSeance } from "../../donnees/types.ts";
 import { ajouterJours, differenceEnJours } from "../../placement/index.ts";
 import { nouvelIdentifiant } from "../../plateforme/fichiers.ts";
@@ -383,40 +384,47 @@ export function SemaineEcran() {
   return (
     <main className="colonne ecran ecran-semaine">
       <header className="ecran-entete ecran-semaine-entete">
-        <Texte variante="titre1" balise="h1">
+        <Texte variante="titre1" balise="h1" className="visuellement-cache">
           {t.titre}
         </Texte>
-        <Texte variante="corpsFort" balise="p" className="chiffres">
+        <Texte variante="legende" balise="p" secondaire chiffres>
           {formaterSemaine(lundi)}
         </Texte>
-        <nav aria-label={t.navigation} className="rangee-boutons semaine-navigation">
-          <Bouton
-            variante="secondaire"
-            libelle={t.precedenteLong}
+        <div className="phrase-etat">
+          <Texte variante="titre1" balise="p">
+            {phraseDEtat(vue)}
+          </Texte>
+        </div>
+        <nav aria-label={t.navigation} className="semaine-pas">
+          <button
+            type="button"
+            className="semaine-pas-bouton"
+            aria-label={t.precedenteLong}
             onClick={() => {
               changerDeSemaine(-1);
             }}
           >
-            {t.precedente}
-          </Bouton>
-          <Bouton variante="secondaire" desactive={lundi === lundiCourant} onClick={revenirACetteSemaine}>
+            <Icone nom="precedent" taille="bouton" />
+          </button>
+          <button
+            type="button"
+            className="semaine-pas-bouton semaine-pas-centre texte-corps-fort"
+            disabled={lundi === lundiCourant}
+            onClick={revenirACetteSemaine}
+          >
             {t.cetteSemaine}
-          </Bouton>
-          <Bouton
-            variante="secondaire"
-            libelle={t.suivanteLong}
+          </button>
+          <button
+            type="button"
+            className="semaine-pas-bouton"
+            aria-label={t.suivanteLong}
             onClick={() => {
               changerDeSemaine(1);
             }}
           >
-            {t.suivante}
-          </Bouton>
+            <Icone nom="suivant" taille="bouton" />
+          </button>
         </nav>
-        <div className="phrase-etat">
-          <Texte variante="titre3" balise="p">
-            {phraseDEtat(vue)}
-          </Texte>
-        </div>
         <p className="annonce texte-legende" role="status" aria-live="polite">
           {annonce}
         </p>
@@ -487,7 +495,7 @@ export function SemaineEcran() {
 
       <div className="ecran-semaine-cote bloc-ecran">
         {sansHoraire || sansSport ? (
-          <section className="bloc-ecran" aria-labelledby="titre-commencer">
+          <section className="bloc-ecran bloc-vide" aria-labelledby="titre-commencer">
             <Texte variante="titre3" balise="h2" id="titre-commencer">
               {t.pourCommencer.titre}
             </Texte>
@@ -639,7 +647,7 @@ export function SemaineEcran() {
               {vue.seances.map((s) => (
                 <Ligne
                   key={s.id}
-                  icone="course"
+                  icone={iconeDuSport(s.sportNom)}
                   titre={s.sportNom}
                   detail={`${fr.composants.jours[s.jourIndex] ?? ""}, ${formaterHeure(s.debutMinute)}`}
                   duree={formaterDuree(s.finMinute - s.debutMinute)}

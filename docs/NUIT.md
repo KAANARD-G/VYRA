@@ -27,10 +27,10 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
   preloaded using link preload but not used within a few seconds » (idem pour `inter-variable.woff2`). Le test échoue
   parce qu'il refuse toute alerte de console (`e2e/surveiller.ts`). Ce test est le seul à installer l'horloge simulée
   (`page.clock.install`) et le plus long : l'alerte arrive quelques secondes après le chargement.
-- Pas encore expliqué : les deux polices sont bien utilisées par la page. Je ne sais pas si WebKit ne relie pas le
-  préchargement (`outils/plugin-vyra.ts`) à la police du CSS, ou si l'horloge simulée y est pour quelque chose.
-  WebKit n'est pas installé dans mon conteneur : je ne peux pas le reproduire ici. Je n'ai ni affaibli le test ni
-  retiré le préchargement à l'aveugle (il sert la vitesse d'affichage, voir Lighthouse).
+- Cause trouvée et réglée (18 décembre, après la nuit) : j'ai installé WebKit dans le conteneur et reproduit. Le
+  préchargement des polices faisait télécharger chaque police deux fois dans WebKit. Je l'ai retiré (voir DECISIONS).
+  WebKit en local : 141 tests sur 141. Le correctif est sur la branche `claude/design-final` ; les demandes n° 10 à 12
+  restent rouges tant qu'elles ne le contiennent pas.
 
 ## Pour reprendre si la session s'arrête
 
