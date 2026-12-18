@@ -52,6 +52,8 @@ export interface SeanceStockee {
   readonly etat: EtatSeance;
   /** D'où vient la séance si elle a été déplacée, sinon `null`. */
   readonly deplaceDepuis: { readonly jour: Jour; readonly debutMinute: number } | null;
+  /** Vrai pour une séance de secours (20 minutes, sans matériel). Absent : séance normale. */
+  readonly secours?: boolean;
 }
 
 export interface PeriodeVacances {

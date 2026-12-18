@@ -58,3 +58,10 @@ export function formaterSemaine(lundi: string): string {
   return `Du ${debut} au ${formaterJourCourt(dimanche)}`;
 }
 
+
+/** Temps restant en millisecondes vers « 19:42 ». Une seconde commencée compte : 1 ms s'écrit « 00:01 ». */
+export function formaterMinuteur(restantMs: number): string {
+  const secondes = Math.max(0, Math.ceil(restantMs / 1000));
+  const minutes = Math.floor(secondes / MINUTES_PAR_HEURE);
+  return `${String(minutes).padStart(2, "0")}:${String(secondes % MINUTES_PAR_HEURE).padStart(2, "0")}`;
+}

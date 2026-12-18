@@ -5,9 +5,10 @@ import { useDonnees } from "./donnees-react.tsx";
 import { Bientot } from "./ecrans/Bientot.tsx";
 import { Horaire } from "./ecrans/Horaire.tsx";
 import { Profil } from "./ecrans/Profil.tsx";
+import { Secours } from "./ecrans/Secours.tsx";
 import { SemaineEcran } from "./ecrans/SemaineEcran.tsx";
 import { Sports } from "./ecrans/Sports.tsx";
-import { ongletDe, routeDe } from "./routes.ts";
+import { identifiantDe, ongletDe, routeDe } from "./routes.ts";
 
 /** La galerie des composants n'existe pas dans la version publiée : Vite retire ce code en production. */
 const Galerie = __GALERIE__ ? lazy(() => import("./Galerie.tsx").then((m) => ({ default: m.Galerie }))) : null;
@@ -24,7 +25,8 @@ function lireAdresse(): string {
 }
 
 export function App() {
-  const route = routeDe(useSyncExternalStore(abonner, lireAdresse));
+  const adresse = useSyncExternalStore(abonner, lireAdresse);
+  const route = routeDe(adresse);
   const { etat } = useDonnees();
   const theme = etat.donnees.theme;
 
@@ -47,6 +49,9 @@ export function App() {
       </Suspense>
     );
   }
+
+  // La séance de secours prend tout l'écran : pas de barre d'onglets pendant l'effort.
+  if (route === "secours") return <Secours seanceId={identifiantDe(adresse)} />;
 
   return (
     <Coque actif={ongletDe(route)}>

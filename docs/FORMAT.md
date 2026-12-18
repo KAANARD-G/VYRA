@@ -60,7 +60,8 @@ le changement d'heure.
 ### `seances`
 
 `id`, `sportId`, `numero`, `jour`, `debutMinute`, `finMinute` (trajet et douche compris), `etat`
-(`proposee`, `acceptee`, `faite`, `sautee`), `deplaceDepuis` (`null` ou `{ jour, debutMinute }`).
+(`proposee`, `acceptee`, `faite`, `sautee`), `deplaceDepuis` (`null` ou `{ jour, debutMinute }`),
+`secours` (facultatif, `true` pour une séance de secours de 20 minutes : absent sinon, le format reste en version 1).
 
 ### `reglages`, `vacances`
 

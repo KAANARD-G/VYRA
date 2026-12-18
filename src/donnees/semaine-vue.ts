@@ -34,6 +34,7 @@ export type EtatSemaine =
   | "sans-sport"
   | "vacances"
   | "passee"
+  | "imprevu"
   | "sans-place"
   | "examens"
   | "proposition"
@@ -52,6 +53,10 @@ export interface SeanceVue {
   readonly finMinute: number;
   readonly etat: EtatSeance;
   readonly deplaceDepuis: { readonly jour: Jour; readonly debutMinute: number } | null;
+  /** Séance de secours : 20 minutes, sans matériel. */
+  readonly secours: boolean;
+  /** Un cours, un examen ou un autre événement touche le bloc de cette séance. */
+  readonly enConflit: boolean;
 }
 
 export interface SansPlaceVue {
@@ -155,6 +160,8 @@ export function vueDeLaSemaine(donnees: DonneesProfil, lundi: Jour, maintenant: 
     finMinute: s.finMinute,
     etat: s.etat,
     deplaceDepuis: s.deplaceDepuis,
+    secours: s.secours === true,
+    enConflit: false,
   }));
 
   let sansPlace: SansPlaceVue[] = [];
@@ -171,10 +178,18 @@ export function vueDeLaSemaine(donnees: DonneesProfil, lundi: Jour, maintenant: 
         finMinute: p.finMinute,
         etat: "proposee",
         deplaceDepuis: null,
+        secours: false,
+        enConflit: false,
       });
     }
     sansPlace = resultat.sansPlace.map((s) => ({ sportId: s.sportId, sportNom: nomDuSport(donnees.sports, s.sportId), raison: s.raison }));
   }
+
+  // Un événement qui touche le bloc d'une séance encore à faire : un imprévu à replacer.
+  const toucheUnEvenement = (s: SeanceVue): boolean =>
+    s.etat !== "faite" && s.etat !== "sautee" && evenements.some((e) => e.jourIndex === s.jourIndex && e.debutMinute < s.finMinute && s.debutMinute < e.finMinute);
+  const avecConflits = seances.map((s) => (toucheUnEvenement(s) ? { ...s, enConflit: true } : s));
+  seances.splice(0, seances.length, ...avecConflits);
 
   const nombreProposees = seances.filter((s) => s.etat === "proposee").length;
   const nombreFaites = seances.filter((s) => s.etat === "faite").length;
@@ -184,6 +199,7 @@ export function vueDeLaSemaine(donnees: DonneesProfil, lundi: Jour, maintenant: 
   else if (sportsActifs.length === 0 && stockees.length === 0) etat = "sans-sport";
   else if (vacances) etat = "vacances";
   else if (passee) etat = "passee";
+  else if (seances.some((s) => s.enConflit)) etat = "imprevu";
   else if (sansPlace.length > 0) etat = "sans-place";
   else if (nombreExamens > 0) etat = "examens";
   else if (nombreProposees > 0) etat = "proposition";
@@ -219,6 +235,7 @@ function enregistree(s: SeanceVue, id: string, etat: EtatSeance): SeanceStockee 
     finMinute: s.finMinute,
     etat,
     deplaceDepuis: s.deplaceDepuis,
+    ...(s.secours ? { secours: true } : {}),
   };
 }
 
@@ -295,6 +312,14 @@ export function verifierDeplacement(
   return { problemes, finMinute };
 }
 
+/** La séance sans son drapeau « secours » (le champ est facultatif : on l'omet, on ne le met pas à `undefined`). */
+function sansSecours(s: SeanceStockee): SeanceStockee {
+  if (s.secours === undefined) return s;
+  const copie: { -readonly [K in keyof SeanceStockee]: SeanceStockee[K] } = { ...s };
+  delete copie.secours;
+  return copie;
+}
+
 /** Déplace une séance, enregistrée ou proposée, à un jour et une heure. Elle devient « acceptée ». */
 export function deplacerSeance(
   donnees: DonneesProfil,
@@ -303,18 +328,42 @@ export function deplacerSeance(
   jour: Jour,
   debutMinute: number,
   nouvelId: () => string,
+  /** Pour une séance de secours : la fin du bloc de 30 minutes, et `secours`. */
+  options: { readonly finMinute?: number; readonly secours?: boolean } = {},
 ): DonneesProfil {
   const cible = vue.seances.find((s) => s.id === id);
   if (cible === undefined) return donnees;
-  const fin = debutMinute + dureeDuBlocDe(donnees, cible.sportId);
+  const fin = options.finMinute ?? debutMinute + dureeDuBlocDe(donnees, cible.sportId);
+  const secours = options.secours ?? cible.secours;
   const origine = cible.deplaceDepuis ?? { jour: cible.jour, debutMinute: cible.debutMinute };
-  const deplacee: SeanceVue = { ...cible, jour, debutMinute, finMinute: fin, deplaceDepuis: origine };
+  const deplacee: SeanceVue = { ...cible, jour, debutMinute, finMinute: fin, deplaceDepuis: origine, secours };
   if (estProposition(id)) return { ...donnees, seances: [...donnees.seances, enregistree(deplacee, nouvelId(), "acceptee")] };
   return {
     ...donnees,
-    seances: donnees.seances.map((s) =>
-      s.id === id ? { ...s, jour, debutMinute, finMinute: fin, deplaceDepuis: origine, etat: s.etat === "proposee" ? "acceptee" : s.etat } : s,
-    ),
+    seances: donnees.seances.map((s) => {
+      if (s.id !== id) return s;
+      return {
+        ...sansSecours(s),
+        jour,
+        debutMinute,
+        finMinute: fin,
+        deplaceDepuis: origine,
+        etat: s.etat === "proposee" ? "acceptee" : s.etat,
+        ...(secours ? { secours: true } : {}),
+      };
+    }),
+  };
+}
+
+/** Remet une séance déplacée à sa place d'avant : jour et heure d'origine, bloc normal. */
+export function remettreALOrigine(donnees: DonneesProfil, id: string): DonneesProfil {
+  return {
+    ...donnees,
+    seances: donnees.seances.map((s) => {
+      if (s.id !== id || s.deplaceDepuis === null) return s;
+      const bloc = dureeDuBlocDe(donnees, s.sportId);
+      return { ...sansSecours(s), jour: s.deplaceDepuis.jour, debutMinute: s.deplaceDepuis.debutMinute, finMinute: s.deplaceDepuis.debutMinute + bloc, deplaceDepuis: null };
+    }),
   };
 }
 

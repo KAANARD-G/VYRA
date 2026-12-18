@@ -9,6 +9,7 @@ import { Semaine, type BlocSemaine } from "../../composants/Semaine.tsx";
 import { directionDeGlisse } from "../../composants/semaine-calcul.ts";
 import { Texte } from "../../composants/Texte.tsx";
 import { evenementsExemple, sportsExemple } from "../../donnees/exemple.ts";
+import { deplacerCoursCetteSemaine, type DeplacementDeCours, type OptionDeReplacement } from "../../donnees/imprevus.ts";
 import {
   accepterPropositions,
   accepterUneProposition,
@@ -17,6 +18,7 @@ import {
   estProposition,
   lundiDAujourdhui,
   marquerSeance,
+  remettreALOrigine,
   remettreEnProposition,
   verifierDeplacement,
   vueDeLaSemaine,
@@ -32,12 +34,24 @@ import { fr } from "../../textes/fr.ts";
 import { useDonnees } from "../donnees-react.tsx";
 import { useEnLigne } from "../en-ligne.ts";
 import { useMaintenant } from "../maintenant.ts";
-import { lien } from "../routes.ts";
+import { lien, lienSecours } from "../routes.ts";
 import { enMinutes } from "./Horaire.tsx";
+import { PanneauCours, PanneauJournee, PanneauReplacement, type ChoixJournee, type ModeReplacement } from "./Imprevus.tsx";
 
 const t = fr.semaine;
 /** Distance minimale, en pixels, d'un glissement du doigt pour changer de semaine. */
 const SEUIL_GLISSE = 60;
+/** Toute action peut être annulée pendant quatre secondes (brief, section 5.6). */
+const DUREE_ANNULATION_MS = 4000;
+
+type Panneau =
+  | { readonly genre: "journee" }
+  | { readonly genre: "cours" }
+  | {
+      readonly genre: "replacer";
+      readonly seanceId: string;
+      readonly mode: ModeReplacement;
+    };
 
 function phraseDEtat(vue: VueSemaine): string {
   const etat: EtatSemaine = vue.etat;
@@ -45,9 +59,15 @@ function phraseDEtat(vue: VueSemaine): string {
     case "passee":
       return t.etats.passee(vue.nombreFaites);
     case "sans-place":
-      return vue.sansPlace.length === 1 ? t.etats.sansPlaceUne(vue.sansPlace[0]?.sportNom ?? "") : t.etats.sansPlacePlusieurs(vue.sansPlace.length);
+      return vue.sansPlace.length === 1
+        ? t.etats.sansPlaceUne(vue.sansPlace[0]?.sportNom ?? "")
+        : t.etats.sansPlacePlusieurs(vue.sansPlace.length);
     case "proposition":
       return t.etats.proposition(vue.nombreProposees);
+    case "imprevu": {
+      const touchees = vue.seances.filter((x) => x.enConflit);
+      return touchees.length === 1 ? t.etats.imprevuUne(touchees[0]?.sportNom ?? "") : t.etats.imprevuPlusieurs(touchees.length);
+    }
     default:
       return t.etats[etat];
   }
@@ -62,25 +82,27 @@ function blocsDeLaVue(vue: VueSemaine): BlocSemaine[] {
     type: e.type === "examen" ? "examen" : "cours",
     titre: e.titre === "" ? fr.horaire.titreParDefaut : e.titre,
   }));
+  // Un seul signal rouge par écran : on montre le conflit le plus proche, les autres sont dits en texte (docs/DESIGN.md).
+  const premierConflit = vue.seances.find((s) => s.enConflit)?.id;
   const seances: BlocSemaine[] = vue.seances
     .filter((s) => s.etat !== "sautee")
-    .map((s) => {
-      const touche = vue.evenements.some((e) => e.jourIndex === s.jourIndex && e.debutMinute < s.finMinute && s.debutMinute < e.finMinute);
-      return {
-        id: s.id,
-        jourIndex: s.jourIndex,
-        debutMinute: s.debutMinute,
-        finMinute: s.finMinute,
-        type: touche ? "conflit" : s.etat === "proposee" ? "proposition" : "sport",
-        titre: s.sportNom,
-      };
-    });
+    .map((s) => ({
+      id: s.id,
+      jourIndex: s.jourIndex,
+      debutMinute: s.debutMinute,
+      finMinute: s.finMinute,
+      type: s.id === premierConflit ? "conflit" : s.etat === "proposee" ? "proposition" : "sport",
+      titre: s.sportNom,
+    }));
   return [...evenements, ...seances];
 }
 
 function libelleEtat(s: SeanceVue): string {
-  const base = t.seances.etats[s.etat];
-  return s.deplaceDepuis === null ? base : `${base}, ${t.seances.deplacee.toLowerCase()}`;
+  const parties: string[] = [t.seances.etats[s.etat]];
+  if (s.secours) parties.push(t.seances.secours.toLowerCase());
+  if (s.deplaceDepuis !== null) parties.push(t.seances.deplacee.toLowerCase());
+  if (s.enConflit) parties.push(t.seances.touche.toLowerCase());
+  return parties.join(", ");
 }
 
 interface Deplacement {
@@ -99,7 +121,14 @@ export function SemaineEcran() {
   const [deplacement, setDeplacement] = useState<Deplacement | null>(null);
   const [annonce, setAnnonce] = useState("");
   const [aide, setAide] = useState(false);
+  const [panneau, setPanneau] = useState<Panneau | null>(null);
+  /** Le profil d'avant la dernière action : « Annuler » le remet pendant quatre secondes. */
+  const [annulation, setAnnulation] = useState<DonneesProfil | null>(null);
   const detailRef = useRef<HTMLElement | null>(null);
+  const panneauRef = useRef<HTMLDivElement | null>(null);
+  const journeeRef = useRef<HTMLDivElement | null>(null);
+  const panneauOuvert = useRef(false);
+  const minuterieAnnulation = useRef<number | null>(null);
   const departGlisse = useRef<{ x: number; y: number } | null>(null);
 
   const vue = useMemo(() => vueDeLaSemaine(donnees, lundi, maintenant, enLigne), [donnees, lundi, maintenant, enLigne]);
@@ -114,6 +143,7 @@ export function SemaineEcran() {
     setLundi((l) => ajouterJours(l, 7 * decalage));
     setSelection(null);
     setDeplacement(null);
+    setPanneau(null);
     setAnnonce("");
   };
 
@@ -121,6 +151,7 @@ export function SemaineEcran() {
     setLundi(lundiCourant);
     setSelection(null);
     setDeplacement(null);
+    setPanneau(null);
     setAnnonce("");
   };
 
@@ -167,6 +198,50 @@ export function SemaineEcran() {
     if (selection !== null) detailRef.current?.focus();
   }, [selection]);
 
+  // Un panneau d'imprévu prend le focus à l'ouverture ; à la fermeture, le focus revient au bouton qui l'a ouvert.
+  useEffect(() => {
+    if (panneau !== null) {
+      panneauOuvert.current = true;
+      panneauRef.current?.focus();
+    } else if (panneauOuvert.current) {
+      panneauOuvert.current = false;
+      journeeRef.current?.querySelector("button")?.focus();
+    }
+  }, [panneau]);
+
+  useEffect(
+    () => () => {
+      if (minuterieAnnulation.current !== null) window.clearTimeout(minuterieAnnulation.current);
+    },
+    [],
+  );
+
+  const effacerAnnulation = (): void => {
+    if (minuterieAnnulation.current !== null) window.clearTimeout(minuterieAnnulation.current);
+    minuterieAnnulation.current = null;
+    setAnnulation(null);
+  };
+
+  const armerAnnulation = (avant: DonneesProfil): void => {
+    if (minuterieAnnulation.current !== null) window.clearTimeout(minuterieAnnulation.current);
+    setAnnulation(avant);
+    minuterieAnnulation.current = window.setTimeout(() => {
+      minuterieAnnulation.current = null;
+      setAnnulation(null);
+    }, DUREE_ANNULATION_MS);
+  };
+
+  const annuler = (): void => {
+    if (annulation === null) return;
+    const avant = annulation;
+    magasin.modifier(() => avant);
+    effacerAnnulation();
+    setSelection(null);
+    setDeplacement(null);
+    setPanneau(null);
+    setAnnonce(t.annulation.annule);
+  };
+
   const choisir = (id: string): void => {
     setDeplacement(null);
     setAnnonce("");
@@ -174,8 +249,10 @@ export function SemaineEcran() {
   };
 
   const appliquer = (changer: (d: DonneesProfil) => DonneesProfil, message: string, garderSelection = false): void => {
+    armerAnnulation(donnees);
     magasin.modifier(changer);
     setDeplacement(null);
+    setPanneau(null);
     setAnnonce(message);
     if (!garderSelection) setSelection(null);
   };
@@ -189,6 +266,8 @@ export function SemaineEcran() {
   };
 
   const ouvrirDeplacement = (s: SeanceVue): void => {
+    // Un formulaire a son propre « Annuler » : on ferme celui de l'action d'avant pour ne pas en montrer deux.
+    effacerAnnulation();
     setDeplacement({ jour: s.jour, heure: formaterHeure(s.debutMinute) });
   };
 
@@ -205,6 +284,58 @@ export function SemaineEcran() {
     appliquer((d) => deplacerSeance(d, vue, seance.id, jour, debut, nouvelIdentifiant), t.annonces.deplacee);
   };
 
+  const seanceDuJour = vue.seances.find((s) => s.jour === aujourdhui && s.etat !== "faite" && s.etat !== "sautee") ?? null;
+  const seanceTouchee = vue.seances.find((s) => s.enConflit) ?? null;
+  const seancePanneau = panneau?.genre === "replacer" ? (vue.seances.find((s) => s.id === panneau.seanceId) ?? null) : null;
+
+  const choisirDansLaJournee = (choix: ChoixJournee): void => {
+    if (choix === "cours") {
+      effacerAnnulation();
+      setPanneau({ genre: "cours" });
+      return;
+    }
+    if (seanceDuJour === null) return;
+    if (choix === "saute") marquer(seanceDuJour, "sautee", t.annonces.sautee);
+    else setPanneau({ genre: "replacer", seanceId: seanceDuJour.id, mode: choix });
+  };
+
+  const enregistrerCours = (evenementId: string, deplacementDeCours: DeplacementDeCours): void => {
+    const apres = deplacerCoursCetteSemaine(donnees, evenementId, deplacementDeCours, nouvelIdentifiant);
+    if (apres === donnees) return;
+    const touchee = vueDeLaSemaine(apres, lundi, maintenant, enLigne).seances.find((s) => s.enConflit);
+    armerAnnulation(donnees);
+    magasin.modifier(() => apres);
+    setSelection(null);
+    if (touchee === undefined) {
+      setPanneau(null);
+      setAnnonce(`${t.cours.fait} ${t.cours.pasTouche}`);
+    } else {
+      setPanneau({ genre: "replacer", seanceId: touchee.id, mode: "conflit" });
+      setAnnonce(t.cours.fait);
+    }
+  };
+
+  const choisirUneOption = (cible: SeanceVue, option: OptionDeReplacement): void => {
+    const nouvelId = nouvelIdentifiant();
+    const idFinal = estProposition(cible.id) ? nouvelId : cible.id;
+    appliquer(
+      (d) =>
+        deplacerSeance(
+          d,
+          vue,
+          cible.id,
+          option.jour,
+          option.debutMinute,
+          () => nouvelId,
+          option.secours ? { finMinute: option.finMinute, secours: true } : {},
+        ),
+      option.secours ? t.annonces.secoursPlacee : t.annonces.replacee,
+      option.secours,
+    );
+    // Une séance de secours reste ouverte : le détail propose de la commencer.
+    if (option.secours) setSelection(idFinal);
+  };
+
   const chargerExemple = (): void => {
     magasin.modifier((d) => ({
       ...d,
@@ -215,7 +346,10 @@ export function SemaineEcran() {
   };
 
   const commencerAvecTrois = (): void => {
-    magasin.modifier((d) => ({ ...d, sports: [...d.sports, ...MODELES_SPORTS.slice(0, 3).map((m) => sportDepuisModele(m, nouvelIdentifiant()))] }));
+    magasin.modifier((d) => ({
+      ...d,
+      sports: [...d.sports, ...MODELES_SPORTS.slice(0, 3).map((m) => sportDepuisModele(m, nouvelIdentifiant()))],
+    }));
     setAnnonce(fr.sports.annonces.ajoute);
   };
 
@@ -234,6 +368,11 @@ export function SemaineEcran() {
   const sansHoraire = vue.etat === "sans-horaire";
   const sansSport = vue.etat === "sans-sport";
   const aDesProposees = vue.nombreProposees > 0 && vue.etat !== "passee";
+  const peutChangerLaJournee = lundi === lundiCourant && !sansHoraire && !sansSport && vue.etat !== "vacances";
+  /** Un seul bouton principal par écran : on ne le donne qu'à une action à la fois. */
+  const principalLibre = !aDesProposees && !sansHoraire && !sansSport;
+  const principalImprevu = principalLibre && vue.etat === "imprevu" && seanceTouchee !== null && panneau === null;
+  const principalJournee = principalLibre && !principalImprevu;
   const optionsJours = fr.composants.jours.map((_, i) => ({
     valeur: ajouterJours(lundi, i),
     libelle: formaterJourLong(ajouterJours(lundi, i), fr.composants.jours),
@@ -279,6 +418,13 @@ export function SemaineEcran() {
         <p className="annonce texte-legende" role="status" aria-live="polite">
           {annonce}
         </p>
+        {annulation === null ? null : (
+          <div>
+            <Bouton variante="secondaire" onClick={annuler}>
+              {t.annulation.bouton}
+            </Bouton>
+          </div>
+        )}
         {vue.notes.map((note) => (
           <Texte key={note} variante="legende" secondaire>
             {note === "examens" ? t.notes.examens(vue.nombreExamens) : t.notes[note]}
@@ -286,7 +432,12 @@ export function SemaineEcran() {
         ))}
       </header>
 
-      <div className="ecran-semaine-grille" onPointerDown={debutGlisse} onPointerUp={finGlisse} onPointerCancel={() => (departGlisse.current = null)}>
+      <div
+        className="ecran-semaine-grille"
+        onPointerDown={debutGlisse}
+        onPointerUp={finGlisse}
+        onPointerCancel={() => (departGlisse.current = null)}
+      >
         <Semaine
           blocs={blocs}
           titres
@@ -311,7 +462,9 @@ export function SemaineEcran() {
               </li>
               <li className="etape">
                 <span className="texte-corps-fort">{t.pourCommencer.etapes.sports}</span>
-                <span className="texte-legende secondaire">{donnees.sports.length === 0 ? t.pourCommencer.aFaire : t.pourCommencer.fait}</span>
+                <span className="texte-legende secondaire">
+                  {donnees.sports.length === 0 ? t.pourCommencer.aFaire : t.pourCommencer.fait}
+                </span>
               </li>
               <li className="etape">
                 <span className="texte-corps-fort">{t.pourCommencer.etapes.moments}</span>
@@ -344,6 +497,86 @@ export function SemaineEcran() {
         ) : null}
 
         {aDesProposees ? <Bouton onClick={accepterTout}>{t.accepter(vue.nombreProposees)}</Bouton> : null}
+
+        {principalImprevu ? (
+          <Bouton
+            onClick={() => {
+              setPanneau({
+                genre: "replacer",
+                seanceId: seanceTouchee.id,
+                mode: "conflit",
+              });
+            }}
+          >
+            {t.replacement.titre(seanceTouchee.sportNom)}
+          </Bouton>
+        ) : null}
+
+        {peutChangerLaJournee && panneau === null ? (
+          <div ref={journeeRef}>
+            <Bouton
+              variante={principalJournee ? "principal" : "secondaire"}
+              onClick={() => {
+                effacerAnnulation();
+                setPanneau({ genre: "journee" });
+              }}
+            >
+              {t.journee.bouton}
+            </Bouton>
+          </div>
+        ) : null}
+
+        {panneau === null ? null : (
+          <div
+            ref={panneauRef}
+            className="panneau-conteneur"
+            tabIndex={-1}
+            role="group"
+            aria-label={
+              panneau.genre === "journee"
+                ? t.journee.titre
+                : panneau.genre === "cours"
+                  ? t.cours.titre
+                  : t.replacement.titre(seancePanneau?.sportNom ?? "")
+            }
+          >
+            {panneau.genre === "journee" ? (
+              <PanneauJournee
+                seanceDuJour={seanceDuJour}
+                onChoix={choisirDansLaJournee}
+                onFermer={() => {
+                  setPanneau(null);
+                }}
+              />
+            ) : panneau.genre === "cours" ? (
+              <PanneauCours
+                vue={vue}
+                lundi={lundi}
+                principal={principalLibre}
+                onEnregistrer={enregistrerCours}
+                onAnnuler={() => {
+                  setPanneau(null);
+                }}
+              />
+            ) : seancePanneau === null ? null : (
+              <PanneauReplacement
+                key={`${seancePanneau.id}-${panneau.mode}`}
+                donnees={donnees}
+                lundi={lundi}
+                maintenant={maintenant}
+                seance={seancePanneau}
+                mode={panneau.mode}
+                principal={principalLibre}
+                onChoisir={(option) => {
+                  choisirUneOption(seancePanneau, option);
+                }}
+                onLaisser={() => {
+                  setPanneau(null);
+                }}
+              />
+            )}
+          </div>
+        )}
 
         {vue.sansPlace.length === 0 ? null : (
           <ul className="sans-place">
@@ -454,6 +687,33 @@ export function SemaineEcran() {
                     >
                       {t.detail.deplacer}
                     </Bouton>
+                    <Bouton
+                      variante="secondaire"
+                      onClick={() => {
+                        setPanneau({
+                          genre: "replacer",
+                          seanceId: seance.id,
+                          mode: "detail",
+                        });
+                      }}
+                    >
+                      {t.detail.replacer}
+                    </Bouton>
+                    {seance.deplaceDepuis === null || estProposition(seance.id) ? null : (
+                      <Bouton
+                        variante="secondaire"
+                        onClick={() => {
+                          appliquer((d) => remettreALOrigine(d, seance.id), t.annonces.origine);
+                        }}
+                      >
+                        {t.detail.origineRetour}
+                      </Bouton>
+                    )}
+                    {seance.secours && !estProposition(seance.id) ? (
+                      <a className="bouton bouton-secondaire" href={lienSecours(seance.id)}>
+                        <span>{t.detail.commencerSecours}</span>
+                      </a>
+                    ) : null}
                     {estProposition(seance.id) ? null : (
                       <Bouton
                         variante="secondaire"
@@ -512,7 +772,9 @@ export function SemaineEcran() {
                 )}
                 <div className="rangee-boutons">
                   <Bouton variante="secondaire" type="submit" desactive={verification === null}>
-                    {verification !== null && verification.problemes.length > 0 ? t.deplacement.confirmerQuandMeme : t.deplacement.confirmer}
+                    {verification !== null && verification.problemes.length > 0
+                      ? t.deplacement.confirmerQuandMeme
+                      : t.deplacement.confirmer}
                   </Bouton>
                   <Bouton
                     variante="secondaire"
@@ -530,25 +792,25 @@ export function SemaineEcran() {
 
         <div className="masque-mobile">
           <div className="bloc-ecran">
-          <Bouton
-            variante="secondaire"
-            appuye={aide}
-            onClick={() => {
-              setAide((v) => !v);
-            }}
-          >
-            {t.raccourcis.bouton}
-          </Bouton>
-          {aide ? (
-            <dl className="raccourcis">
-              {t.raccourcis.liste.map(([touche, effet]) => (
-                <div key={touche} className="raccourci">
-                  <dt className="texte-corps-fort">{touche}</dt>
-                  <dd className="texte-corps">{effet}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
+            <Bouton
+              variante="secondaire"
+              appuye={aide}
+              onClick={() => {
+                setAide((v) => !v);
+              }}
+            >
+              {t.raccourcis.bouton}
+            </Bouton>
+            {aide ? (
+              <dl className="raccourcis">
+                {t.raccourcis.liste.map(([touche, effet]) => (
+                  <div key={touche} className="raccourci">
+                    <dt className="texte-corps-fort">{touche}</dt>
+                    <dd className="texte-corps">{effet}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
           </div>
         </div>
       </div>

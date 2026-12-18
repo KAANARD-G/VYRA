@@ -169,6 +169,7 @@ function seance(brut: unknown, chemin: string): SeanceStockee {
             jour: jour(objet(deplace, `${chemin}.deplaceDepuis`).jour, `${chemin}.deplaceDepuis.jour`),
             debutMinute: entier(objet(deplace, `${chemin}.deplaceDepuis`).debutMinute, `${chemin}.deplaceDepuis.debutMinute`, 0, MINUTES_PAR_JOUR),
           },
+    ...(o.secours === true ? { secours: true } : {}),
   };
 }
 

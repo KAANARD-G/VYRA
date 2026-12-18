@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formaterDuree, formaterHeure, formaterJourCourt, formaterJourLong, formaterSemaine } from "./format.ts";
+import { formaterDuree, formaterHeure, formaterJourCourt, formaterJourLong, formaterMinuteur, formaterSemaine } from "./format.ts";
 
 describe("formaterDuree", () => {
   it.each([
@@ -56,5 +56,18 @@ describe("dates en français", () => {
   it("n'est pas gêné par le changement d'heure", () => {
     expect(formaterSemaine("2027-03-22")).toBe("Du 22 au 28 mars");
     expect(formaterJourCourt("2027-03-28")).toBe("28 mars");
+  });
+});
+
+describe("formaterMinuteur", () => {
+  it.each([
+    [20 * 60_000, "20:00"],
+    [19 * 60_000 + 42_000, "19:42"],
+    [61_000, "01:01"],
+    [1, "00:01"],
+    [0, "00:00"],
+    [-500, "00:00"],
+  ])("%i ms s'écrit %s", (ms, attendu) => {
+    expect(formaterMinuteur(ms)).toBe(attendu);
   });
 });

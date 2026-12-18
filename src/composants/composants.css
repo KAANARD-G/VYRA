@@ -350,7 +350,8 @@ button.semaine-bloc-contenu {
 
 .bloc-conflit {
   border: var(--semaine-contour) solid var(--couleur-place-manque);
-  color: var(--couleur-erreur-texte);
+  /* Le rouge reste le contour : en petit texte sur la surface du bloc, il n'atteint pas 4,5 à 1. */
+  color: var(--couleur-texte);
 }
 
 .semaine-bloc-titre {

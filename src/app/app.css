@@ -194,3 +194,72 @@ a.bouton {
 .raccourci dd {
   margin: 0;
 }
+
+/* ---------- Séance de secours : écran bleu plein (charte, page 23) ---------- */
+
+.ecran-secours {
+  --couleur-fond: var(--seance-fond);
+  --couleur-texte: var(--seance-texte);
+  --couleur-texte-secondaire: var(--seance-texte);
+  --couleur-action: var(--seance-action);
+  --couleur-action-appuyee: var(--seance-action);
+  --couleur-sur-action: var(--seance-sur-action);
+  --couleur-surface: var(--seance-motif);
+  --couleur-actif: var(--seance-texte);
+  min-height: 100dvh;
+  background-color: var(--seance-fond);
+  color: var(--seance-texte);
+}
+
+.ecran-secours-contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding-block: var(--espace-48);
+  max-width: calc(var(--largeur-texte) + 2 * var(--marge-ecran));
+  margin-inline: 0;
+}
+
+.ecran-secours .minuteur {
+  padding-block: var(--espace-16);
+  border-block: var(--filet) solid var(--seance-motif);
+}
+
+.ecran-secours .exercice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.exercices-liste {
+  margin: 0;
+  padding-left: var(--espace-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.ecran-secours a.bouton {
+  text-decoration: none;
+}
+
+/* ---------- Imprévus : panneaux de « Ma journée a changé » ---------- */
+
+.panneau-conteneur {
+  padding-top: var(--espace-16);
+  border-top: var(--filet) solid var(--couleur-ligne);
+}
+
+.panneau-conteneur:focus {
+  outline: none;
+}
+
+.panneau-conteneur:focus-visible {
+  outline: var(--focus-epaisseur) solid var(--couleur-actif);
+  outline-offset: var(--focus-decalage);
+}
+
+.panneau-imprevu {
+  padding-top: 0;
+  border-top: 0;
+}

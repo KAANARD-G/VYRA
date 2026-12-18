@@ -12,9 +12,10 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 - Ton horaire reste sur ton appareil.
 - Le code est ouvert (licence MIT) : utilise-le, modifie-le, fais-en ta version.
 
-> **Où en est le projet :** étape 5 sur 11. Le socle, les règles de placement, les composants, la
-> saisie de l’horaire, les sports et l’écran Semaine (proposition, acceptation, déplacement) existent,
-> testés. L’import d’un calendrier, « Ma journée a changé » et la vue du semestre arrivent ensuite.
+> **Où en est le projet :** étape 6 sur 11. Le socle, les règles de placement, les composants, la
+> saisie de l’horaire, les sports, l’écran Semaine (proposition, acceptation, déplacement) et les
+> imprévus (« Ma journée a changé », séance de secours, annulation) existent, testés. L’import d’un
+> calendrier et la vue du semestre arrivent ensuite.
 
 <img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
 
