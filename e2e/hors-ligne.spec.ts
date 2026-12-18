@@ -43,6 +43,9 @@ test.describe("installation et hors ligne", () => {
     // La page publique n'a pas besoin du hors ligne : seule l'application est gardée.
     expect(texte).toContain('"/app/index.html"');
     expect(texte).not.toContain('"/index.html"');
+    // Les appels de synchronisation passent toujours par le réseau : jamais de réponse gardée en cache.
+    expect(texte).toContain('"/api/"');
+    expect(texte).toContain("startsWith(API)");
   });
 
   test("après une première visite, l'application s'ouvre sans réseau et retrouve ses données", async ({ page, context }) => {
@@ -57,7 +60,9 @@ test.describe("installation et hors ligne", () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByRole("heading", { level: 1, name: fr.composants.semaine.titre }).or(page.getByText(fr.semaine.etats.proposition(3)))).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: fr.composants.semaine.titre }).or(page.getByText(fr.semaine.etats.proposition(3))),
+    ).toBeVisible();
     await expect(page.getByText(fr.semaine.etats.proposition(3))).toBeVisible();
     await expect(page.getByText(fr.semaine.notes["hors-ligne"])).toBeVisible();
 

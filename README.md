@@ -8,8 +8,9 @@ gymnasiens qui font du sport environ trois fois par semaine. Elle place les séa
 dans les trous de l’horaire, trajet et douche compris. Quand un cours bouge, elle
 propose une autre place. La personne décide : rien ne bouge sans son accord.
 
-- Aucun compte, aucun serveur, aucune publicité, aucun traceur.
-- Ton horaire reste sur ton appareil.
+- Aucun compte, aucune publicité, aucun traceur.
+- Ton horaire reste sur ton appareil. Une seule option l'en fait sortir, et c'est toi qui la choisis :
+  « Relier mes appareils » envoie des copies chiffrées de bout en bout, que le serveur ne peut pas lire.
 - Le code est ouvert (licence MIT) : utilise-le, modifie-le, fais-en ta version.
 
 > **Où en est le projet :** étape 9 sur 11. Le socle, les règles de placement, les composants, la
@@ -18,7 +19,9 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 > calendrier `.ics` et la vue du semestre (trace, semaines serrées, examens, mode examens, bilan du
 > dimanche) existent, testés. La page publique (avec Confidentialité et Aide), l’installation sur
 > l’écran d’accueil et le mode hors ligne existent aussi. Ne sont pas faits : l’import par lien
-> (relais) et la démonstration interactive de la page publique.
+> (relais), la lecture d’un horaire en PDF et la démonstration interactive de la page publique.
+> « Relier mes appareils » (voir `docs/SYNCHRO.md`) est écrit et testé dans un navigateur avec un faux serveur ;
+> il n'a pas encore été essayé sur deux vrais appareils, ni relu par une personne qui connaît la sécurité.
 
 <img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
 
@@ -104,10 +107,15 @@ netlify.toml          publication
 `src/donnees/` range les profils sur l'appareil, `src/plateforme/` est le seul dossier qui touche
 au système (stockage, fichiers). Le format d'export est décrit dans `docs/FORMAT.md`.
 `src/import/` lit un fichier de calendrier `.ics` dans le navigateur (`ics.ts`) et le fusionne avec l'horaire (`fusion.ts`).
+`src/synchro/` est le moteur de « Relier mes appareils » (chiffrement avec Web Crypto, fusion, liaison par code),
+`src/serveur-synchro/` la logique du serveur et `netlify/functions/` son branchement sur Netlify Functions et Blobs.
+Pour une copie du projet sans serveur : construis avec `VITE_SYNCHRO=non` (l'option disparaît de l'application)
+et, côté Netlify, mets `VYRA_SYNCHRO=non` (la fonction répond « désactivé »).
 
 ## Confidentialité et garantie
 
-Aucune donnée personnelle ne quitte l’appareil. Le site est hébergé par un tiers, qui voit des
+Aucune donnée personnelle ne quitte l’appareil, sauf si tu relies tes appareils : dans ce cas, des
+copies **chiffrées** partent vers un serveur qui ne reçoit jamais la clé (`docs/SYNCHRO.md`). Le site est hébergé par un tiers, qui voit des
 informations techniques comme l’adresse IP. Chaque copie publiée par quelqu’un d’autre est sous
 la responsabilité de cette personne.
 

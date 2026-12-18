@@ -39,12 +39,18 @@ export const fr = {
           q: "Ça marche avec mon école ?",
           r: `Si ton calendrier s’exporte en fichier .ics, oui. Sinon, saisis tes cours à la main. ${marque.nom} n’a aucun partenariat avec une école.`,
         },
-        { q: "Où vont mes données ?", r: "Nulle part. Elles restent dans ton navigateur, sur ton appareil. Tu peux les exporter et les effacer." },
+        {
+          q: "Où vont mes données ?",
+          r: "Nulle part. Elles restent dans ton navigateur, sur ton appareil. Tu peux les exporter et les effacer.",
+        },
         {
           q: "Et sur mon téléphone ?",
           r: "Ouvre l’application dans ton navigateur, puis ajoute-la à l’écran d’accueil. Elle s’ouvre aussi sans réseau.",
         },
-        { q: "Je peux avoir ma propre copie ?", r: "Oui. Le code est libre, sous licence MIT. Le fichier README explique comment publier ta version." },
+        {
+          q: "Je peux avoir ma propre copie ?",
+          r: "Oui. Le code est libre, sous licence MIT. Le fichier README explique comment publier ta version.",
+        },
       ],
     },
     lienCode: "Voir le code sur GitHub",
@@ -58,8 +64,20 @@ export const fr = {
     titreDocument: `${marque.nom}, confidentialité`,
     titre: "Confidentialité",
     sections: [
-      { titre: "Ce qui reste chez toi", texte: "Ton horaire, tes sports et tes séances sont enregistrés dans ton navigateur. Rien n’est envoyé." },
-      { titre: `Ce que ${marque.nom} n’utilise pas`, texte: "Aucun compte, aucune publicité, aucun outil de statistiques, aucun cookie de suivi." },
+      {
+        titre: "Ce qui reste chez toi",
+        texte:
+          "Ton horaire, tes sports et tes séances sont enregistrés dans ton navigateur. Rien n’est envoyé, sauf si tu relies tes appareils.",
+      },
+      {
+        titre: "Si tu relies tes appareils",
+        texte:
+          "C’est facultatif. Une copie chiffrée de ta semaine part vers un serveur. Il ne peut pas la lire : la clé reste sur tes appareils. Il voit ton adresse IP et l’heure des mises à jour. Une copie inutilisée pendant 12 mois est supprimée. Dans Profil, tu peux arrêter et supprimer la copie en ligne.",
+      },
+      {
+        titre: `Ce que ${marque.nom} n’utilise pas`,
+        texte: "Aucun compte, aucune publicité, aucun outil de statistiques, aucun cookie de suivi.",
+      },
       {
         titre: "Hébergement",
         texte: `Le site est hébergé chez Netlify. Comme chez tout hébergeur, ta visite laisse une trace technique. ${marque.nom} n’y ajoute rien.`,
@@ -81,8 +99,19 @@ export const fr = {
         titre: "Commencer",
         texte: "Dans Profil, choisis Horaire pour saisir tes cours. Tu peux aussi importer un fichier .ics.",
       },
-      { titre: "Si ton horaire est un PDF", texte: `${marque.nom} ne lit pas les PDF. Saisis tes cours à la main : cela prend quelques minutes.` },
-      { titre: "Quand un cours bouge", texte: `Dans Semaine, touche « Ma journée a changé ». ${marque.nom} propose une autre place. Tu choisis.` },
+      {
+        titre: "Si ton horaire est un PDF",
+        texte: `${marque.nom} ne lit pas les PDF. Saisis tes cours à la main : cela prend quelques minutes.`,
+      },
+      {
+        titre: "Voir ta semaine sur deux appareils",
+        texte:
+          "Dans Profil, choisis « Relier un appareil ». Affiche un code sur l’un, saisis-le sur l’autre. Compare les six chiffres, puis accepte. Note ton code de secours. Sans lui, une copie perdue ne revient pas.",
+      },
+      {
+        titre: "Quand un cours bouge",
+        texte: `Dans Semaine, touche « Ma journée a changé ». ${marque.nom} propose une autre place. Tu choisis.`,
+      },
       { titre: "Sur iPhone", texte: "Dans Safari, touche Partager, puis « Sur l’écran d’accueil »." },
       { titre: "Sur Android", texte: "Dans Chrome, ouvre le menu, puis choisis « Installer l’application »." },
       { titre: "Sans réseau", texte: "Après une première visite, l’application s’ouvre sans réseau. Tes données sont sur ton appareil." },
@@ -215,7 +244,9 @@ export const fr = {
       "sans-sport": "Choisis tes sports pour recevoir une proposition.",
       vacances: "Vacances. Aucune séance n’est proposée.",
       passee: (faites: number) =>
-        faites === 0 ? "Cette semaine est passée." : `Cette semaine est passée. ${String(faites)} ${faites > 1 ? "séances faites" : "séance faite"}.`,
+        faites === 0
+          ? "Cette semaine est passée."
+          : `Cette semaine est passée. ${String(faites)} ${faites > 1 ? "séances faites" : "séance faite"}.`,
       imprevuUne: (nom: string) => `${nom} touche un cours. Replace cette séance.`,
       imprevuPlusieurs: (n: number) => `${String(n)} séances touchent un cours. Replace-les.`,
       sansPlaceUne: (nom: string) => `Pas de place pour ${nom}.`,
@@ -226,7 +257,12 @@ export const fr = {
     },
     notes: {
       examens: (n: number) => (n > 1 ? `Il y a ${String(n)} examens cette semaine.` : "Il y a un examen cette semaine."),
-      allegee: (n: number) => (n === 0 ? "Semaine allégée : aucune séance." : n === 1 ? "Semaine allégée : une séance." : `Semaine allégée : ${String(n)} séances.`),
+      allegee: (n: number) =>
+        n === 0
+          ? "Semaine allégée : aucune séance."
+          : n === 1
+            ? "Semaine allégée : une séance."
+            : `Semaine allégée : ${String(n)} séances.`,
       reprise: (n: number) => `Reprise en douceur : ${String(n)} ${n > 1 ? "séances" : "séance"} cette semaine.`,
       "horaire-perime": "Ton horaire date de plus de deux semaines. Vérifie-le.",
       "hors-ligne": "Tu es hors ligne. Ton horaire reste sur cet appareil.",
@@ -430,8 +466,10 @@ export const fr = {
       "aucun-evenement": "Ce calendrier ne contient aucun événement.",
     },
     apercu: "Aperçu",
-    resume: (n: number) => (n === 0 ? "Aucun cours à enregistrer." : n === 1 ? "1 cours à enregistrer." : `${String(n)} cours à enregistrer.`),
-    remplace: (n: number) => (n === 1 ? "Il remplace 1 cours importé avant ou d’exemple." : `Il remplace ${String(n)} cours importés avant ou d’exemple.`),
+    resume: (n: number) =>
+      n === 0 ? "Aucun cours à enregistrer." : n === 1 ? "1 cours à enregistrer." : `${String(n)} cours à enregistrer.`,
+    remplace: (n: number) =>
+      n === 1 ? "Il remplace 1 cours importé avant ou d’exemple." : `Il remplace ${String(n)} cours importés avant ou d’exemple.`,
     garde: (n: number) => (n === 1 ? "Ton cours saisi à la main reste." : `Tes ${String(n)} cours saisis à la main restent.`),
     liste: "Cours trouvés",
     chaqueSemaine: "chaque semaine",
@@ -450,12 +488,16 @@ export const fr = {
       autres: (n: number) => (n === 1 ? "1 autre journée est ignorée." : `${String(n)} autres journées sont ignorées.`),
     },
     avertissements: {
-      "fuseau-inconnu": (n: number) => `${String(n)} ${n > 1 ? "heures ont" : "heure a"} un fuseau inconnu. Elles sont lues à l’heure de Zurich.`,
+      "fuseau-inconnu": (n: number) =>
+        `${String(n)} ${n > 1 ? "heures ont" : "heure a"} un fuseau inconnu. Elles sont lues à l’heure de Zurich.`,
       "coupe-a-minuit": (n: number) => `${String(n)} ${n > 1 ? "cours finissent" : "cours finit"} après minuit. Ils sont coupés à minuit.`,
-      "duree-nulle": (n: number) => `${String(n)} ${n > 1 ? "événements n’ont" : "événement n’a"} pas de durée. ${n > 1 ? "Ils sont" : "Il est"} ignoré${n > 1 ? "s" : ""}.`,
+      "duree-nulle": (n: number) =>
+        `${String(n)} ${n > 1 ? "événements n’ont" : "événement n’a"} pas de durée. ${n > 1 ? "Ils sont" : "Il est"} ignoré${n > 1 ? "s" : ""}.`,
       "trop-d-evenements": (n: number) => `Le fichier est très long. ${String(n)} événements de trop ne sont pas lus.`,
-      "repetition-developpee": (n: number) => `${String(n)} ${n > 1 ? "répétitions ne suivent" : "répétition ne suit"} pas « chaque semaine ». ${n > 1 ? "Elles sont" : "Elle est"} lue${n > 1 ? "s" : ""} jour par jour, sur 13 mois au plus.`,
-      "plusieurs-jours": (n: number) => `${String(n)} ${n > 1 ? "événements durent" : "événement dure"} plusieurs jours. ${n > 1 ? "Ils sont" : "Il est"} dans les journées entières.`,
+      "repetition-developpee": (n: number) =>
+        `${String(n)} ${n > 1 ? "répétitions ne suivent" : "répétition ne suit"} pas « chaque semaine ». ${n > 1 ? "Elles sont" : "Elle est"} lue${n > 1 ? "s" : ""} jour par jour, sur 13 mois au plus.`,
+      "plusieurs-jours": (n: number) =>
+        `${String(n)} ${n > 1 ? "événements durent" : "événement dure"} plusieurs jours. ${n > 1 ? "Ils sont" : "Il est"} dans les journées entières.`,
       annule: (n: number) => `${String(n)} ${n > 1 ? "événements annulés sont ignorés" : "événement annulé est ignoré"}.`,
     },
     enregistrer: (n: number) => (n === 1 ? "Enregistrer 1 cours" : `Enregistrer ${String(n)} cours`),
@@ -515,7 +557,7 @@ export const fr = {
       note: "Le fichier contient ton horaire et tes sports. Garde-le pour toi.",
       exporter: "Exporter mon profil",
       importer: "Importer un profil",
-      importerAide: "Les deux appareils ne se mettent pas à jour tout seuls.",
+      importerAide: "Un fichier ne se met pas à jour tout seul. Pour cela, relie tes appareils.",
       conseil: "Pense à exporter ton profil une fois par mois.",
       derniere: "Dernière sauvegarde",
       jamais: "Jamais",
@@ -542,5 +584,152 @@ export const fr = {
       },
     },
     apropos: { version: "Version", code: "Voir le code sur GitHub" },
+    relier: {
+      titre: "Relier mes appareils",
+      aide: "Vois la même semaine sur ton téléphone et ton ordinateur. Sans compte.",
+      facultatif: "Facultatif. Sans cela, rien ne quitte cet appareil.",
+      chiffre: "Tes données sont chiffrées avant de partir. Le serveur ne peut pas les lire.",
+      commencer: "Relier un appareil",
+      autre: "Relier un autre appareil",
+      derniereMiseAJour: "Dernière mise à jour",
+      pasEncore: "Pas encore",
+      maintenant: "Mettre à jour maintenant",
+      enCours: "Mise à jour en cours",
+      erreur: {
+        reseau: "Pas de réseau. La mise à jour reprendra toute seule.",
+        refuse: "Le serveur a refusé la mise à jour. Réessaie plus tard.",
+        "trop-gros": "Tes données sont trop grosses pour être envoyées.",
+        illisible: "Une copie en ligne est illisible. Rien n’a changé ici.",
+        desactive: "La liaison est coupée pour l’instant.",
+        supprime: "La copie en ligne a été supprimée. Arrête de relier, ou relie à nouveau.",
+      },
+      appareils: "Appareils reliés",
+      cetAppareil: "Cet appareil",
+      reliele: "Relié le",
+      nouveau: "Nouvel appareil",
+      nouveauAide: "Un appareil vient d’être relié. Retire-le si ce n’est pas toi.",
+      vu: "C’est bien moi",
+      retirer: "Retirer",
+      retirerTitre: "Retirer cet appareil ?",
+      retirerExplication: "Un nouveau secret protège ta copie en ligne. Les données déjà présentes sur cet appareil ne sont pas effacées.",
+      retirerConfirmer: "Oui, retirer",
+      retirerEchec: "Impossible de retirer cet appareil pour l’instant. Réessaie.",
+      secours: {
+        titre: "Code de secours",
+        afficher: "Afficher mon code de secours",
+        masquer: "Masquer le code",
+        explication:
+          "Ce code donne accès à toutes tes données. Ne le partage jamais. Si tu perds tous tes appareils et ce code, personne ne peut récupérer ta copie en ligne.",
+        note: "Note-le sur papier, loin de tes appareils.",
+      },
+      arreter: "Arrêter de relier",
+      arreterAide: "Cet appareil garde ses données. Il disparaît de la liste des autres.",
+      supprimer: "Supprimer la copie en ligne",
+      supprimerAide: "Les autres appareils gardent leurs données, mais ne se mettent plus à jour.",
+      supprimerConfirmer: "Oui, supprimer la copie en ligne",
+      supprimerEchec: "Impossible de supprimer pour l’instant. Rien n’a changé.",
+      annuler: "Annuler",
+      regle: "Une copie inutilisée pendant 12 mois est supprimée.",
+      retire: {
+        titre: "Cet appareil a été retiré.",
+        texte: "Il garde ses données, mais ne se met plus à jour.",
+        action: "Arrêter de relier",
+      },
+      partage: {
+        etat: "Ordinateur partagé : tout s’efface quand tu fermes cet onglet.",
+        quitter: "Quitter et effacer",
+      },
+    },
+  },
+  relier: {
+    titreDocument: `${marque.nom}, relier un appareil`,
+    titre: "Relier un appareil",
+    intro: "Deux appareils, la même semaine. Sans compte.",
+    indisponible: "La liaison n’est pas disponible dans cette version.",
+    attention: "Ne scanne que le code affiché sur ton propre appareil.",
+    retour: "Retour au profil",
+    afficher: {
+      titre: "Afficher un code",
+      aide: "Pars de cet appareil pour en relier un autre.",
+      copieEnLigne: "Cela crée ta copie en ligne, chiffrée. Le serveur ne peut pas la lire.",
+      bouton: "Afficher un code",
+      consigne: "Scanne ce code avec l’autre appareil, ou recopie-le.",
+      appareilPhoto: "Sur un téléphone, ouvre l’appareil photo et vise le code.",
+      unSeulUsage: "Il ne sert qu’une fois et expire au bout de deux minutes.",
+      expire: (reste: string) => `Expire dans ${reste}`,
+      masque: "Le code est masqué quand l’application passe en arrière-plan.",
+      remontrer: "Afficher le code",
+      annuler: "Annuler",
+      qr: "QR code de liaison",
+      texte: "Code à recopier",
+      nouveau: "Afficher un nouveau code",
+    },
+    verifier: {
+      titre: "Relier cet appareil ?",
+      aide: "Vérifie que le code est le même.",
+      code: "Code de vérification",
+      relier: "Relier",
+      refuser: "Refuser",
+    },
+    saisir: {
+      titre: "Saisir un code",
+      aide: "Pars de cet appareil s’il est neuf.",
+      champ: "Code de liaison",
+      champAide: "Trois groupes de six caractères.",
+      continuer: "Continuer",
+      envoi: "Relier cet appareil",
+      attenteCode: "Compare ce code avec celui de l’autre écran.",
+      attenteAccord: "Attends l’accord de l’autre appareil.",
+    },
+    donnees: {
+      titre: "Cet appareil contient déjà des données.",
+      texte: "Les deux appareils partageront la même semaine. Tes cours d’ici s’ajouteront à ceux de l’autre.",
+      confirmer: "Relier quand même",
+      annuler: "Annuler",
+    },
+    termine: {
+      titre: "Appareil relié.",
+      texte: "Ta semaine est à jour. Les modifications passent toutes seules.",
+      action: "Terminer",
+    },
+    secours: {
+      titre: "J’ai un code de secours",
+      aide: "Il remplace un appareil déjà relié. Il redonne accès à ta copie en ligne.",
+      champ: "Code de secours",
+      bouton: "Retrouver mes données",
+      reussi: "Données retrouvées.",
+      refus: {
+        "code-invalide": "Ce code n’est pas bon. Vérifie chaque caractère.",
+        introuvable: "Ce code ne donne plus accès à rien. Il a peut-être été remplacé.",
+        reseau: "Pas de réseau. Réessaie dans un instant.",
+        "deja-relie": "Cet appareil est déjà relié.",
+        retire: "Cet appareil a été retiré. Arrête de relier d’abord.",
+        desactive: "La liaison est coupée pour l’instant.",
+      },
+    },
+    partage: {
+      titre: "Ordinateur partagé",
+      aide: "Tout est gardé dans cet onglet et s’efface quand tu le fermes.",
+      activer: "Utiliser comme ordinateur partagé",
+      couper: "Ne plus utiliser comme ordinateur partagé",
+      note: "Cet appareil repart de zéro. Tes données habituelles ne sont pas touchées.",
+    },
+    raisons: {
+      "code-invalide": "Ce code n’est pas bon. Vérifie chaque caractère.",
+      refuse: "Ce code est refusé. Demande un nouveau code.",
+      "deja-utilise": "Ce code a déjà servi. Demande un nouveau code.",
+      expiree: "Ce code a expiré. Demande un nouveau code.",
+      reseau: "Pas de réseau. Réessaie dans un instant.",
+      "deja-relie": "Cet appareil est déjà relié.",
+      retire: "Cet appareil a été retiré. Arrête de relier d’abord.",
+      desactive: "La liaison est coupée pour l’instant.",
+    },
+    phases: {
+      refusee: "Liaison refusée. Rien n’a été partagé.",
+      expiree: "Le code a expiré. Demande un nouveau code.",
+      detruite: "Trop d’essais ratés. Demande un nouveau code.",
+      alerte: "Quelque chose ne correspond pas. La liaison est annulée.",
+      reseau: "Pas de réseau. Nouvel essai en cours.",
+    },
   },
 } as const;

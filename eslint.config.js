@@ -10,7 +10,7 @@ export default defineConfig(
   },
   js.configs.recommended,
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx,mts}"],
     extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
     languageOptions: {
       parserOptions: {
@@ -38,7 +38,7 @@ export default defineConfig(
     extends: [reactHooks.configs.flat["recommended-latest"]],
   },
   {
-    files: ["outils/**", "e2e/**", "*.config.{ts,js}", "src/**/*.test.ts"],
+    files: ["outils/**", "e2e/**", "netlify/**", "src/serveur-synchro/**", "*.config.{ts,js}", "src/**/*.test.ts"],
     languageOptions: { globals: globals.node },
   },
   {

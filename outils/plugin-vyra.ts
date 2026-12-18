@@ -101,6 +101,7 @@ const CACHE = "vyra-${version}";
 const FICHIERS = ${JSON.stringify(liste, null, 2)};
 const PAGE = ${JSON.stringify(`${base}app/index.html`)};
 const DOSSIER_APP = ${JSON.stringify(`${base}app`)};
+const API = ${JSON.stringify(`${base}api/`)};
 
 self.addEventListener("install", (evenement) => {
   evenement.waitUntil(
@@ -125,6 +126,7 @@ self.addEventListener("fetch", (evenement) => {
   if (requete.method !== "GET") return;
   const url = new URL(requete.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith(API)) return;
   if (requete.mode === "navigate") {
     if (url.pathname !== DOSSIER_APP && !url.pathname.startsWith(DOSSIER_APP + "/")) return;
     evenement.respondWith(fetch(requete).catch(() => caches.match(PAGE, { ignoreVary: true }).then((reponse) => reponse ?? Response.error())));
@@ -235,8 +237,12 @@ export function pluginVyra(options: OptionsPluginVyra): Plugin {
       }
       // Tout ce que l'application utilise, sauf la page publique (elle n'a pas besoin du hors ligne).
       // La page de l'application est ajoutée à la main : Vite écrit les pages HTML après ce moment.
-      const delApplication = Object.keys(paquet).filter((nom) => !nom.endsWith(".html") && !["site", "aide", "confidentialite"].some((page) => nom.startsWith(`assets/${page}-`)));
-      const aGarder = [...new Set(["app/index.html", ...delApplication, ...fichiers.map((f) => f.nom).filter((nom) => nom !== "robots.txt"), ...publics])].sort();
+      const delApplication = Object.keys(paquet).filter(
+        (nom) => !nom.endsWith(".html") && !["site", "aide", "confidentialite"].some((page) => nom.startsWith(`assets/${page}-`)),
+      );
+      const aGarder = [
+        ...new Set(["app/index.html", ...delApplication, ...fichiers.map((f) => f.nom).filter((nom) => nom !== "robots.txt"), ...publics]),
+      ].sort();
       this.emitFile({ type: "asset", fileName: "sw.js", source: serviceWorker(options.base, aGarder) });
     },
 

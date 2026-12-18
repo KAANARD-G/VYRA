@@ -103,6 +103,15 @@ function lireLicence(manifeste) {
   return undefined;
 }
 
+/**
+ * Paquets qui ne déclarent aucune licence dans leur package.json, mais dont on a lu la licence ailleurs
+ * (paquet@version → licence lue). Chaque ligne dit où on l'a lue.
+ */
+const LICENCES_LUES = new Map([
+  // Readme du paquet, section « License » : « MIT ». Dépendance de @netlify/blobs (fonction de synchronisation seulement).
+  ["callsite@1.0.0", "MIT"],
+]);
+
 const verrou = JSON.parse(readFileSync(join(racine, "package-lock.json"), "utf8"));
 
 const interdits = [];
@@ -121,7 +130,7 @@ for (const [chemin, infos] of Object.entries(verrou.packages ?? {})) {
   total += 1;
   const manifeste = JSON.parse(readFileSync(fichier, "utf8"));
   const nom = `${manifeste.name ?? chemin}@${manifeste.version ?? infos.version ?? "?"}`;
-  const licence = lireLicence(manifeste);
+  const licence = lireLicence(manifeste) ?? LICENCES_LUES.get(nom);
   if (licence === undefined) {
     inconnus.push(`${nom} : aucune licence déclarée`);
     continue;

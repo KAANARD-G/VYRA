@@ -105,6 +105,13 @@ describe("chaque rôle de texte respecte 4,5 sur son fond, dans les deux thèmes
   });
 });
 
+describe("le QR code", () => {
+  it("garde du sombre sur du clair, assez contrasté pour qu'un téléphone le lise, quel que soit le thème", () => {
+    expect(rapportContraste(ajouts.qr.module, ajouts.qr.fond)).toBeGreaterThanOrEqual(7);
+    expect(rapportContraste(ajouts.qr.module, ajouts.qr.fond)).toBe(rapportContraste(clair.texte, clair.fond));
+  });
+});
+
 describe("contrastes des composants, dans les deux thèmes", () => {
   const themes = [
     ["sombre", sombre],
