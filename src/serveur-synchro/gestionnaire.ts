@@ -383,7 +383,8 @@ function etape(
   const refuse = (statut: number, raison: string) => ({ suivant: l, reponse: erreur(statut, raison) });
   const corps = lireCorps(req);
 
-  // Appareil qui affiche le code.
+  // Appareil qui affiche le code : il peut le détruire avant les deux minutes.
+  if (action === undefined && m === "DELETE") return { suivant: null, reponse: ok({}) };
   if (action === undefined && m === "GET") {
     return {
       suivant: l,

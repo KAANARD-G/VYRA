@@ -35,7 +35,7 @@ function objet(v: unknown): Record<string, unknown> | null {
 const texteCourt = (v: unknown, max: number): v is string => typeof v === "string" && v.length > 0 && v.length <= max;
 const entierPositif = (v: unknown): v is number => typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
 
-function lireElement(brut: unknown): Element | null {
+export function lireElement(brut: unknown): Element | null {
   const o = objet(brut);
   if (o === null) return null;
   const { cle, valeur, t, appareil } = o;

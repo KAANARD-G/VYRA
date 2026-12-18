@@ -514,6 +514,17 @@ describe("liaisons", () => {
     expect(essais.filter((r) => r.statut !== 200).every((r) => r.statut === 409)).toBe(true);
   });
 
+  it("se détruit tout de suite quand l'appareil qui l'affiche l'annule, et pas à la demande d'un autre", async () => {
+    const coffre = coffreEnMemoire();
+    const { proprietaire } = await ouvrirLiaison(coffre);
+    // Le jeton du code ne suffit pas : seul le propriétaire annule.
+    expect((await appeler(coffre, "DELETE", `liaison/${ID}`, { entetes: nouvel() })).statut).toBe(403);
+    expect((await appeler(coffre, "DELETE", `liaison/${ID}`, { entetes: proprio(proprietaire) })).statut).toBe(200);
+    // Le code ne sert plus : il est introuvable, pour tous.
+    expect((await appeler(coffre, "POST", `liaison/${ID}/rejoindre`, { entetes: nouvel(), corps: { engagement: copie(32) } })).statut).toBe(404);
+    expect((await appeler(coffre, "DELETE", `liaison/${ID}`, { entetes: proprio(proprietaire) })).statut).toBe(404);
+  });
+
   it("ne garde ni le jeton du code, ni celui du propriétaire", async () => {
     const coffre = coffreEnMemoire();
     const { proprietaire } = await ouvrirLiaison(coffre);
