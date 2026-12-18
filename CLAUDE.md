@@ -47,7 +47,7 @@ de secours, `examens.ts` mode examens, `verifier.ts` un créneau est-il possible
 `src/donnees` profils, stockage, export et import (`types.ts`, `valider.ts`, `depot.ts`, `magasin.ts`,
 `evenements.ts`, `exemple.ts`, `sports.ts`, `semaine-vue.ts` : états de la semaine et actions sur les séances, `imprevus.ts` : places pour replacer, cours déplacé, séance de secours) · `src/plateforme` seul dossier autorisé à toucher au système (stockage,
 fichiers ; plus tard notifications, partage) · `src/app/ecrans` écrans, `routes.ts` navigation par `#/`.
-À venir : `src/import`.
+`src/import` lecture d'un fichier `.ics` (`ics.ts`, bibliothèque ts-ics, MIT) et fusion avec l'horaire (`fusion.ts`) ; écran `src/app/ecrans/Importer.tsx`. L'import par lien et son relais ne sont pas faits.
 
 ## Interdits de design (relire la page 22 de la charte avant chaque écran)
 

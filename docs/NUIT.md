@@ -13,6 +13,7 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 | 4 Horaire | `claude/etape-4-horaire` | n° 8 (vers `main`, contient aussi l'étape 3) | fini, testé, ouverte, non fusionnée |
 | 5 Semaine | `claude/etape-5-semaine` | n° 9 (vers `main`, contient les étapes 3 et 4) | fini, testé, ouverte, non fusionnée |
 | 6 Imprévus | `claude/etape-6-imprevus` | n° 10 (vers `main`, contient les étapes 3 à 5) | fini, testé, ouverte, non fusionnée |
+| 7 Import (fichier .ics) | `claude/etape-7-import` | à ouvrir (vers `main`, contient les étapes 3 à 6) | fichier fini et testé ; lien et relais pas faits |
 
 ## Pour reprendre si la session s'arrête
 
@@ -57,3 +58,17 @@ aucun envoi sur `main`, aucun secret, aucun test affaibli.
 - Pas testé : écran tactile réel, Safari iPhone, verrouillage d'écran pendant la séance de secours (le minuteur est
   calculé avec l'heure, testé seulement avec une horloge simulée), maintien de l'écran allumé (Screen Wake Lock).
 - Choix : lignes « Étape 6 » de `docs/DECISIONS.md`. Le moins sûr : deux touches pour voir la place, une de plus pour la choisir.
+
+### Étape 7 (import d'un fichier .ics)
+- Fait : lecture d'un fichier `.ics` dans le navigateur (cours qui se répètent, exceptions, cours déplacés, annulations,
+  fuseaux, journées entières), aperçu avant d'enregistrer, examens proposés, vacances et journées d'examen choisies,
+  remplacement des cours venus d'un fichier sans toucher à ceux saisis à la main. Écran `#/importer`, lien depuis Profil.
+- Testé : `npm run verifier` (583 tests unitaires dont 27 pour l'import), 112 tests navigateur (Chromium) dont 9 pour
+  l'import : de l'aperçu à la semaine, ré-import, décocher un examen, trois refus (pas un calendrier, vide, plus de 2 Mio),
+  le contenu du fichier jamais répété dans une erreur, aucun appel réseau externe, axe WCAG 2.2 AA en 2 tailles et 2 thèmes.
+  Captures lues : mobile et ordinateur, sombre et clair.
+- Corrigé en route : le retour au profil était un grand bouton ; c'est maintenant le même lien que dans Horaire.
+- Pas fait : **import par lien et relais Netlify** (voir `docs/DECISIONS.md`, dernière ligne « Étape 7 »).
+- Pas testé : vrai fichier exporté par un vrai calendrier (Google, Apple, Outlook, PDF d'école converti), car aucun vrai horaire
+  n'a le droit d'entrer dans le dépôt ; des fichiers inventés qui suivent le format sont testés. Safari iPhone : le choix
+  de fichier dépend du système.

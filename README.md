@@ -12,10 +12,11 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 - Ton horaire reste sur ton appareil.
 - Le code est ouvert (licence MIT) : utilise-le, modifie-le, fais-en ta version.
 
-> **Où en est le projet :** étape 6 sur 11. Le socle, les règles de placement, les composants, la
-> saisie de l’horaire, les sports, l’écran Semaine (proposition, acceptation, déplacement) et les
-> imprévus (« Ma journée a changé », séance de secours, annulation) existent, testés. L’import d’un
-> calendrier et la vue du semestre arrivent ensuite.
+> **Où en est le projet :** étape 7 sur 11. Le socle, les règles de placement, les composants, la
+> saisie de l’horaire, les sports, l’écran Semaine (proposition, acceptation, déplacement), les
+> imprévus (« Ma journée a changé », séance de secours, annulation) et l’import d’un fichier de
+> calendrier `.ics` existent, testés. L’import par lien (relais) n’est pas fait. La vue du semestre
+> arrive ensuite.
 
 <img src="docs/icone.svg" alt="L’icône VYRA : un V bleu dont la branche droite dépasse la gauche, avec un point rouge, sur fond Navy" width="96">
 
@@ -100,7 +101,7 @@ netlify.toml          publication
 `src/placement/` contient les règles de placement (du TypeScript pur, sans React ni réseau).
 `src/donnees/` range les profils sur l'appareil, `src/plateforme/` est le seul dossier qui touche
 au système (stockage, fichiers). Le format d'export est décrit dans `docs/FORMAT.md`.
-La prochaine étape ajoutera `src/import/`.
+`src/import/` lit un fichier de calendrier `.ics` dans le navigateur (`ics.ts`) et le fusionne avec l'horaire (`fusion.ts`).
 
 ## Confidentialité et garantie
 

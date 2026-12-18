@@ -89,12 +89,12 @@ export function Importer() {
   return (
     <main className="colonne ecran">
       <header className="ecran-entete">
+        <a className="lien-retour texte-corps-fort" href={lien("profil")}>
+          {t.retour}
+        </a>
         <Texte variante="titre1" balise="h1">
           {t.titre}
         </Texte>
-        <a className="bouton bouton-secondaire" href={lien("profil")}>
-          <span>{t.retour}</span>
-        </a>
       </header>
 
       <section className="bloc-ecran" aria-labelledby="titre-fichier">
