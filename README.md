@@ -19,7 +19,8 @@ propose une autre place. La personne décide : rien ne bouge sans son accord.
 > calendrier `.ics` et la vue du semestre (trace, semaines serrées, examens, mode examens, bilan du
 > dimanche) existent, testés. La page publique (avec Confidentialité et Aide), l’installation sur
 > l’écran d’accueil et le mode hors ligne existent aussi. Ne sont pas faits : l’import par lien
-> (relais), la lecture d’un horaire en PDF et la démonstration interactive de la page publique.
+> (relais), la lecture d’un PDF scanné (une image) et la démonstration interactive de la page publique.
+> Un PDF d’horaire avec du texte se lit sur l’appareil, avec un aperçu ; il n’a été essayé que sur des PDF inventés.
 > « Relier mes appareils » (voir `docs/SYNCHRO.md`) est écrit et testé dans un navigateur avec un faux serveur ;
 > il n'a pas encore été essayé sur deux vrais appareils, ni relu par une personne qui connaît la sécurité.
 
@@ -106,7 +107,7 @@ netlify.toml          publication
 `src/placement/` contient les règles de placement (du TypeScript pur, sans React ni réseau).
 `src/donnees/` range les profils sur l'appareil, `src/plateforme/` est le seul dossier qui touche
 au système (stockage, fichiers). Le format d'export est décrit dans `docs/FORMAT.md`.
-`src/import/` lit un fichier de calendrier `.ics` dans le navigateur (`ics.ts`) et le fusionne avec l'horaire (`fusion.ts`).
+`src/import/` lit un fichier de calendrier `.ics` (`ics.ts`) ou un PDF d'horaire avec du texte (`pdf.ts`, `pdf-lecture.ts`) dans le navigateur et le fusionne avec l'horaire (`fusion.ts`).
 `src/synchro/` est le moteur de « Relier mes appareils » (chiffrement avec Web Crypto, fusion, liaison par code),
 `src/serveur-synchro/` la logique du serveur et `netlify/functions/` son branchement sur Netlify Functions et Blobs.
 Pour une copie du projet sans serveur : construis avec `VITE_SYNCHRO=non` (l'option disparaît de l'application)

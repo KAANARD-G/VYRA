@@ -6,8 +6,15 @@ import { formaterHeure, formaterJourCourt, formaterJourLong } from "../../compos
 import { Selection } from "../../composants/Selection.tsx";
 import { Texte } from "../../composants/Texte.tsx";
 import { appliquerImport, bilanDeLImport, choixParDefaut, type ChoixImport, type ChoixJournee } from "../../import/fusion.ts";
-import { lireICS, TAILLE_MAX_ICS_OCTETS, type EvenementImporte, type LectureICS, type RaisonRefusICS } from "../../import/ics.ts";
-import { FichierTropGros, lireFichierTexte } from "../../plateforme/fichiers.ts";
+import {
+  lireICS,
+  TAILLE_MAX_ICS_OCTETS,
+  type EvenementImporte,
+  type LectureICS,
+  type RaisonRefusICS,
+  type ResultatICS,
+} from "../../import/ics.ts";
+import { FichierTropGros, lireFichierOctets, lireFichierTexte } from "../../plateforme/fichiers.ts";
 import { fr } from "../../textes/fr.ts";
 import { useDonnees } from "../donnees-react.tsx";
 import { lien } from "../routes.ts";
@@ -15,6 +22,14 @@ import { lien } from "../routes.ts";
 const t = fr.importer;
 /** On montre ces lignes au plus : le reste est compté. */
 const LIGNES_VISIBLES = 10;
+const estUnPDF = (f: File): boolean => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
+
+/** Un PDF est lu par pdf.js, chargé seulement ici : il pèse lourd et ne sert qu'à cet écran. */
+async function lireUnPDF(fichier: File): Promise<ResultatICS> {
+  const pdf = await import("../../import/pdf.ts");
+  return pdf.lirePDF(await lireFichierOctets(fichier, pdf.TAILLE_MAX_PDF_OCTETS));
+}
+
 const CHOIX_JOURNEE: readonly ChoixJournee[] = ["ignorer", "vacances", "examen"];
 
 function ligneDe(e: EvenementImporte): string {
@@ -35,6 +50,7 @@ export function Importer() {
   const [choix, setChoix] = useState<ChoixImport | null>(null);
   const [refus, setRefus] = useState<RaisonRefusICS | null>(null);
   const [enregistres, setEnregistres] = useState<number | null>(null);
+  const [enCours, setEnCours] = useState(false);
   const entree = useRef<HTMLInputElement>(null);
 
   const choisirFichier = async (fichier: File | undefined): Promise<void> => {
@@ -44,8 +60,10 @@ export function Importer() {
     setEnregistres(null);
     if (fichier === undefined) return;
     try {
-      const contenu = await lireFichierTexte(fichier, TAILLE_MAX_ICS_OCTETS);
-      const resultat = lireICS(contenu, Date.now());
+      setEnCours(true);
+      const resultat = estUnPDF(fichier)
+        ? await lireUnPDF(fichier)
+        : lireICS(await lireFichierTexte(fichier, TAILLE_MAX_ICS_OCTETS), Date.now());
       if (resultat.ok) {
         setLecture(resultat);
         setChoix(choixParDefaut(resultat));
@@ -55,6 +73,7 @@ export function Importer() {
     } catch (erreur) {
       setRefus(erreur instanceof FichierTropGros ? "trop-gros" : "illisible");
     }
+    setEnCours(false);
     if (entree.current !== null) entree.current.value = "";
   };
 
@@ -106,7 +125,7 @@ export function Importer() {
           id="fichier-ics"
           className="visuellement-cache"
           type="file"
-          accept=".ics,text/calendar"
+          accept=".ics,text/calendar,.pdf,application/pdf"
           tabIndex={-1}
           aria-label={t.fichier}
           onChange={(e) => {
@@ -122,6 +141,11 @@ export function Importer() {
         >
           {lecture === null && enregistres === null ? t.choisir : t.autreFichier}
         </Bouton>
+        {enCours ? (
+          <p className="texte-corps" role="status">
+            {t.lecture}
+          </p>
+        ) : null}
         {refus === null ? null : (
           <p className="alerte texte-corps" role="alert">
             {t.refus[refus]}
