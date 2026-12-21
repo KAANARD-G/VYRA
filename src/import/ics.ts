@@ -26,7 +26,17 @@ const MINUTES_PAR_JOUR = 24 * 60;
 const HORIZON_JOURS = 400;
 const MS_PAR_JOUR = MINUTES_PAR_JOUR * 60_000;
 
-export type RaisonRefusICS = "vide" | "pas-un-calendrier" | "trop-gros" | "illisible" | "aucun-evenement";
+export type RaisonRefusICS =
+  | "vide"
+  | "pas-un-calendrier"
+  | "trop-gros"
+  | "illisible"
+  | "aucun-evenement"
+  // Les PDF : pas un PDF, protégé par un mot de passe, une image sans texte, aucun horaire reconnu.
+  | "pas-un-pdf"
+  | "pdf-protege"
+  | "image"
+  | "aucun-cours";
 
 export interface EvenementImporte {
   readonly evenement: EvenementStocke;
@@ -49,7 +59,11 @@ export type CodeAvertissement =
   | "trop-d-evenements"
   | "repetition-developpee"
   | "plusieurs-jours"
-  | "annule";
+  | "annule"
+  // Les PDF : pas de dates, un horaire sans jour, un cours sans titre.
+  | "pdf-chaque-semaine"
+  | "pdf-sans-jour"
+  | "pdf-sans-titre";
 
 export interface AvertissementImport {
   readonly code: CodeAvertissement;

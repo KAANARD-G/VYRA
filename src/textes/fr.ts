@@ -43,7 +43,7 @@ export const fr = {
     etapes: {
       titre: "Comment ça marche",
       liste: [
-        { titre: "Importe ton horaire", texte: "Choisis un fichier .ics ou saisis tes cours à la main." },
+        { titre: "Importe ton horaire", texte: "Choisis un fichier .ics ou un PDF, ou saisis tes cours à la main." },
         { titre: "Choisis tes sports", texte: "Dis combien de fois par semaine et à quel moment." },
         { titre: "Réagis aux imprévus", texte: `Un cours bouge ? ${marque.nom} propose une autre place. Tu décides.` },
       ],
@@ -58,7 +58,7 @@ export const fr = {
         { q: "Combien ça coûte ?", r: "Rien. Pas de publicité, pas d’abonnement, pas de compte." },
         {
           q: "Ça marche avec mon école ?",
-          r: `Si ton calendrier s’exporte en fichier .ics, oui. Sinon, saisis tes cours à la main. ${marque.nom} n’a aucun partenariat avec une école.`,
+          r: `Si ton calendrier s’exporte en fichier .ics, ou si ton horaire est un PDF avec du texte, oui. Sinon, saisis tes cours à la main. ${marque.nom} n’a aucun partenariat avec une école.`,
         },
         {
           q: "Où vont mes données ?",
@@ -118,11 +118,11 @@ export const fr = {
     sections: [
       {
         titre: "Commencer",
-        texte: "Dans Profil, choisis Horaire pour saisir tes cours. Tu peux aussi importer un fichier .ics.",
+        texte: "Dans Profil, choisis Horaire pour saisir tes cours. Tu peux aussi importer un fichier .ics ou un PDF.",
       },
       {
         titre: "Si ton horaire est un PDF",
-        texte: `${marque.nom} ne lit pas les PDF. Saisis tes cours à la main : cela prend quelques minutes.`,
+        texte: `Dans Profil, choisis Importer un horaire, puis ton PDF. Il est lu sur ton appareil. ${marque.nom} te montre ce qu’elle a compris. Tu enregistres seulement si c’est juste. Un PDF scanné, sans texte, ne se lit pas : saisis alors tes cours à la main.`,
       },
       {
         titre: "Voir ta semaine sur deux appareils",
@@ -479,19 +479,24 @@ export const fr = {
     annonces: { garde: "C’est noté.", allegee: "La semaine prochaine est allégée." },
   },
   importer: {
-    titreDocument: `${marque.nom}, importer un calendrier`,
-    titre: "Importer un calendrier",
+    titreDocument: `${marque.nom}, importer un horaire`,
+    titre: "Importer un horaire",
     retour: "Retour au profil",
-    intro: "Choisis un fichier .ics. Il est lu sur ton appareil. Rien n’est envoyé.",
-    choisir: "Choisir un fichier .ics",
-    fichier: "Fichier .ics",
+    intro: "Choisis un fichier .ics ou un PDF d’horaire. Il est lu sur ton appareil. Rien n’est envoyé.",
+    choisir: "Choisir un fichier",
+    fichier: "Fichier .ics ou PDF",
+    lecture: "Lecture du fichier…",
     autreFichier: "Choisir un autre fichier",
     refus: {
       vide: "Ce fichier est vide.",
       "pas-un-calendrier": "Ce fichier n’est pas un calendrier .ics.",
-      "trop-gros": "Ce fichier est trop gros. La limite est de 2 Mo.",
+      "trop-gros": "Ce fichier est trop gros. La limite est de 2 Mo pour un .ics, 8 Mo pour un PDF.",
       illisible: "Ce calendrier est illisible. Exporte-le à nouveau.",
       "aucun-evenement": "Ce calendrier ne contient aucun événement.",
+      "pas-un-pdf": "Ce fichier n’est pas un PDF.",
+      "pdf-protege": "Ce PDF a un mot de passe. Enregistre-en une copie sans mot de passe.",
+      image: "Ce PDF est une image. Il n’a pas de texte à lire. Saisis tes cours à la main.",
+      "aucun-cours": "Aucun cours avec ses heures n’a été trouvé dans ce PDF. Saisis tes cours à la main.",
     },
     apercu: "Aperçu",
     resume: (n: number) =>
@@ -527,6 +532,11 @@ export const fr = {
       "plusieurs-jours": (n: number) =>
         `${String(n)} ${n > 1 ? "événements durent" : "événement dure"} plusieurs jours. ${n > 1 ? "Ils sont" : "Il est"} dans les journées entières.`,
       annule: (n: number) => `${String(n)} ${n > 1 ? "événements annulés sont ignorés" : "événement annulé est ignoré"}.`,
+      "pdf-chaque-semaine": () => "Un PDF n’a pas de dates : chaque cours est lu « chaque semaine ». Vérifie les jours et les heures.",
+      "pdf-sans-jour": (n: number) =>
+        `${String(n)} ${n > 1 ? "horaires n’ont" : "horaire n’a"} pas de jour. ${n > 1 ? "Ils sont" : "Il est"} ignoré${n > 1 ? "s" : ""}.`,
+      "pdf-sans-titre": (n: number) =>
+        `${String(n)} ${n > 1 ? "cours n’ont" : "cours n’a"} pas de titre. ${n > 1 ? "Ils s’appellent" : "Il s’appelle"} « Cours ».`,
     },
     enregistrer: (n: number) => (n === 1 ? "Enregistrer 1 cours" : `Enregistrer ${String(n)} cours`),
     annuler: "Annuler",
@@ -561,8 +571,8 @@ export const fr = {
     titre: "Profil",
     horaire: "Mon horaire",
     horaireAide: "Saisis tes cours en moins de deux minutes.",
-    importerCalendrier: "Importer un calendrier",
-    importerCalendrierAide: "Un fichier .ics de ton école, lu sur cet appareil.",
+    importerCalendrier: "Importer un horaire",
+    importerCalendrierAide: "Un fichier .ics ou un PDF de ton école, lu sur cet appareil.",
     reste: "Ton horaire reste sur cet appareil.",
     prenom: "Prénom",
     prenomAide: "Facultatif. Il reste sur cet appareil.",

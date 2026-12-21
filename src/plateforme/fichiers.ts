@@ -31,6 +31,12 @@ export async function lireFichierTexte(fichier: File, maxOctets: number): Promis
   return fichier.text();
 }
 
+/** Lit un fichier en octets (un PDF), après avoir vérifié sa taille. */
+export async function lireFichierOctets(fichier: File, maxOctets: number): Promise<Uint8Array> {
+  if (fichier.size > maxOctets) throw new FichierTropGros(fichier.size);
+  return new Uint8Array(await fichier.arrayBuffer());
+}
+
 /** Identifiant aléatoire pour un profil ou un événement. */
 export function nouvelIdentifiant(): string {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
