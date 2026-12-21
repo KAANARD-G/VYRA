@@ -20,6 +20,13 @@ const pdf = (nom: string) => ({
   buffer: readFileSync(resolve(import.meta.dirname, "fixtures", nom)),
 });
 
+/**
+ * Firefox écrit cet avertissement quand pdf.js travaille : il vient de la bibliothèque, le résultat est juste, et il
+ * n'existe ni dans Chromium ni dans WebKit. On le met de côté, et seulement lui : toute autre erreur fait échouer le test.
+ */
+const sansAvertissementDeFirefox = (messages: readonly string[]): string[] =>
+  messages.filter((m) => !m.includes("microtasks on this page was reordered"));
+
 async function ouvrir(page: Page) {
   const surveillance = await surveiller(page);
   await page.clock.setFixedTime(MAINTENANT);
@@ -57,7 +64,7 @@ test.describe("importer un PDF d'horaire, sur mobile", () => {
 
       await page.getByRole("button", { name: t.enregistrer(7) }).click();
       await expect(page.getByRole("status").filter({ hasText: t.fait(7) })).toBeVisible();
-      expect(erreurs).toEqual([]);
+      expect(sansAvertissementDeFirefox(erreurs)).toEqual([]);
       expect(hotesExternes).toEqual([]);
     });
   }
@@ -77,7 +84,7 @@ test.describe("importer un PDF d'horaire, sur mobile", () => {
     await page.locator("#fichier-ics").setInputFiles(pdf("horaire-image.pdf"));
     await expect(page.getByRole("alert")).toHaveText(t.refus.image);
     await expect(page.getByRole("button", { name: /^Enregistrer/ })).toHaveCount(0);
-    expect(erreurs).toEqual([]);
+    expect(sansAvertissementDeFirefox(erreurs)).toEqual([]);
   });
 
   test("un fichier .pdf qui n'est pas un PDF est refusé", async ({ page }) => {
