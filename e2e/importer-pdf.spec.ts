@@ -13,7 +13,7 @@ const MAINTENANT = new Date("2027-03-15T07:00:00Z");
 
 test.use({ locale: "fr-CH", timezoneId: "Europe/Zurich" });
 
-// Des PDF entièrement inventés, écrits par `outils/horaires-pdf.ts` : trois mises en page et une image sans texte.
+// Des PDF entièrement inventés, écrits par `outils/horaires-pdf.ts` : trois mises en page et une image sans texte (la lecture des images est dans `importer-image.spec.ts`).
 const pdf = (nom: string) => ({
   name: nom,
   mimeType: "application/pdf",
@@ -79,10 +79,11 @@ test.describe("importer un PDF d'horaire, sur mobile", () => {
     await expect(liste.getByText("Physique")).toBeVisible();
   });
 
-  test("un PDF qui est une image est refusé avec une phrase claire, sans rien enregistrer", async ({ page }) => {
+  test("un PDF qui est une image sans horaire est lu, puis refusé avec une phrase claire, sans rien enregistrer", async ({ page }) => {
+    test.setTimeout(60_000);
     const { erreurs } = await ouvrir(page);
     await page.locator("#fichier-ics").setInputFiles(pdf("horaire-image.pdf"));
-    await expect(page.getByRole("alert")).toHaveText(t.refus.image);
+    await expect(page.getByRole("alert")).toHaveText(t.refus["aucun-cours"], { timeout: 45_000 });
     await expect(page.getByRole("button", { name: /^Enregistrer/ })).toHaveCount(0);
     expect(sansAvertissementDeFirefox(erreurs)).toEqual([]);
   });

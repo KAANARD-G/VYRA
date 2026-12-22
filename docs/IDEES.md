@@ -4,7 +4,7 @@ Des idées utiles qui sortent du périmètre actuel. On les écrit ici, on ne le
 
 ## Lire l'horaire depuis un PDF
 
-*Faite le 2026-12-21.* Voir `docs/DECISIONS.md`. Restent des idées : lire un PDF scanné (reconnaissance de texte sur l'appareil, lourde et peu sûre) et lire les salles.
+*Faite le 2026-12-21.* Voir `docs/DECISIONS.md`. Restent des idées : lire les salles et les semaines A/B. La lecture d'un PDF scanné et d'une capture d'écran est faite (2026-12-22).
 
 ## Autres idées
 

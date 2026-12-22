@@ -28,6 +28,8 @@ La liste complète, avec les versions exactes, est dans `package-lock.json`.
 |---|---|---|
 | react, react-dom | Interface | MIT |
 | pdfjs-dist (pdf.js, Mozilla) | Lecture du texte d'un horaire en PDF, sur l'appareil, chargée seulement à l'import d'un PDF | Apache-2.0 |
+| tesseract.js et tesseract.js-core | Reconnaissance de texte dans une image d'horaire, sur l'appareil, chargée seulement à l'import d'une image | Apache-2.0 |
+| @tesseract.js-data/fra | Données de langue française pour cette reconnaissance (modèle `tessdata_best`, Apache-2.0 ; le paquet npm est sous licence MIT) | MIT, Apache-2.0 |
 | @phosphor-icons/react | Icônes (livrées avec l'application, seulement celles utilisées) | MIT |
 | vite, @vitejs/plugin-react | Outil de construction (développement) | MIT |
 | typescript | Contrôle des types (développement) | Apache-2.0 |

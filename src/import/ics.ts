@@ -63,7 +63,10 @@ export type CodeAvertissement =
   // Les PDF : pas de dates, un horaire sans jour, un cours sans titre.
   | "pdf-chaque-semaine"
   | "pdf-sans-jour"
-  | "pdf-sans-titre";
+  | "pdf-sans-titre"
+  // Les images : le texte est reconnu par un programme, les heures de fin sont devinées.
+  | "image-reconnue"
+  | "image-fins-devinees";
 
 export interface AvertissementImport {
   readonly code: CodeAvertissement;

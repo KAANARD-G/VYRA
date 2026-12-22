@@ -20,13 +20,15 @@
 
 # En-têtes de sécurité.
 # - Content-Security-Policy : le navigateur ne charge que ce qui vient du site lui-même.
+#   'wasm-unsafe-eval' permet seulement de compiler du WebAssembly (la lecture d'une image d'horaire) :
+#   ce n'est pas 'unsafe-eval', le texte n'est jamais exécuté comme du JavaScript.
 #   Aucun script ni style en ligne, aucune police externe, aucune connexion vers l'extérieur.
 # - Strict-Transport-Security : le navigateur n'utilise plus que HTTPS.
 # - nosniff : le navigateur ne devine pas le type des fichiers.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer"

@@ -43,7 +43,7 @@ export const fr = {
     etapes: {
       titre: "Comment ça marche",
       liste: [
-        { titre: "Importe ton horaire", texte: "Choisis un fichier .ics ou un PDF, ou saisis tes cours à la main." },
+        { titre: "Importe ton horaire", texte: "Choisis un fichier .ics, un PDF ou une image, ou saisis tes cours à la main." },
         { titre: "Choisis tes sports", texte: "Dis combien de fois par semaine et à quel moment." },
         { titre: "Réagis aux imprévus", texte: `Un cours bouge ? ${marque.nom} propose une autre place. Tu décides.` },
       ],
@@ -58,7 +58,7 @@ export const fr = {
         { q: "Combien ça coûte ?", r: "Rien. Pas de publicité, pas d’abonnement, pas de compte." },
         {
           q: "Ça marche avec mon école ?",
-          r: `Si ton calendrier s’exporte en fichier .ics, ou si ton horaire est un PDF avec du texte, oui. Sinon, saisis tes cours à la main. ${marque.nom} n’a aucun partenariat avec une école.`,
+          r: `Si ton calendrier s’exporte en fichier .ics, ou si ton horaire est un PDF ou une capture d’écran, oui. Sinon, saisis tes cours à la main. ${marque.nom} n’a aucun partenariat avec une école.`,
         },
         {
           q: "Où vont mes données ?",
@@ -122,7 +122,7 @@ export const fr = {
       },
       {
         titre: "Si ton horaire est un PDF",
-        texte: `Dans Profil, choisis Importer un horaire, puis ton PDF. Il est lu sur ton appareil. ${marque.nom} te montre ce qu’elle a compris. Tu enregistres seulement si c’est juste. Un PDF scanné, sans texte, ne se lit pas : saisis alors tes cours à la main.`,
+        texte: `Dans Profil, choisis Importer un horaire, puis ton PDF. Il est lu sur ton appareil. ${marque.nom} te montre ce qu’elle a compris. Tu enregistres seulement si c’est juste. Une capture d’écran ou un PDF scanné se lit aussi. Un programme en reconnaît le texte : il se trompe parfois. Relis bien ce que ${marque.nom} a compris.`,
       },
       {
         titre: "Voir ta semaine sur deux appareils",
@@ -482,21 +482,22 @@ export const fr = {
     titreDocument: `${marque.nom}, importer un horaire`,
     titre: "Importer un horaire",
     retour: "Retour au profil",
-    intro: "Choisis un fichier .ics ou un PDF d’horaire. Il est lu sur ton appareil. Rien n’est envoyé.",
+    intro: "Choisis un fichier .ics, un PDF ou une image d’horaire. Il est lu sur ton appareil. Rien n’est envoyé.",
     choisir: "Choisir un fichier",
-    fichier: "Fichier .ics ou PDF",
+    fichier: "Fichier .ics, PDF ou image",
     lecture: "Lecture du fichier…",
+    lectureImage: "Lecture de l’image. Cela peut prendre une minute.",
     autreFichier: "Choisir un autre fichier",
     refus: {
       vide: "Ce fichier est vide.",
       "pas-un-calendrier": "Ce fichier n’est pas un calendrier .ics.",
-      "trop-gros": "Ce fichier est trop gros. La limite est de 2 Mo pour un .ics, 8 Mo pour un PDF.",
+      "trop-gros": "Ce fichier est trop gros. La limite est de 2 Mo pour un .ics, 8 Mo pour un PDF, 12 Mo pour une image.",
       illisible: "Ce calendrier est illisible. Exporte-le à nouveau.",
       "aucun-evenement": "Ce calendrier ne contient aucun événement.",
       "pas-un-pdf": "Ce fichier n’est pas un PDF.",
       "pdf-protege": "Ce PDF a un mot de passe. Enregistre-en une copie sans mot de passe.",
-      image: "Ce PDF est une image. Il n’a pas de texte à lire. Saisis tes cours à la main.",
-      "aucun-cours": "Aucun cours avec ses heures n’a été trouvé dans ce PDF. Saisis tes cours à la main.",
+      image: "Ton navigateur ne sait pas lire une image. Utilise le PDF d’origine, ou saisis tes cours à la main.",
+      "aucun-cours": "Aucun cours avec ses heures n’a été trouvé dans ce fichier. Saisis tes cours à la main.",
     },
     apercu: "Aperçu",
     resume: (n: number) =>
@@ -535,6 +536,8 @@ export const fr = {
       "pdf-chaque-semaine": () => "Un PDF n’a pas de dates : chaque cours est lu « chaque semaine ». Vérifie les jours et les heures.",
       "pdf-sans-jour": (n: number) =>
         `${String(n)} ${n > 1 ? "horaires n’ont" : "horaire n’a"} pas de jour. ${n > 1 ? "Ils sont" : "Il est"} ignoré${n > 1 ? "s" : ""}.`,
+      "image-reconnue": () => "Ce fichier est une image. Un programme en reconnaît le texte. Une lettre peut être fausse. Relis chaque cours.",
+      "image-fins-devinees": (n: number) => `L’image n’écrit pas les heures de fin. Chaque période dure ${String(n)} minutes.`,
       "pdf-sans-titre": (n: number) =>
         `${String(n)} ${n > 1 ? "cours n’ont" : "cours n’a"} pas de titre. ${n > 1 ? "Ils s’appellent" : "Il s’appelle"} « Cours ».`,
     },
@@ -572,7 +575,7 @@ export const fr = {
     horaire: "Mon horaire",
     horaireAide: "Saisis tes cours en moins de deux minutes.",
     importerCalendrier: "Importer un horaire",
-    importerCalendrierAide: "Un fichier .ics ou un PDF de ton école, lu sur cet appareil.",
+    importerCalendrierAide: "Un fichier .ics, un PDF ou une image de ton école, lu sur cet appareil.",
     reste: "Ton horaire reste sur cet appareil.",
     prenom: "Prénom",
     prenomAide: "Facultatif. Il reste sur cet appareil.",
