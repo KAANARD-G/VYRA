@@ -1,6 +1,7 @@
 /**
  * Fabrique les PDF d'horaire inventés des tests (`e2e/fixtures/`). Les cours, les salles et les noms sont
  * imaginaires. Chromium écrit les PDF : le texte y est du vrai texte, comme dans un horaire d'école.
+ * Il écrit aussi une image d'horaire par périodes (une capture d'écran) et un PDF qui ne contient que cette image.
  * À lancer à la main si une mise en page change : VYRA_CHROMIUM=/opt/pw-browsers/chromium node --experimental-strip-types outils/horaires-pdf.ts
  */
 
@@ -76,6 +77,32 @@ const IMAGE = `<canvas id="c" width="600" height="300"></canvas>
   document.body.append(img); document.getElementById("c").remove();
 </script>`;
 
+/**
+ * Un horaire par périodes, comme une capture d'écran : les heures de début à gauche, des cases qui couvrent une ou
+ * plusieurs périodes, une case colorée. Il n'écrit aucune heure de fin.
+ */
+const PERIODES = `<style>
+  #grille { font-family: Arial, Helvetica, sans-serif; border-collapse: collapse; background: #fff; margin: 20px; }
+  #grille tr { height: 56px; }
+  #grille th { font-weight: normal; font-size: 13px; padding: 0 6px; height: 30px; border-bottom: 1px solid #444; border-left: 1px solid #444; width: 150px; }
+  #grille th.vide { border: none; width: 56px; }
+  #grille td.h { border: none; text-align: right; vertical-align: top; font-size: 13px; padding: 0 6px 0 0; }
+  #grille td.c { border: 1px solid #444; background: #f2f2f2; text-align: center; vertical-align: middle; font-size: 13px; }
+  #grille td.c b { display: block; font-size: 14px; }
+  #grille td.c i { display: block; font-size: 13px; }
+  #grille td.bleu { background: #88b8d8; }
+</style>
+<table id="grille">
+  <tr><th class="vide"></th><th>lundi</th><th>mardi</th><th>mercredi</th><th>jeudi</th><th>vendredi</th></tr>
+  <tr><td class="h">8h15</td><td class="c" rowspan="2"><b>Analyse I</b><i>Salle A1</i></td><td></td><td class="c"><b>Chimie générale</b><i>Salle C3</i></td><td></td><td class="c" rowspan="2"><b>Examen de biologie</b><i>Salle D4</i></td></tr>
+  <tr><td class="h">9h05</td><td></td><td></td><td></td></tr>
+  <tr><td class="h">10h10</td><td class="c"><b>Programmation</b><i>Salle A2</i></td><td class="c" rowspan="2"><b>Algèbre linéaire</b><i>Salle B2</i></td><td class="c"><b>Statistiques</b><i>Salle B1</i></td><td></td><td></td></tr>
+  <tr><td class="h">11h00</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td class="h">11h50</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td class="h">13h00</td><td></td><td></td><td></td><td class="c bleu" rowspan="2"><b>Physique</b><i>Salle P1</i></td><td></td></tr>
+  <tr><td class="h">13h50</td><td></td><td></td><td></td><td></td></tr>
+</table>`;
+
 const FICHIERS: readonly [string, string][] = [
   ["horaire-grille.pdf", GRILLE],
   ["horaire-grille-heures.pdf", GRILLE_HEURES],
@@ -92,6 +119,15 @@ try {
     writeFileSync(resolve(dossier, nom), await page.pdf({ format: "A4", landscape: true, printBackground: false }));
     await page.close();
   }
+  // L'image d'horaire, puis un PDF qui ne contient que cette image.
+  const page = await navigateur.newPage();
+  await page.setContent(`<!doctype html><html lang="fr"><meta charset="utf-8"><body style="margin:0;background:#fff">${PERIODES}</body></html>`);
+  const image = await page.locator("#grille").screenshot({ type: "png" });
+  writeFileSync(resolve(dossier, "horaire-periodes.png"), image);
+  await page.setContent(`<!doctype html><html><body style="margin:0"><img id="i" style="width:100%" src="data:image/png;base64,${image.toString("base64")}"></body></html>`);
+  await page.waitForSelector("#i");
+  writeFileSync(resolve(dossier, "horaire-periodes.pdf"), await page.pdf({ format: "A4", landscape: true }));
+  await page.close();
 } finally {
   await navigateur.close();
 }

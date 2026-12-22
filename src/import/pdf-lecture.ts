@@ -137,7 +137,7 @@ interface Portion {
   readonly largeur: number;
 }
 
-interface Ligne {
+export interface Ligne {
   readonly page: number;
   readonly haut: number;
   readonly hauteur: number;
@@ -201,7 +201,7 @@ export function lignesDe(morceaux: readonly MorceauTexte[]): Ligne[] {
 }
 
 /** Où se trouve, sur la page, le caractère `indice` du texte d'une ligne. */
-function xDe(ligne: Ligne, indice: number): number {
+export function xDe(ligne: Ligne, indice: number): number {
   const p = ligne.portions.find((q) => indice >= q.debut && indice < Math.max(q.fin, q.debut + 1)) ?? ligne.portions.at(-1);
   if (p === undefined) return 0;
   const longueur = Math.max(p.fin - p.debut, 1);
@@ -210,13 +210,13 @@ function xDe(ligne: Ligne, indice: number): number {
 
 // --- En-têtes de colonnes ----------------------------------------------------------------------------
 
-interface Colonne {
+export interface Colonne {
   readonly jour: number;
   readonly gauche: number;
   readonly centre: number;
 }
 
-interface Entete {
+export interface Entete {
   readonly page: number;
   readonly haut: number;
   readonly colonnes: readonly Colonne[];
@@ -229,7 +229,7 @@ function jetonsDe(ligne: Ligne): { mot: string; indice: number }[] {
 }
 
 /** Une ligne qui nomme au moins trois jours différents et ne contient aucune heure est un en-tête de grille. */
-function enteteDe(ligne: Ligne): Entete | null {
+export function enteteDe(ligne: Ligne): Entete | null {
   if (plagesDe(ligne.texte).length > 0) return null;
   const colonnes: Colonne[] = [];
   for (const { mot, indice } of jetonsDe(ligne)) {
@@ -245,7 +245,7 @@ function enteteDe(ligne: Ligne): Entete | null {
 }
 
 /** La colonne d'un texte : la plus proche par son centre ou par son bord gauche. */
-function colonneDe(entete: Entete, gauche: number, centre: number): Colonne | null {
+export function colonneDe(entete: Entete, gauche: number, centre: number): Colonne | null {
   let meilleure: Colonne | null = null;
   let distance = Number.POSITIVE_INFINITY;
   for (const c of entete.colonnes) {
@@ -260,7 +260,7 @@ function colonneDe(entete: Entete, gauche: number, centre: number): Colonne | nu
 
 // --- Titres ----------------------------------------------------------------------------------------
 
-function nettoyerTitre(brut: string): string {
+export function nettoyerTitre(brut: string): string {
   const propre = brut
     .replace(/\p{Cc}/gu, " ")
     .replace(/\s+/gu, " ")
@@ -279,7 +279,7 @@ function titreDeLaLigne(texte: string): string {
 
 // --- Lecture ---------------------------------------------------------------------------------------
 
-interface CoursTrouve {
+export interface CoursTrouve {
   readonly jour: number;
   readonly debutMinute: number;
   readonly finMinute: number;
@@ -288,7 +288,7 @@ interface CoursTrouve {
 
 export type ResultatLecturePDF = ({ readonly ok: true } & LectureICS) | { readonly ok: false; readonly raison: "image" | "aucun-cours" };
 
-function evenementDe(c: CoursTrouve): EvenementImporte {
+export function evenementDe(c: CoursTrouve): EvenementImporte {
   const id = `pdf-${empreinte(`${String(c.jour)}|${String(c.debutMinute)}|${String(c.finMinute)}|${c.titre}`)}`;
   const evenement: EvenementStocke = {
     id,

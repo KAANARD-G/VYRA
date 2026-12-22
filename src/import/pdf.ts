@@ -5,6 +5,8 @@
  * pdf.js est lourd (environ 1,8 Mo) : il n'est chargé qu'au moment où la personne choisit un PDF.
  */
 
+import type { PDFDocumentProxy } from "pdfjs-dist";
+
 import type { ResultatICS } from "./ics.ts";
 import { lireMorceaux, type MorceauTexte } from "./pdf-lecture.ts";
 
@@ -30,6 +32,22 @@ function positionDansLaVue(vue: readonly number[], texte: readonly number[]): [n
   const [a = 1, b = 0, c = 0, d = 1, e = 0, f = 0] = vue;
   const [, , , , x = 0, y = 0] = texte;
   return [a * x + c * y + e, b * x + d * y + f];
+}
+
+const LARGEUR_PAGE_IMAGE = 2400;
+
+async function lireLaPremierePage(document: PDFDocumentProxy): Promise<ResultatICS> {
+  const ocr = await import("./ocr.ts");
+  if (!ocr.lectureDImageDisponible()) return { ok: false, raison: "image" };
+  const page = await document.getPage(1);
+  const vue = page.getViewport({ scale: 1 });
+  const viewport = page.getViewport({ scale: LARGEUR_PAGE_IMAGE / vue.width });
+  const canvas = window.document.createElement("canvas");
+  canvas.width = Math.round(viewport.width);
+  canvas.height = Math.round(viewport.height);
+  await page.render({ canvas, viewport }).promise;
+  page.cleanup();
+  return ocr.lireCanvas(canvas);
 }
 
 export async function lirePDF(octets: Uint8Array): Promise<ResultatICS> {
@@ -73,7 +91,10 @@ export async function lirePDF(octets: Uint8Array): Promise<ResultatICS> {
       }
       page.cleanup();
     }
-    return lireMorceaux(morceaux);
+    const lu = lireMorceaux(morceaux);
+    if (lu.ok || lu.raison !== "image") return lu;
+    // Un PDF sans texte est une image dans un PDF (une capture d'écran, un scan) : on lit la première page comme une image.
+    return await lireLaPremierePage(document);
   } catch {
     return { ok: false, raison: "illisible" };
   } finally {

@@ -13,9 +13,9 @@
  */
 
 import { createHash } from "node:crypto";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { extname, join, relative } from "node:path";
+import { extname, join, relative, resolve } from "node:path";
 
 import type { Plugin } from "vite";
 
@@ -40,6 +40,12 @@ interface FichierGenere {
   nom: string;
   type: string;
   contenu: string;
+}
+
+interface FichierBinaire {
+  nom: string;
+  type: string;
+  contenu: Uint8Array;
 }
 
 function empreinte(contenu: string): string {
@@ -137,6 +143,21 @@ self.addEventListener("fetch", (evenement) => {
 `;
 }
 
+/**
+ * Les fichiers du moteur de lecture d'image (reconnaissance de texte), copiés depuis les paquets npm : ils sont
+ * servis par le site lui-même, jamais par un autre site. Ils pèsent environ 5 Mo et ne servent que si la personne
+ * choisit une image : ils ne sont donc pas gardés hors ligne avec le reste.
+ */
+function fichiersOcr(): FichierBinaire[] {
+  const racine = resolve(import.meta.dirname, "../node_modules");
+  const liste: readonly { nom: string; chemin: string; type: string }[] = [
+    { nom: "ocr/worker.min.js", chemin: "tesseract.js/dist/worker.min.js", type: "text/javascript; charset=utf-8" },
+    { nom: "ocr/tesseract-core-simd-lstm.wasm.js", chemin: "tesseract.js-core/tesseract-core-simd-lstm.wasm.js", type: "text/javascript; charset=utf-8" },
+    { nom: "ocr/lang/fra.traineddata.gz", chemin: "@tesseract.js-data/fra/4.0.0_best_int/fra.traineddata.gz", type: "application/gzip" },
+  ];
+  return liste.map((f) => ({ nom: f.nom, type: f.type, contenu: readFileSync(resolve(racine, f.chemin)) }));
+}
+
 function preparerFichiers(options: OptionsPluginVyra): FichierGenere[] {
   const css = genererCssTheme({ base: options.base });
 
@@ -198,12 +219,14 @@ function enTete(page: Page, options: OptionsPluginVyra, fichiers: FichierGenere[
 export function pluginVyra(options: OptionsPluginVyra): Plugin {
   let fichiers: FichierGenere[] = [];
   let publics: string[] = [];
+  let ocr: FichierBinaire[] = [];
 
   return {
     name: "vyra",
 
     configResolved(config) {
       fichiers = preparerFichiers(options);
+      ocr = fichiersOcr();
       publics = fichiersPublics(config.publicDir);
     },
 
@@ -215,7 +238,7 @@ export function pluginVyra(options: OptionsPluginVyra): Plugin {
         const [chemin = "/", requete] = url.split("?");
         const sansBase = chemin.startsWith(options.base) ? `/${chemin.slice(options.base.length)}` : chemin;
 
-        const fichier = fichiers.find((f) => `/${f.nom}` === sansBase);
+        const fichier = [...fichiers, ...ocr].find((f) => `/${f.nom}` === sansBase);
         if (fichier !== undefined) {
           res.setHeader("Content-Type", fichier.type);
           res.setHeader("Cache-Control", "no-cache");
@@ -232,7 +255,7 @@ export function pluginVyra(options: OptionsPluginVyra): Plugin {
     },
 
     generateBundle(_sortie, paquet) {
-      for (const f of fichiers) {
+      for (const f of [...fichiers, ...ocr]) {
         this.emitFile({ type: "asset", fileName: f.nom, source: f.contenu });
       }
       // Tout ce que l'application utilise, sauf la page publique (elle n'a pas besoin du hors ligne).

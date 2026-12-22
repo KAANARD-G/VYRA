@@ -24,6 +24,14 @@ const t = fr.importer;
 const LIGNES_VISIBLES = 10;
 const estUnPDF = (f: File): boolean => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
 
+const estUneImage = (f: File): boolean => /^image\/(png|jpeg|webp)$/.test(f.type) || /\.(png|jpe?g|webp)$/i.test(f.name);
+
+/** Une image est lue par un moteur de reconnaissance de texte, chargé seulement ici : il pèse environ 5 Mo. */
+async function lireUneImage(fichier: File): Promise<ResultatICS> {
+  const ocr = await import("../../import/ocr.ts");
+  return ocr.lireImage(await lireFichierOctets(fichier, ocr.TAILLE_MAX_IMAGE_OCTETS));
+}
+
 /** Un PDF est lu par pdf.js, chargé seulement ici : il pèse lourd et ne sert qu'à cet écran. */
 async function lireUnPDF(fichier: File): Promise<ResultatICS> {
   const pdf = await import("../../import/pdf.ts");
@@ -50,7 +58,7 @@ export function Importer() {
   const [choix, setChoix] = useState<ChoixImport | null>(null);
   const [refus, setRefus] = useState<RaisonRefusICS | null>(null);
   const [enregistres, setEnregistres] = useState<number | null>(null);
-  const [enCours, setEnCours] = useState(false);
+  const [enCours, setEnCours] = useState<false | "fichier" | "image">(false);
   const entree = useRef<HTMLInputElement>(null);
 
   const choisirFichier = async (fichier: File | undefined): Promise<void> => {
@@ -60,10 +68,12 @@ export function Importer() {
     setEnregistres(null);
     if (fichier === undefined) return;
     try {
-      setEnCours(true);
-      const resultat = estUnPDF(fichier)
-        ? await lireUnPDF(fichier)
-        : lireICS(await lireFichierTexte(fichier, TAILLE_MAX_ICS_OCTETS), Date.now());
+      setEnCours(estUneImage(fichier) ? "image" : "fichier");
+      const resultat = estUneImage(fichier)
+        ? await lireUneImage(fichier)
+        : estUnPDF(fichier)
+          ? await lireUnPDF(fichier)
+          : lireICS(await lireFichierTexte(fichier, TAILLE_MAX_ICS_OCTETS), Date.now());
       if (resultat.ok) {
         setLecture(resultat);
         setChoix(choixParDefaut(resultat));
@@ -125,7 +135,7 @@ export function Importer() {
           id="fichier-ics"
           className="visuellement-cache"
           type="file"
-          accept=".ics,text/calendar,.pdf,application/pdf"
+          accept=".ics,text/calendar,.pdf,application/pdf,image/png,image/jpeg,image/webp"
           tabIndex={-1}
           aria-label={t.fichier}
           onChange={(e) => {
@@ -143,7 +153,7 @@ export function Importer() {
         </Bouton>
         {enCours ? (
           <p className="texte-corps" role="status">
-            {t.lecture}
+            {enCours === "image" ? t.lectureImage : t.lecture}
           </p>
         ) : null}
         {refus === null ? null : (
